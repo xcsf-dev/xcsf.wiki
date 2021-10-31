@@ -1,7 +1,5 @@
 # Python Library Usage
 
-*******************************************************************************
-
 ## Constructor
 
 XCSF can be initialised in the following way. The `x_dim` is an integer
