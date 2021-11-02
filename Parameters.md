@@ -3,7 +3,7 @@ The main data structure [XCSF](https://rpreen.github.io/xcsf/structXCSF.html) lo
 The sub-structures containing groups of parameters are:
 * Condition parameters defined within ```struct ArgsCond``` located within `condition.h`.
 * Action parameters defined within ```struct ArgsAct``` located within `action.h`.
-* Prediction parameters defined within ```struct ArgsPred``` located within `action.h`.
+* Prediction parameters defined within ```struct ArgsPred``` located within `prediction.h`.
 * EA parameters defined within ```struct ArgsEA``` located within `ea.h`.
 
 Every parameter needs its own functions for each of the following tasks:
