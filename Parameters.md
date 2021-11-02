@@ -7,7 +7,7 @@ The sub-structures containing groups of parameters are:
 * EA parameters defined within ```struct ArgsEA``` located within `ea.h`.
 
 Every parameter needs its own functions for each of the following tasks:
-1) setting the parameter value - this provides a single point at which the values change and minimums and maximums can be defined to help users;
+1) setting the parameter value - this provides a single point at which the values change and minimums and maximums can be defined to help users and avoid undefined behaviour;
 2) setting the default parameter value;
 3) printing the parameter value;
 4) saving the parameter value to persistent storage;
