@@ -10,7 +10,7 @@
 
 ## Doxygen + graphviz
 
-To build locally see [Compiling and Running](wiki/Compiling-and-Running#documentation).
+To build locally see [Compiling and Running](Compiling-and-Running#documentation).
 
 The github-pages contains prebuilt documentation, including:
 
