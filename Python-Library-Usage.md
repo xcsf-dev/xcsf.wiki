@@ -710,7 +710,7 @@ Example printing the current population:
 import json
 json_string = xcs.json()
 parsed = json.loads(json_string)
-print(json.dumps(parsed, indent=4)
+print(json.dumps(parsed, indent=4))
 ```
 
 *******************************************************************************
