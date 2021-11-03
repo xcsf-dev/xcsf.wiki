@@ -700,6 +700,18 @@ xcs.pset_mean_cond_neurons(layer) # returns the mean number of neurons for a con
 xcs.pset_mean_cond_layers() # returns the mean number of layers in the condition networks
 xcs.pset_mean_cond_connections(layer) # returns the number of active connections for a condition layer
 ```
+*******************************************************************************
+
+## Returning the Current Population as JSON
+
+Example printing the current population:
+
+```python
+import json
+json_string = xcs.json()
+parsed = json.loads(json_string)
+print(json.dumps(parsed, indent=4)
+```
 
 *******************************************************************************
 
