@@ -708,7 +708,10 @@ Example printing the current population:
 
 ```python
 import json
-json_string = xcs.json()
+return_condition = True # whether to return the classifier conditions
+return_action = True # whether to return the classifier actions
+return_prediction = True # whether to return the classifier predictions
+json_string = xcs.json(return_condition, return_action, return_prediction)
 parsed = json.loads(json_string)
 print(json.dumps(parsed, indent=4))
 ```
