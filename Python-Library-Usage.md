@@ -716,6 +716,8 @@ parsed = json.loads(json_string)
 print(json.dumps(parsed, indent=4))
 ```
 
+Printing and returning the individual weights from neural networks is disabled by default. To enable, change the flags in the `neural_json()` functions in `cond_neural.c`, `pred_neural.c`, etc.
+
 *******************************************************************************
 
 ## Random Number Seed
