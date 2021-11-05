@@ -704,8 +704,6 @@ xcs.pset_mean_cond_connections(layer) # returns the number of active connections
 
 ## Returning the Population as JSON
 
-Example printing the current population:
-
 ```python
 import json
 return_condition = True # whether to return the classifier conditions
@@ -713,7 +711,22 @@ return_action = True # whether to return the classifier actions
 return_prediction = True # whether to return the classifier predictions
 json_string = xcs.json(return_condition, return_action, return_prediction)
 parsed = json.loads(json_string)
+```
+
+Then to print the current population:
+
+```python
 print(json.dumps(parsed, indent=4))
+```
+
+Example printing ternary conditions, integer actions, and fitneses:
+
+```python
+fitness = [cl['fitness'] for cl in parsed['classifiers']]
+ternary = [cl['condition']['string'] for cl in parsed['classifiers']]
+actions = [cl['action']['action'] for cl in parsed['classifiers']]
+for i in range(len(fitness)):
+    print('%s %d %.5f' % (ternary[i], actions[i], fitness[i]))
 ```
 
 Printing and returning the individual weights from neural networks is disabled by default. To enable, change the flags in the `neural_json()` functions in `cond_neural.c`, `pred_neural.c`, etc.
