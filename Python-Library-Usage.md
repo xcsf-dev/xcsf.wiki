@@ -719,7 +719,7 @@ Then to print the current population:
 print(json.dumps(parsed, indent=4))
 ```
 
-Example printing ternary conditions, integer actions, and fitneses:
+Example printing ternary conditions, integer actions, and fitnesses:
 
 ```python
 fitness = [cl['fitness'] for cl in parsed['classifiers']]
