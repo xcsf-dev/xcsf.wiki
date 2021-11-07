@@ -735,7 +735,7 @@ Printing and returning the individual weights from neural networks is disabled b
 
 ## Visualising GP trees
 
-Example plotting the first classifier condition when `xcs.condition('tree-gp')`. 
+Example plotting the first classifier condition:
 
 ```python
 import json
