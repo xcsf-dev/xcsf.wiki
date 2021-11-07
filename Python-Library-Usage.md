@@ -733,6 +733,20 @@ Printing and returning the individual weights from neural networks is disabled b
 
 *******************************************************************************
 
+## Visualising GP trees
+
+Example plotting the first classifier condition when `xcs.condition('tree-gp')`. 
+
+```python
+import json
+from viz import TreeViz
+parsed = json.loads(xcs.json(True, True, True))
+trees = [cl['condition']['tree']['array'] for cl in parsed['classifiers']]
+TreeViz(trees[0], 'test')
+```
+
+*******************************************************************************
+
 ## Random Number Seed
 
 To set the random number seed:
