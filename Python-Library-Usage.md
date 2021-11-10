@@ -729,11 +729,16 @@ for i in range(len(fitness)):
     print('%s %d %.5f' % (ternary[i], actions[i], fitness[i]))
 ```
 
-Printing and returning the individual weights from neural networks is disabled by default. To enable, change the flags in the `neural_json()` functions in `cond_neural.c`, `pred_neural.c`, etc.
+Printing and returning the individual weights from neural networks is disabled by default. 
+To enable, change the flags in the `neural_json()` functions in `cond_neural.c`, `pred_neural.c`, etc.
 
 *******************************************************************************
 
 ## Visualising GP trees
+
+The `TreeViz` class from `viz.py` will generate a tree with [graphviz](https://pypi.org/project/graphviz/).
+The first argument must be the tree array; and the second, the filename to save the output as a pdf.
+Optionally, a list of strings representing the feature names may be provided as a third argument.
 
 Example plotting the first classifier condition:
 
