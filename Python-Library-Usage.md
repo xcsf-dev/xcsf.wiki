@@ -207,7 +207,7 @@ xcs.condition('tree-gp', args)
 
 ### DGP Graphs
 
-Cyclical graphs with fuzzy activation functions selected from the CFMQVS set:
+Temporally dynamic graphs with fuzzy symbolic functions selected from the CFMQVS set:
 `{fuzzy NOT, fuzzy AND, fuzzy OR}`. Each graph is initialised with a randomly
 selected function assigned to each node and random connectivity (including
 recurrent connections) and is synchronously updated in parallel for T cycles
