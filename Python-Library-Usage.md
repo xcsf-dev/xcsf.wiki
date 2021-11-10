@@ -37,6 +37,7 @@ xcs.LOSS_FUNC = 'binary-log' # binary log loss
 xcs.LOSS_FUNC = 'onehot' # one-hot encoding classification error
 xcs.LOSS_FUNC = 'huber' # Huber error
 xcs.HUBER_DELTA = 1 # delta parameter for Huber error calculation
+xcs.seed(seed) # sets the random number seed; uses the current time if not set
 
 # General Classifier
 xcs.E0 = 0.01 # target error, under which accuracy is set to 1
@@ -748,16 +749,6 @@ from viz import TreeViz
 parsed = json.loads(xcs.json(True, True, True))
 trees = [cl['condition']['tree']['array'] for cl in parsed['classifiers']]
 TreeViz(trees[0], 'test')
-```
-
-*******************************************************************************
-
-## Random Number Seed
-
-To set the random number seed:
-
-```python
-xcs.seed(seed)
 ```
 
 *******************************************************************************
