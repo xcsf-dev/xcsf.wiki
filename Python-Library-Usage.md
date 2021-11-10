@@ -702,7 +702,7 @@ xcs.pset_mean_cond_connections(layer) # returns the number of active connections
 ```
 *******************************************************************************
 
-## Returning the Population as JSON
+## Getting the Population as JSON
 
 ```python
 import json
