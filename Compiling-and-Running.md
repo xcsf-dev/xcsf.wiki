@@ -77,7 +77,8 @@ Alternatively see: [XCSF documentation](https://rpreen.github.io/xcsf/).
 
 ### Stand-alone
 
-There are currently 3 built-in problem environments: {csv, mp, maze}.
+Default parameters are hard-coded. These are overridden by `default.ini` at runtime.
+Currently there are 3 built-in problem environments: {csv, mp, maze}.
 
 Example real-multiplexer classification:
 
