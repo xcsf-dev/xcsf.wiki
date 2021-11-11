@@ -214,7 +214,7 @@ recurrent connections) and is synchronously updated in parallel for T cycles
 before sampling the output node(s). These graphs can exhibit inherent memory by
 retaining state across inputs. Inputs must be in the range [0,1].
 
-Currently implements a fixed number of nodes with the number of connections and
+Currently implements a fixed number of nodes with the connectivity and
 update cycles evolved along with the function for each node. Log normal
 self-adaptive mutation is used for node function and connectivity
 and uniform self-adaptive mutation for the number of update cycles.
