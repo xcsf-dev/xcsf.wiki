@@ -64,7 +64,7 @@ xcs.EA_SELECT_TYPE = 'roulette' # roulette wheel parental selection
 xcs.EA_SELECT_TYPE = 'tournament' # tournament parental selection
 xcs.EA_SELECT_SIZE = 0.4 # fraction of set size for tournament parental selection
 xcs.THETA_EA = 50 # average set time between EA invocations
-xcs.LAMBDA = 2 # number of offspring to create each EA invocation
+xcs.LAMBDA = 2 # number of offspring to create each EA invocation (use multiples of 2)
 xcs.P_CROSSOVER = 0.8 # probability of applying crossover
 xcs.ERR_REDUC = 1.0 # amount to reduce an offspring error (1=disabled)
 xcs.FIT_REDUC = 0.1 # amount to reduce an offspring fitness (1=disabled)
