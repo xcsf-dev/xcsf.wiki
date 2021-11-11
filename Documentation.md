@@ -1,6 +1,7 @@
 ## Directory Structure
 
 * `build` empty folder to be used for building executables
+* `cfg` contains configuration files for initialising parameters
 * `doc` contains files for generating Doxygen documentation
 * `env` contains data files for problem environments
 * `lib` contains third-party libraries for random number generation, unit testing, pybind, etc.
