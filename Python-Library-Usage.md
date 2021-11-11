@@ -4,8 +4,7 @@ XCSF can be initialised in the following way. The `x_dim` is an integer
 specifying the number of input feature variables; `y_dim` is an integer
 specifying the number of predicted target variables (1 for reinforcement
 learning); and `n_actions` is an integer specifying the number of actions or
-classes (1 for supervised learning). An optional fourth argument may be
-supplied as a string specifying the location of an `.ini` configuration file.
+classes (1 for supervised learning).
 
 ```python
 import xcsf.xcsf as xcsf
@@ -17,10 +16,8 @@ xcs = xcsf.XCS(x_dim, y_dim, n_actions)
 
 ## Initialising General Parameters
 
-Default parameter values are hard-coded within XCSF. The `.ini` configuration
-file is parsed upon invocation of the [constructor](#constructor) and overrides
-these values. At run-time, the values may be further overridden within python
-by using the following properties:
+Default parameter values are hard-coded within XCSF. At run-time, the values 
+may be overridden within Python by using the following properties:
 
 ```python
 # General XCSF
