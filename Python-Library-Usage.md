@@ -735,11 +735,12 @@ To enable, change the flags in the `neural_json()` functions in `cond_neural.c`,
 
 *******************************************************************************
 
-## Visualising GP trees
+## Visualising GP Trees
 
 The `TreeViz` class from `viz.py` will generate a tree with [graphviz](https://pypi.org/project/graphviz/).
 The first argument must be the tree array; and the second, the filename to save the output as a pdf.
-Optionally, a list of strings representing the feature names may be provided as a third argument.
+Optionally accepts a list of strings representing the `feature_names`.
+Optionally accepts a string `note`, which will add a note/caption at the bottom.
 
 Example plotting the first classifier condition:
 
@@ -749,6 +750,27 @@ from viz import TreeViz
 parsed = json.loads(xcs.json(True, True, True))
 trees = [cl['condition']['tree']['array'] for cl in parsed['classifiers']]
 TreeViz(trees[0], 'test')
+```
+
+*******************************************************************************
+
+## Visualising DGP Graphs
+
+The `DGPViz` class from `viz.py` will generate a graph with [graphviz](https://pypi.org/project/graphviz/).
+The first argument must be the graph; and the second, the filename to save the output as a pdf.
+Optionally accepts a list of strings representing the `feature_names`.
+Optionally accepts a string `note`, which will add a note/caption at the bottom.
+
+Example plotting the first classifier condition and passing the error as a note:
+
+```python
+import json
+from viz import DGPViz
+parsed = json.loads(xcs.json(True, True, True))
+errors = [cl['error'] for cl in parsed['classifiers']]
+graphs = [cl['condition']['graph'] for cl in parsed['classifiers']]
+note = 'Error = %.5f' % errors[0]
+DGPViz(graphs[0], 'test', note=note)
 ```
 
 *******************************************************************************
