@@ -185,6 +185,8 @@ args = {
 xcs.condition('tree-gp', args)
 ```
 
+Also, see [Visualising GP Trees](Visualising-GP-Trees).
+
 *Related Literature:*
 
 * M. Ahluwalia and L. Bull (1999) "A genetic programming-based classifier
@@ -232,6 +234,8 @@ args = {
 xcs.condition('dgp', args)
 xcs.condition('rule-dgp', args) # conditions + actions in single DGP graphs
 ```
+
+Also, see [Visualising DGP Graphs](Visualising-DGP-Graphs).
 
 *Related Literature:*
 
