@@ -18,10 +18,10 @@ Python library:
 
 ### Compiler Options
 
-* `XCSF_MAIN = ON` : Build the stand-alone main executable (CMake default = ON)
-* `XCSF_PYLIB = ON` : Build the Python library (CMake default = OFF)
-* `PARALLEL = ON` : CPU parallelised matching, predicting, and updating with OpenMP (CMake default = ON)
-* `ENABLE_TESTS = ON` : Build and execute unit tests (CMake default = OFF)
+* `XCSF_MAIN=ON` : Build the stand-alone main executable (CMake default = ON)
+* `XCSF_PYLIB=ON` : Build the Python library (CMake default = OFF)
+* `PARALLEL=ON` : CPU parallelised matching, predicting, and updating with OpenMP (CMake default = ON)
+* `ENABLE_TESTS=ON` : Build and execute unit tests (CMake default = OFF)
   
 ### Ubuntu
 
