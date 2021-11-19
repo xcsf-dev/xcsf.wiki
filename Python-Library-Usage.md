@@ -872,9 +872,8 @@ The `fit()` function may be used as below to execute `xcs.MAX_TRIALS` number of
 learning iterations (i.e., single-step trials) using a supplied training set.
 The input arrays `X_train` and `y_train` must be 2-D numpy arrays of the shape 
 (n_samples, x_dim) and (n_samples, y_dim). The third parameter specifies whether 
-to randomly shuffle the training data. The function will return the training 
-prediction error using the loss function as specified by `xcs.LOSS_FUNC`. 
-Returns a scalar representing the error.
+to randomly shuffle the training data. The function will return a scalar representing
+the training prediction error using the loss function as specified by `xcs.LOSS_FUNC`.
 
 ```python
 train_error = xcs.fit(X_train, y_train, True)
