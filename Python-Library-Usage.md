@@ -875,6 +875,10 @@ The input arrays `X_train` and `y_train` must be 2-D numpy arrays of the shape
 to randomly shuffle the training data. The function will return a scalar representing
 the training prediction error using the loss function as specified by `xcs.LOSS_FUNC`.
 
+Note that while the training data is supplied as a batch, learning proceeds in the 
+usual online way: one sample at a time. To execute a single trial simply pass a
+batch size of one by reshaping the data and set `xcs.MAX_TRIALS = 1`.
+
 ```python
 train_error = xcs.fit(X_train, y_train, True)
 ```
@@ -886,7 +890,8 @@ over a single pass of a supplied data set without updates or the EA being
 invoked (e.g., for scoring a validation set). An optional third argument may be
 supplied that specifies the maximum number of iterations performed; if this
 value is less than the number of instances supplied, samples will be drawn
-randomly. Returns a scalar representing the error.
+randomly. Returns a scalar representing the error. 2-D numpy arrays are expected
+as inputs.
 
 ```python
 val_error = xcs.score(X_val, y_val)
@@ -896,7 +901,8 @@ val_error = xcs.score(X_val, y_val)
 
 The `predict()` function may be used as below to calculate the XCSF predictions
 for a supplied data set. No updates or EA invocations are performed. The input
-vector must be a 2-D numpy array. Returns a 2-D numpy array.
+vector must be a 2-D numpy array of the shape (n_samples, x_dim). Returns a 2-D 
+numpy array of shape (n_samples, y_dim).
 
 ```python
 predictions = xcs.predict(X_test)
