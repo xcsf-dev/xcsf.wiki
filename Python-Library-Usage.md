@@ -736,6 +736,19 @@ To enable, change the flags in the `neural_json()` functions in `cond_neural.c`,
 
 *******************************************************************************
 
+## Getting the Parameters as JSON
+
+Example getting and printing the current parameters:
+
+```python
+import json
+json_params = xcs.json_parameters()
+parsed_args = json.loads(json_params)
+print(json.dumps(parsed_args, indent=4))
+```
+
+*******************************************************************************
+
 ## Visualising GP Trees
 
 The `TreeViz` class from `viz.py` will generate a tree with [graphviz](https://pypi.org/project/graphviz/).
