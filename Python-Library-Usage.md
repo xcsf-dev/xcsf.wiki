@@ -939,12 +939,10 @@ predictions. The smallest allowable mutation rate `MU_EPSILON = 0.0005`.
 * Uniform adaptation: selects rates from a uniform random distribution.
 Initially the rate is drawn at random. Offspring inherit the parent's rate,
 but with 10% probability the rate is randomly redrawn.
-
 * Log normal adaptation: selects rates using a log normal method (similar to
 evolution strategies). Initially the rate is selected at random from a uniform
 distribution. Offspring inherit the parent's rate, before applying log normal
 adaptation: *&mu; &larr; &mu; e<sup>N(0,1)</sup>*.
-
 * Rate selection adaptation: selects rates from the following set of 10 values:
 `{0.0005, 0.001, 0.002, 0.003, 0.005, 0.01, 0.015, 0.02, 0.05, 0.1}`.
 Initially the rate is selected at random. Offspring inherit the parent's rate,
