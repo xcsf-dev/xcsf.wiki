@@ -28,12 +28,13 @@ The sub-structures containing groups of parameters are:
 * Prediction parameters defined within ```struct ArgsPred``` located within `prediction.h`.
 * EA parameters defined within ```struct ArgsEA``` located within `ea.h`.
 
-Every parameter needs its own functions for each of the following tasks:
+Every parameter needs the following tasks implemented:
 1) setting the parameter value - this provides a single point at which the values change and minimums and maximums can be defined to help users and avoid undefined behaviour;
 2) setting the default parameter value;
-3) printing the parameter value;
-4) saving the parameter value to persistent storage;
-5) loading the parameter value from persistent storage;
+3) returning the parameter as a JSON formatted string;
+4) printing the parameter value (using the JSON function);
+5) saving the parameter value to persistent storage;
+6) loading the parameter value from persistent storage;
 
 These functions for general parameters are defined within `param.c`. For the above-mentioned sub-structures, the functions are located within the respective `*.c` files. These can then be accessed through the XCSF structure, e.g., ```xcsf->cond->bits```.
 
