@@ -825,6 +825,8 @@ cnt += 1
 xcs.end_trial()
 ```
 
+See `example_maze.py`.
+
 ### Reinforcement Learning Method 2
 
 The `fit()` function may be used as below to execute one single-step learning
@@ -847,16 +849,14 @@ example:
 prediction_array = xcs.predict(state.reshape(1,-1))[0]
 ```
 
-### Reinforcement Examples
+See `example_rmux.py`.
 
-Reinforcement learning examples with action sets:
+### Reinforcement Learning Method 3
 
-`example_rmux.py`
-`example_maze.py`
+The supervised `fit()` and `predict()` functions can be used for reinforcement
+learning without action sets, i.e., [A] = [M].
 
-Reinforcement learning example (using experience replay) without action sets:
-
-`example_cartpole.py`
+See example using experience replay: `example_cartpole.py`.
 
 *Related Literature:*
 
