@@ -732,7 +732,7 @@ for i in range(len(fitness)):
 ```
 
 Printing and returning the individual weights from neural networks is disabled by default. 
-To enable, change the flags in the `neural_json()` functions in `cond_neural.c`, `pred_neural.c`, etc.
+To enable, change the flags in the `neural_json_export()` functions in `cond_neural.c`, `pred_neural.c`, etc.
 
 *******************************************************************************
 
