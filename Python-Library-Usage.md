@@ -791,7 +791,7 @@ DGPViz(graphs[0], 'test', note=note)
 
 ## Reinforcement Learning
 
-### Reinforcement Initialisation
+### Initialisation
 
 Initialise XCSF with `y_dim = 1` for predictions to estimate the scalar reward.
 
@@ -800,7 +800,7 @@ import xcsf.xcsf as xcsf
 xcs = xcsf.XCS(x_dim, 1, n_actions)
 ```
 
-### Reinforcement Learning Method 1
+### Method 1
 
 The standard method involves the basic loop as shown below. `state` must be a
 1-D numpy array representing the feature values of a single instance; `reward`
@@ -827,7 +827,7 @@ xcs.end_trial()
 
 See `example_maze.py`.
 
-### Reinforcement Learning Method 2
+### Method 2
 
 The `fit()` function may be used as below to execute one single-step learning
 trial, i.e., creation of the match and action sets, updating the action set and
@@ -851,7 +851,7 @@ prediction_array = xcs.predict(state.reshape(1,-1))[0]
 
 See `example_rmux.py`.
 
-### Reinforcement Learning Method 3
+### Method 3
 
 The supervised `fit()` and `predict()` functions can be used for reinforcement
 learning without action sets, i.e., [A] = [M].
@@ -867,7 +867,7 @@ See example using experience replay: `example_cartpole.py`.
 
 ## Supervised Learning
 
-### Supervised Initialisation
+### Initialisation
 
 Initialise XCSF with a single (dummy) integer action. Set
 [conditions](#initialising-conditions) and
@@ -879,7 +879,7 @@ xcs = xcsf.XCS(x_dim, y_dim, 1) # single action
 xcs.action('integer') # dummy integer actions
 ```
 
-### Supervised Fitting
+### Fitting
 
 The `fit()` function may be used as below to execute `xcs.MAX_TRIALS` number of
 learning iterations (i.e., single-step trials) using a supplied training set.
@@ -896,7 +896,7 @@ batch size of one by reshaping the data and set `xcs.MAX_TRIALS = 1`.
 train_error = xcs.fit(X_train, y_train, True)
 ```
 
-### Supervised Scoring
+### Scoring
 
 The `score()` function may be used as below to calculate the prediction error
 over a single pass of a supplied data set without updates or the EA being
@@ -910,7 +910,7 @@ as inputs.
 val_error = xcs.score(X_val, y_val)
 ```
 
-### Supervised Predicting
+### Predicting
 
 The `predict()` function may be used as below to calculate the XCSF predictions
 for a supplied data set. No updates or EA invocations are performed. The input
@@ -921,7 +921,7 @@ numpy array of shape (n_samples, y_dim).
 predictions = xcs.predict(X_test)
 ```
 
-### Supervised Examples
+### Examples
 
 `example_regression.py`
 `example_classification.py`
