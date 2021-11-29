@@ -166,7 +166,7 @@ xcs.condition('hyperellipsoid', args)
 
 GP trees currently use arithmetic operators from the set `{+,-,/,*}`. Return
 values from each node are clamped [-1000,1000]. The rule matches if the output
-node is greater than 0.5.
+node is greater than 0.5. Subsumption is not implemented.
 
 Sub-tree crossover is applied with probability `P_CROSSOVER`. A single
 self-adaptive mutation rate ([rate selection](#notes)) is used to specify the
@@ -223,6 +223,7 @@ rule matches a given input if the state of that node is greater than 0.5 after
 updating the graph T times. When used as condition + action rules, the action
 is encoded as binary (discretising the node outputs with threshold 0.5); for
 example with 8 actions, a minimum of 3 additional nodes are required.
+Subsumption is not implemented.
 
 ```python
 args = {
@@ -258,7 +259,7 @@ the output layers should be ```'n-init': 1 + binary``` where binary is the
 number of outputs required to output binary actions. For example, for 8
 actions, 3 binary outputs are required and the output layer should contain 4
 neurons. Again, the neuron states of the action outputs are discretised with
-threshold 0.5.
+threshold 0.5. Subsumption is not implemented.
 
 See [Neural Network Initialisation](#neural-network-initialisation).
 
