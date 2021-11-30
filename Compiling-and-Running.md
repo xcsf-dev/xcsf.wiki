@@ -16,6 +16,16 @@ Python library:
 
 ## Building
 
+### PyPI
+
+For GNU/Linux, a source distribution is currently available within the 
+[pip](https://pypi.org/project/xcsf/) package manager. 
+If this fails to build, see the instructions below.
+
+```
+$ pip install xcsf
+```
+
 ### Compiler Options
 
 * `XCSF_MAIN=ON` : Build the stand-alone main executable (CMake default = ON)
