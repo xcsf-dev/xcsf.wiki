@@ -7,7 +7,7 @@ learning); and `n_actions` is an integer specifying the number of actions or
 classes (1 for supervised learning).
 
 ```python
-import xcsf.xcsf as xcsf
+import xcsf
 
 xcs = xcsf.XCS(x_dim, y_dim, n_actions)
 ```
@@ -797,7 +797,7 @@ DGPViz(graphs[0], 'test', note=note)
 Initialise XCSF with `y_dim = 1` for predictions to estimate the scalar reward.
 
 ```python
-import xcsf.xcsf as xcsf
+import xcsf
 xcs = xcsf.XCS(x_dim, 1, n_actions)
 ```
 
@@ -875,7 +875,7 @@ Initialise XCSF with a single (dummy) integer action. Set
 [predictions](#initialising-predictions) as desired.
 
 ```python
-import xcsf.xcsf as xcsf
+import xcsf
 xcs = xcsf.XCS(x_dim, y_dim, 1) # single action
 xcs.action('integer') # dummy integer actions
 ```
