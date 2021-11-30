@@ -19,7 +19,8 @@ Python library:
 ### PyPI
 
 For GNU/Linux, a source distribution is available within the 
-[pip](https://pypi.org/project/xcsf/) package manager. 
+[pip](https://pypi.org/project/xcsf/) package manager.
+
 If this fails to build, see the instructions below.
 
 ```
