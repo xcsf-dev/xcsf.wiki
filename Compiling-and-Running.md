@@ -85,6 +85,18 @@ $ pip3 install wheel
 $ pip3 install xcsf
 ```
 
+The wheels were built as follows:
+
+```
+$ sudo docker pull quay.io/pypa/manylinux2014_x86_64
+$ sudo docker run -it -v $(pwd):/io quay.io/pypa/manylinux2014_x86_64
+$ yum install python3-devel
+$ for PYBIN in /opt/python/*/bin; do "${PYBIN}/pip" wheel /io/ -w wheelhouse/; done
+$ python3 -m pip install auditwheel
+$ for WHEEL in wheelhouse/*; do auditwheel repair "${WHEEL}"; done
+$ rm wheelhouse/*linux_x86_64.whl
+```
+
 *******************************************************************************
 
 ## Running
