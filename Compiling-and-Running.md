@@ -74,13 +74,15 @@ Alternatively see: [XCSF documentation](https://rpreen.github.io/xcsf/).
 
 ### PyPI
 
-For GNU/Linux, a source distribution is available within the 
-[pip](https://pypi.org/project/xcsf/) package manager.
+For GNU/Linux, some [manylinux](https://github.com/pypa/manylinux) binary 
+distributions are available as wheels, as well as a source distribution, 
+within the [pip](https://pypi.org/project/xcsf/) package manager.
 
 If this fails to build, see the instructions above.
 
 ```
-$ pip install xcsf
+$ pip3 install wheel
+$ pip3 install xcsf
 ```
 
 *******************************************************************************
