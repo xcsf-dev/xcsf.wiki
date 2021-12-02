@@ -74,9 +74,11 @@ Alternatively see: [XCSF documentation](https://rpreen.github.io/xcsf/).
 
 ### PyPI
 
-For GNU/Linux, some [manylinux](https://github.com/pypa/manylinux) binary 
-distributions are available as wheels within the [pip](https://pypi.org/project/xcsf/) 
-package manager, as well as a source distribution.
+Some [wheels](https://pypi.org/project/xcsf/#files) are available within the
+[pip](https://pypi.org/project/xcsf/) package manager, as well as a source 
+distribution. For GNU/Linux, some [manylinux](https://github.com/pypa/manylinux) 
+binary distributions are available. A Windows 10 wheel is also available within 
+pip, built with Python 3.6.
 
 If this fails to build, see the instructions above.
 
