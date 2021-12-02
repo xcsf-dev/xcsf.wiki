@@ -89,7 +89,7 @@ $ pip3 install wheel
 $ pip3 install xcsf
 ```
 
-The wheels were built as follows:
+The GNU/Linux wheels were built as follows:
 
 ```
 $ sudo docker pull quay.io/pypa/manylinux2014_x86_64
