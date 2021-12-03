@@ -80,7 +80,7 @@ Some experimental (meaning they probably don't work yet)
 distribution. For GNU/Linux, some [manylinux](https://github.com/pypa/manylinux) 
 binary distributions are available.
 
-A Windows 10 wheel is also available within pip, built with Python 3.10 
+A Windows wheel is also available within pip, built with Python 3.10 
 (which seems to be working).
 
 If installed in this way, the examples will need to be copied from the repository. 
