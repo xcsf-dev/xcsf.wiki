@@ -86,6 +86,7 @@ If installed in this way, the examples will need to be copied from the repositor
 If this fails to build, see the instructions above.
 
 ```
+$ pip install --upgrade pip # ensure the latest version is installed
 $ pip install wheel
 $ pip install xcsf
 ```
