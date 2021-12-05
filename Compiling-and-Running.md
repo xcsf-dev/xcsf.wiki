@@ -83,7 +83,7 @@ binary distributions are available. A Windows wheel is also available,
 built with Python 3.10.
 
 If installed in this way, the examples will need to be copied from the repository. 
-If this fails to build, see the instructions above.
+If this fails to work, see the instructions above.
 
 ```
 $ pip install --upgrade pip # ensure the latest version is installed
