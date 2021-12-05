@@ -91,6 +91,12 @@ $ pip install wheel
 $ pip install xcsf
 ```
 
+To build your own wheel, from the source directory containing `setup.py`:
+
+```
+$ python3 -m pip wheel .
+```
+
 The GNU/Linux wheels were built as follows:
 
 ```
