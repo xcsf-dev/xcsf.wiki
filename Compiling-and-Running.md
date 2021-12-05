@@ -82,14 +82,14 @@ For GNU/Linux, some [manylinux](https://github.com/pypa/manylinux)
 binary distributions are available. A Windows wheel is also available, 
 built with Python 3.10.
 
-If installed in this way, the examples will need to be copied from the repository. 
-If this fails to work, see the instructions above.
-
 ```
 $ pip install --upgrade pip # ensure the latest version is installed
 $ pip install wheel
 $ pip install xcsf
 ```
+
+If installed in this way, the examples will need to be copied from the repository. 
+If this fails to work, see the instructions above.
 
 To build your own wheel, from the source directory containing `setup.py`:
 
