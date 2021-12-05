@@ -86,8 +86,8 @@ If installed in this way, the examples will need to be copied from the repositor
 If this fails to build, see the instructions above.
 
 ```
-$ pip3 install wheel
-$ pip3 install xcsf
+$ pip install wheel
+$ pip install xcsf
 ```
 
 The GNU/Linux wheels were built as follows:
