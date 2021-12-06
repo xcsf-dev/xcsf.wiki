@@ -69,6 +69,9 @@ xcs.EA_SUBSUMPTION = False # whether to try and subsume offspring classifiers
 xcs.EA_PRED_RESET = False # whether to reset offspring predictions instead of copying
 ```
 
+Please note that the default parameters are not intended as general values suitable for
+all problems and must be set appropriately for the specific learning task.
+
 *Related Literature:*
 
 * S. W. Wilson (1995) "Classifier fitness based on accuracy"
