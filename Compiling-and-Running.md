@@ -143,7 +143,7 @@ After building with CMake option: `-DXCSF_PYLIB=ON`
 See the Python examples. For example, single-step reinforcement learning:
 
 ```
-$ python3 xcsf/example_rmux.py
+$ python3 example_rmux.py
 ```
 
 Note that many of the examples require a few other Python packages, which can be installed:
