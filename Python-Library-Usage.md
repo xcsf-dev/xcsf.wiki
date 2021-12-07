@@ -764,7 +764,7 @@ Example plotting the first classifier condition:
 
 ```python
 import json
-from viz import TreeViz
+from xcsf.utils.viz import TreeViz
 parsed = json.loads(xcs.json(True, True, True))
 trees = [cl['condition']['tree']['array'] for cl in parsed['classifiers']]
 TreeViz(trees[0], 'test')
@@ -783,7 +783,7 @@ Example plotting the first classifier condition and passing the error as a note:
 
 ```python
 import json
-from viz import DGPViz
+from xcsf.utils.viz import DGPViz
 parsed = json.loads(xcs.json(True, True, True))
 errors = [cl['error'] for cl in parsed['classifiers']]
 graphs = [cl['condition']['graph'] for cl in parsed['classifiers']]
