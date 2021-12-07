@@ -770,6 +770,12 @@ trees = [cl['condition']['tree']['array'] for cl in parsed['classifiers']]
 TreeViz(trees[0], 'test')
 ```
 
+Note this will require the graphviz package installed with:
+
+```
+$ pip install graphviz
+```
+
 *******************************************************************************
 
 ## Visualising DGP Graphs
