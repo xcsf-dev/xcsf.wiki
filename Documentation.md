@@ -8,6 +8,7 @@
 * `python` contains example Python scripts
 * `test` contains unit tests
 * `xcsf` contains XCSF source code
+* `xcsf/utils` contains Python utilities for visualisation, etc.
 
 ## Doxygen + graphviz
 
