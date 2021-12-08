@@ -18,7 +18,10 @@ Please try to follow the style of existing code and use [const-correctness](http
 
 ### Python
 
-All Python code should be linted with [pylint](https://www.pylint.org). A perfect score is not necessary, but try to clean up as much as is reasonable.
+All Python code should be:
+
+* linted with [pylint](https://www.pylint.org). A perfect score is not necessary, but try to clean up as much as is reasonable.
+* formatted with [black](https://github.com/psf/black).
 
 For example: `pylint python/example_rmux.py`
 
