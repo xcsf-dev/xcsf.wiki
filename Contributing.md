@@ -6,36 +6,25 @@ Remember to add your `@author` at the top of each modified source file. New file
 
 ## Style guides
 
-### C/C++
+Each data structure and function should be documented with [Doxygen comments](https://www.doxygen.nl/manual/docblocks.html). Please try to follow the general style of existing code by using [const-correctness](https://en.wikipedia.org/wiki/Const_(computer_programming)) and avoid hiding `struct` with typedefs to aid comprehension. Python code should be linted with [pylint](https://www.pylint.org); a perfect score is not necessary, but try to clean up as much as is reasonable. Yaml files should also be linted with [yamllint](https://github.com/adrienverge/yamllint).
 
-All C/C++ code should be formatted with [clang-format](https://clang.llvm.org/docs/ClangFormat.html) using the provided style `.clang-format`.
+A [pre-commit](https://pre-commit.com) configuration file is provided to automatically format:
+* C/C++ with [clang-format](https://clang.llvm.org/docs/ClangFormat.html);
+* Python with [black](https://github.com/psf/black);
+* CMakeLists with [cmake-format](https://github.com/cheshirekow/cmake_format).
 
-For example: `clang-format -i -style=file */*.c */*.h */*.cpp`
+Pre-commit hooks can be setup as follows:
 
-Each data structure and function should be documented with minimal [Doxygen comments](https://www.doxygen.nl/manual/docblocks.html).
+```
+$ pip install pre-commit
+$ pre-commit install
+```
 
-Please try to follow the style of existing code and use [const-correctness](https://en.wikipedia.org/wiki/Const_(computer_programming)).
+To check it's setup correctly run:
 
-### Python
-
-All Python code should be:
-
-* linted with [pylint](https://www.pylint.org). A perfect score is not necessary, but try to clean up as much as is reasonable.
-* formatted with [black](https://github.com/psf/black).
-
-For example: `pylint python/example_rmux.py`
-
-### CMake
-
-All CMakeLists should be formatted with [cmake-format](https://github.com/cheshirekow/cmake_format) using the style `.cmake-format.yml`.
-
-For example: `cmake-format -c .cmake-format.yml -i CMakeLists.txt`
-
-### Yaml
-
-All yaml files should be linted with [yamllint](https://github.com/adrienverge/yamllint).
-
-For example: `yamllint .lgtm.yml`
+```
+$ pre-commit run --all-files
+```
 
 *******************************************************************************
 
