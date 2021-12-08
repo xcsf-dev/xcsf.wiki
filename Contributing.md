@@ -4,7 +4,7 @@ Remember to add your `@author` at the top of each modified source file. New file
 
 *******************************************************************************
 
-## Style guides
+## Style Guides
 
 Each data structure and function should be documented with [Doxygen comments](https://www.doxygen.nl/manual/docblocks.html). Please try to follow the general style of existing code by using [const-correctness](https://en.wikipedia.org/wiki/Const_(computer_programming)) and avoid hiding `struct` with typedefs to aid comprehension. Python code should be linted with [pylint](https://www.pylint.org); a perfect score is not necessary, but try to clean up as much as is reasonable. Yaml files should also be linted with [yamllint](https://github.com/adrienverge/yamllint).
 
@@ -28,7 +28,7 @@ $ pre-commit run --all-files
 
 *******************************************************************************
 
-## Version numbering
+## Version Numbering
 
 Version number format: `MAJOR.MINOR.BUILD` - specified in `xcsf.h` and `CMakeLists.txt` (PROJECT_VERSION)
 and `setup.py`.
