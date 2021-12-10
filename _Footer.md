@@ -1,0 +1,1 @@
+This project is released under the GNU General Public [License](LICENSE.md) v3.0 (GPLv3).
