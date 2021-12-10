@@ -1,1 +1,1 @@
-This project is released under the GNU General Public [License](LICENSE.md) v3.0 (GPLv3).
+This project is released under the GNU General Public [License](https://github.com/rpreen/xcsf/blob/master/LICENSE.md) v3.0 (GPLv3).
