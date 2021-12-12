@@ -1,6 +1,6 @@
 ## PyPI
 
-Some pre-compiled [wheels](https://pypi.org/project/xcsf/#files) are available within 
+Some compiled [wheels](https://pypi.org/project/xcsf/#files) are available within 
 the [pip](https://pypi.org/project/xcsf/) package manager, as well as a source distribution.
 
 ```
