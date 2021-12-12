@@ -1,3 +1,20 @@
+## PyPI
+
+Some [wheels](https://pypi.org/project/xcsf/#files) are available within the 
+[pip](https://pypi.org/project/xcsf/) package manager, as well as a source 
+distribution.
+
+```
+$ pip install --upgrade pip # ensure the latest version is installed
+$ pip install wheel
+$ pip install xcsf
+```
+
+If installed in this way, the examples will need to be copied from the repository. 
+If this fails to work, see the instructions above.
+
+*******************************************************************************
+
 ## Requirements
 
 Stand-alone binary:
@@ -71,21 +88,6 @@ $ make doc
 ```
 
 Alternatively see: [XCSF documentation](https://rpreen.github.io/xcsf/).
-
-### PyPI
-
-Some [wheels](https://pypi.org/project/xcsf/#files) are available within the 
-[pip](https://pypi.org/project/xcsf/) package manager, as well as a source 
-distribution.
-
-```
-$ pip install --upgrade pip # ensure the latest version is installed
-$ pip install wheel
-$ pip install xcsf
-```
-
-If installed in this way, the examples will need to be copied from the repository. 
-If this fails to work, see the instructions above.
 
 *******************************************************************************
 
