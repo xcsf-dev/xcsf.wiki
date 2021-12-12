@@ -11,7 +11,7 @@ $ pip install xcsf
 ```
 
 If installed in this way, the examples will need to be copied from the repository. 
-If this fails to work, see the instructions above.
+If this fails to work, see the instructions below.
 
 *******************************************************************************
 
