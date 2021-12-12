@@ -969,3 +969,35 @@ but with 10% probability the rate is randomly reselected.
 * M. Serpell and J. E. Smith (2010) "Self-adaptation of mutation operator and
   probability for permutation representations in genetic algorithms"
   https://doi.org/10.1162/EVCO_a_00006
+
+*******************************************************************************
+
+## Static Type Checking
+
+An [XCSF stub](https://github.com/rpreen/xcsf/blob/master/xcsf/__init__.pyi)
+is provided for performing static type checking with [mypy](https://github.com/python/mypy).
+
+For example:
+```
+$ mypy --ignore-missing-imports example_rmux.py
+```
+
+To enable strict type checking of arguments, an 
+[XCSF types](https://github.com/rpreen/xcsf/blob/master/xcsf/utils/types.py) module is provided.
+These can then be added as type hints to Python code. For example:
+
+```python
+from __future__ import annotations
+from xcsf.utils.types import NeuralActivationType, NeuralLayerType, NeuralLayerArgs
+
+ACTIVATION: NeuralActivationType = "sselu" # fails mypy
+ACTIVATION: NeuralActivationType = "selu" # passes mypy
+
+LAYER_TYPE: NeuralLayerType = "connectedd" # fails mypy
+LAYER_TYPE: NeuralLayerType = "connected" # passes mypy
+
+layer_connected: NeuralLayerArgs = {
+     "type": LAYER_TYPE,
+     "activation": ACTIVATION,
+}
+```
