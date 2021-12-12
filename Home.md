@@ -50,6 +50,20 @@ A schematic illustration of XCSF is shown above. For supervised learning, a sing
                                                                                                  
 A number of interacting pressures have been identified. A set pressure provides more frequent reproduction opportunities for more general rules. In opposition is a fitness pressure which represses the reproduction of inaccurate and over-general rules. Many forms of *cl.C*, *cl.A*, and *cl.P* have been used for classifier knowledge representation since the original ternary conditions, integer actions, and scalar predictions. Some of these are implemented here.
 
+*Related Literature:*
+
+* S. W. Wilson (1995) "Classifier fitness based on accuracy"
+  https://doi.org/10.1162/evco.1995.3.2.149
+* S. W. Wilson (2001) "Function approximation with a classifier system"
+* S. W. Wilson (2002) "Classifiers that approximate functions"
+  https://doi.org/10.1023/A:1016535925043
+* M. V. Butz (2006) "Rule-based evolutionary online learning systems"
+  https://doi.org/10.1007/b104669
+* L. Bull (2015) "A brief history of learning classifier systems: From CS-1 to
+  XCS and its variants" https://doi.org/10.1007/s12065-015-0125-y
+* R. J. Urbanowicz and W. N. Browne (2017) "Introduction to learning classifier
+  systems" https://doi.org/10.1007/978-3-662-55007-6
+
 *******************************************************************************
 
 ## Features
