@@ -30,7 +30,7 @@ xcs.LOSS_FUNC = 'mae' # mean absolute error
 xcs.LOSS_FUNC = 'mse' # mean squared error
 xcs.LOSS_FUNC = 'rmse' # root mean squared error
 xcs.LOSS_FUNC = 'log' # log loss (cross-entropy)
-xcs.LOSS_FUNC = 'binary-log' # binary log loss
+xcs.LOSS_FUNC = 'binary_log' # binary log loss
 xcs.LOSS_FUNC = 'onehot' # one-hot encoding classification error
 xcs.LOSS_FUNC = 'huber' # Huber error
 xcs.HUBER_DELTA = 1 # delta parameter for Huber error calculation
@@ -123,7 +123,7 @@ self-adaptive mutation rate ([log normal](#notes)) is used.
 ```python
 args = {
     'bits': 2, # number of bits per float to binarise inputs
-    'p-dontcare': 0.5, # don't care probability during covering
+    'p_dontcare': 0.5, # don't care probability during covering
 }
 xcs.condition('ternary', args)
 ```
@@ -147,7 +147,7 @@ each centre and spread value.
 args = {
     'min': 0, # minimum value of a center
     'max': 1, # maximum value of a center
-    'min-spread': 0.1, # minimum initial spread
+    'min_spread': 0.1, # minimum initial spread
     'eta': 0, # gradient descent rate for moving centers to mean inputs matched
 }
 xcs.condition('hyperrectangle', args)
@@ -181,11 +181,11 @@ functions.
 args = {
     'min': 0, # minimum value of a constant
     'max': 1, # maximum value of a constant
-    'n-constants': 100, # number of (global) constants available
-    'init-depth': 5, # initial depth of a tree
-    'max-len': 10000, # maximum initial length of a tree
+    'n_constants': 100, # number of (global) constants available
+    'init_depth': 5, # initial depth of a tree
+    'max_len': 10000, # maximum initial length of a tree
 }
-xcs.condition('tree-gp', args)
+xcs.condition('tree_gp', args)
 ```
 
 Also, see [Visualising GP Trees](#Visualising-GP-Trees).
@@ -230,13 +230,13 @@ Subsumption is not implemented.
 
 ```python
 args = {
-    'max-k': 2, # number of connections per node
-    'max-t': 10, # maximum number of cycles to update graphs
+    'max_k': 2, # number of connections per node
+    'max_t': 10, # maximum number of cycles to update graphs
     'n': 20, # number of nodes in the graph
-    'evolve-cycles': True, # whether to evolve the number of update cycles
+    'evolve_cycles': True, # whether to evolve the number of update cycles
 }
 xcs.condition('dgp', args)
-xcs.condition('rule-dgp', args) # conditions + actions in single DGP graphs
+xcs.condition('rule_dgp', args) # conditions + actions in single DGP graphs
 ```
 
 Also, see [Visualising DGP Graphs](#Visualising-DGP-Graphs).
@@ -254,11 +254,11 @@ Also, see [Visualising DGP Graphs](#Visualising-DGP-Graphs).
 
 ### Neural Networks
 
-Condition output layers should be set to a single neuron, i.e., ```'n-init':
+Condition output layers should be set to a single neuron, i.e., ```'n_init':
 1```. A classifier matches an input if this output neuron is greater than 0.5.
 
 When used to represent conditions and actions within a single network ("rules")
-the output layers should be ```'n-init': 1 + binary``` where binary is the
+the output layers should be ```'n_init': 1 + binary``` where binary is the
 number of outputs required to output binary actions. For example, for 8
 actions, 3 binary outputs are required and the output layer should contain 4
 neurons. Again, the neuron states of the action outputs are discretised with
@@ -268,7 +268,7 @@ See [Neural Network Initialisation](#neural-network-initialisation).
 
 ```python
 xcs.condition('neural', layer_args)
-xcs.condition('rule-neural', layer_args) # conditions + actions in single neural nets
+xcs.condition('rule_neural', layer_args) # conditions + actions in single neural nets
 ```
 
 *Related Literature:*
@@ -340,7 +340,7 @@ xcs.prediction('constant')
 
 ### Normalised Least Mean Squares
 
-If `eta` is evolved, the rate is initialised uniformly random `[eta-min, eta]`.
+If `eta` is evolved, the rate is initialised uniformly random `[eta_min, eta]`.
 Offspring inherit the rate and a single ([log normal](#notes)) self-adaptive
 mutation rate specifies the standard deviation used to sample a random Gaussian
 (with zero mean) which is added to `eta` (similar to evolution strategies).
@@ -349,11 +349,11 @@ mutation rate specifies the standard deviation used to sample a random Gaussian
 args = {
     'x0': 1, # offset value
     'eta': 0.1, # gradient descent update rate (maximum value, if evolved)
-    'eta-min': 0.0001, # minimum gradient descent update rate (if evolved)
-    'evolve-eta': True, # whether to evolve the gradient descent rate
+    'eta_min': 0.0001, # minimum gradient descent update rate (if evolved)
+    'evolve_eta': True, # whether to evolve the gradient descent rate
 }
-xcs.prediction('nlms-linear', args)
-xcs.prediction('nlms-quadratic', args)
+xcs.prediction('nlms_linear', args)
+xcs.prediction('nlms_quadratic', args)
 ```
 
 *Related Literature:*
@@ -367,11 +367,11 @@ xcs.prediction('nlms-quadratic', args)
 ```python
 args = {
     'x0': 1, # offset value
-    'rls-scale-factor': 1000, # initial diagonal values of the gain-matrix
-    'rls-lambda': 1, # forget rate (small values may be unstable)
+    'rls_scale_factor': 1000, # initial diagonal values of the gain-matrix
+    'rls_lambda': 1, # forget rate (small values may be unstable)
 }
-xcs.prediction('rls-linear', args)
-xcs.prediction('rls-quadratic', args)
+xcs.prediction('rls_linear', args)
+xcs.prediction('rls_quadratic', args)
 ```
 
 *Related Literature:*
@@ -382,7 +382,7 @@ xcs.prediction('rls-quadratic', args)
 
 ### Neural Networks
 
-Output layer should be ```'n-init': y_dim```.
+Output layer should be ```'n_init': y_dim```.
 See [Neural Network Initialisation](#neural-network-initialisation).
 
 ```python
@@ -444,17 +444,17 @@ layer_args = {
     'layer_0': {
         'type': 'connected', # layer type
         'activation': 'relu', # activation function
-        'evolve-weights': True, # whether to evolve weights
-        'evolve-connect': True, # whether to evolve connectivity
-        'evolve-functions': True, # whether to evolve activation function
-        'evolve-neurons': True, # whether to evolve the number of neurons
-        'max-neuron-grow': 5, # maximum number of neurons to add or remove per mut
-        'n-init': 10, # initial number of neurons
-        'n-max': 100, # maximum number of neurons (if evolved)
-        'sgd-weights': True, # whether to use gradient descent (only for predictions)
-        'evolve-eta': True, # whether to evolve the gradient descent rate   
+        'evolve_weights': True, # whether to evolve weights
+        'evolve_connect': True, # whether to evolve connectivity
+        'evolve_functions': True, # whether to evolve activation function
+        'evolve_neurons': True, # whether to evolve the number of neurons
+        'max_neuron_grow': 5, # maximum number of neurons to add or remove per mut
+        'n_init': 10, # initial number of neurons
+        'n_max': 100, # maximum number of neurons (if evolved)
+        'sgd_weights': True, # whether to use gradient descent (only for predictions)
+        'evolve_eta': True, # whether to evolve the gradient descent rate   
         'eta': 0.1, # gradient descent update rate (maximum value, if evolved)
-        'eta-min': 0.0001, # minimum gradient descent update rate (if evolved)
+        'eta_min': 0.0001, # minimum gradient descent update rate (if evolved)
         'momentum': 0.9, # momentum for gradient descent update
         'decay': 0, # weight decay during gradient descent update
     },       
@@ -479,7 +479,7 @@ layer_args = {
     'layer_0': {
         'type': 'lstm',
         'activation': 'tanh', # activation function
-        'recurrent-activation': 'logistic', # recurrent activation function
+        'recurrent_activation': 'logistic', # recurrent activation function
         ..., # other parameters same as for connected layers
     }
 }
@@ -494,7 +494,7 @@ layer_args = {
     'layer_0': {
         'type': 'connected',
         'activation': 'linear',
-        'n-init': N_ACTIONS, # number of (softmax) outputs
+        'n_init': N_ACTIONS, # number of (softmax) outputs
         ..., # other parameters same as for connected layers
     },       
     'layer_1': {
@@ -533,8 +533,8 @@ layer_args = {
 
 Convolutional layers require image inputs and produce image outputs. If used as
 the first layer, the width, height, and number of channels must be specified.
-If ```'evolve-neurons': True``` the number of filters will be evolved using an
-initial number of filters ```'n-init'``` and maximum number ```'n-max'```.
+If ```'evolve_neurons': True``` the number of filters will be evolved using an
+initial number of filters ```'n_init'``` and maximum number ```'n_max'```.
 
 ```python
 layer_args = {
@@ -544,7 +544,7 @@ layer_args = {
         'height': 16, # input height
         'width': 16, # input width
         'channels': 1, # number of input channels
-        'n-init': 6, # number of convolutional kernel filters
+        'n_init': 6, # number of convolutional kernel filters
         'size': 3, # the size of the convolution window
         'stride': 1, # the stride of the convolution window
         'pad': 1, # the padding of the convolution window
