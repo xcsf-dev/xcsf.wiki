@@ -977,7 +977,7 @@ but with 10% probability the rate is randomly reselected.
 An [XCSF stub](https://github.com/rpreen/xcsf/blob/master/xcsf/__init__.pyi)
 is provided for performing static type checking with [mypy](https://github.com/python/mypy).
 
-For example:
+For example, a basic check:
 ```
 $ mypy --ignore-missing-imports example_rmux.py
 ```
