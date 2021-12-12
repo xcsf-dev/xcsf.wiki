@@ -26,13 +26,13 @@ xcs.POP_INIT = True # whether to seed the population with random rules
 xcs.POP_SIZE = 200 # maximum population size
 xcs.MAX_TRIALS = 1000 # number of trials to execute for each xcs.fit()
 xcs.PERF_TRIALS = 1000 # number of trials to average performance output
-xcs.LOSS_FUNC = 'mae' # mean absolute error
-xcs.LOSS_FUNC = 'mse' # mean squared error
-xcs.LOSS_FUNC = 'rmse' # root mean squared error
-xcs.LOSS_FUNC = 'log' # log loss (cross-entropy)
-xcs.LOSS_FUNC = 'binary_log' # binary log loss
-xcs.LOSS_FUNC = 'onehot' # one-hot encoding classification error
-xcs.LOSS_FUNC = 'huber' # Huber error
+xcs.LOSS_FUNC = "mae" # mean absolute error
+xcs.LOSS_FUNC = "mse" # mean squared error
+xcs.LOSS_FUNC = "rmse" # root mean squared error
+xcs.LOSS_FUNC = "log" # log loss (cross-entropy)
+xcs.LOSS_FUNC = "binary_log" # binary log loss
+xcs.LOSS_FUNC = "onehot" # one-hot encoding classification error
+xcs.LOSS_FUNC = "huber" # Huber error
 xcs.HUBER_DELTA = 1 # delta parameter for Huber error calculation
 xcs.seed(seed) # sets the random number seed; uses the current time if not set
 
@@ -57,8 +57,8 @@ xcs.GAMMA = 0.95 # discount factor in calculating the reward for multistep probl
 xcs.P_EXPLORE = 0.9 # probability of exploring vs. exploiting in a multistep trial
 
 # Evolutionary Algorithm
-xcs.EA_SELECT_TYPE = 'roulette' # roulette wheel parental selection
-xcs.EA_SELECT_TYPE = 'tournament' # tournament parental selection
+xcs.EA_SELECT_TYPE = "roulette" # roulette wheel parental selection
+xcs.EA_SELECT_TYPE = "tournament" # tournament parental selection
 xcs.EA_SELECT_SIZE = 0.4 # fraction of set size for tournament parental selection
 xcs.THETA_EA = 50 # average set time between EA invocations
 xcs.LAMBDA = 2 # number of offspring to create each EA invocation (use multiples of 2)
@@ -105,7 +105,7 @@ the invocation frequency to a larger number than will ever be executed, e.g.,
 `THETA_EA = 5000000`. This can also be useful for debugging and benchmarking.
 
 ```python
-xcs.condition('dummy')
+xcs.condition("dummy")
 ```
 
 ### Ternary Bitstrings
@@ -122,10 +122,10 @@ self-adaptive mutation rate ([log normal](#notes)) is used.
 
 ```python
 args = {
-    'bits': 2, # number of bits per float to binarise inputs
-    'p_dontcare': 0.5, # don't care probability during covering
+    "bits": 2, # number of bits per float to binarise inputs
+    "p_dontcare": 0.5, # don't care probability during covering
 }
-xcs.condition('ternary', args)
+xcs.condition("ternary", args)
 ```
 
 *Related Literature:*
@@ -145,13 +145,13 @@ each centre and spread value.
 
 ```python
 args = {
-    'min': 0, # minimum value of a center
-    'max': 1, # maximum value of a center
-    'min_spread': 0.1, # minimum initial spread
-    'eta': 0, # gradient descent rate for moving centers to mean inputs matched
+    "min": 0, # minimum value of a center
+    "max": 1, # maximum value of a center
+    "min_spread": 0.1, # minimum initial spread
+    "eta": 0, # gradient descent rate for moving centers to mean inputs matched
 }
-xcs.condition('hyperrectangle', args)
-xcs.condition('hyperellipsoid', args)
+xcs.condition("hyperrectangle", args)
+xcs.condition("hyperellipsoid", args)
 ```
 
 *Related Literature:*
@@ -179,13 +179,13 @@ functions.
 
 ```python
 args = {
-    'min': 0, # minimum value of a constant
-    'max': 1, # maximum value of a constant
-    'n_constants': 100, # number of (global) constants available
-    'init_depth': 5, # initial depth of a tree
-    'max_len': 10000, # maximum initial length of a tree
+    "min": 0, # minimum value of a constant
+    "max": 1, # maximum value of a constant
+    "n_constants": 100, # number of (global) constants available
+    "init_depth": 5, # initial depth of a tree
+    "max_len": 10000, # maximum initial length of a tree
 }
-xcs.condition('tree_gp', args)
+xcs.condition("tree_gp", args)
 ```
 
 Also, see [Visualising GP Trees](#Visualising-GP-Trees).
@@ -230,13 +230,13 @@ Subsumption is not implemented.
 
 ```python
 args = {
-    'max_k': 2, # number of connections per node
-    'max_t': 10, # maximum number of cycles to update graphs
-    'n': 20, # number of nodes in the graph
-    'evolve_cycles': True, # whether to evolve the number of update cycles
+    "max_k": 2, # number of connections per node
+    "max_t": 10, # maximum number of cycles to update graphs
+    "n": 20, # number of nodes in the graph
+    "evolve_cycles": True, # whether to evolve the number of update cycles
 }
-xcs.condition('dgp', args)
-xcs.condition('rule_dgp', args) # conditions + actions in single DGP graphs
+xcs.condition("dgp", args)
+xcs.condition("rule_dgp", args) # conditions + actions in single DGP graphs
 ```
 
 Also, see [Visualising DGP Graphs](#Visualising-DGP-Graphs).
@@ -254,11 +254,11 @@ Also, see [Visualising DGP Graphs](#Visualising-DGP-Graphs).
 
 ### Neural Networks
 
-Condition output layers should be set to a single neuron, i.e., ```'n_init':
+Condition output layers should be set to a single neuron, i.e., ```"n_init":
 1```. A classifier matches an input if this output neuron is greater than 0.5.
 
 When used to represent conditions and actions within a single network ("rules")
-the output layers should be ```'n_init': 1 + binary``` where binary is the
+the output layers should be ```"n_init": 1 + binary``` where binary is the
 number of outputs required to output binary actions. For example, for 8
 actions, 3 binary outputs are required and the output layer should contain 4
 neurons. Again, the neuron states of the action outputs are discretised with
@@ -267,8 +267,8 @@ threshold 0.5. Subsumption is not implemented.
 See [Neural Network Initialisation](#neural-network-initialisation).
 
 ```python
-xcs.condition('neural', layer_args)
-xcs.condition('rule_neural', layer_args) # conditions + actions in single neural nets
+xcs.condition("neural", layer_args)
+xcs.condition("rule_neural", layer_args) # conditions + actions in single neural nets
 ```
 
 *Related Literature:*
@@ -288,7 +288,7 @@ A constant integer value. A single self-adaptive mutation rate ([log
 normal](#notes)) specifies the probability of randomly reselecting the value.
 
 ```python
-xcs.action('integer')
+xcs.action("integer")
 ```
 
 *Related Literature:*
@@ -302,7 +302,7 @@ Output layer should be a softmax.
 See [Neural Network Initialisation](#neural-network-initialisation).
 
 ```python
-xcs.action('neural', layer_args)
+xcs.action("neural", layer_args)
 ```
 
 *Related Literature:*
@@ -330,7 +330,7 @@ learning rate *&beta;*:
 
 ```python
 xcs.BETA = 0.1 # classifier update rate includes constant predictions
-xcs.prediction('constant')
+xcs.prediction("constant")
 ```
 
 *Related Literature:*
@@ -347,13 +347,13 @@ mutation rate specifies the standard deviation used to sample a random Gaussian
 
 ```python
 args = {
-    'x0': 1, # offset value
-    'eta': 0.1, # gradient descent update rate (maximum value, if evolved)
-    'eta_min': 0.0001, # minimum gradient descent update rate (if evolved)
-    'evolve_eta': True, # whether to evolve the gradient descent rate
+    "x0": 1, # offset value
+    "eta": 0.1, # gradient descent update rate (maximum value, if evolved)
+    "eta_min": 0.0001, # minimum gradient descent update rate (if evolved)
+    "evolve_eta": True, # whether to evolve the gradient descent rate
 }
-xcs.prediction('nlms_linear', args)
-xcs.prediction('nlms_quadratic', args)
+xcs.prediction("nlms_linear", args)
+xcs.prediction("nlms_quadratic", args)
 ```
 
 *Related Literature:*
@@ -366,12 +366,12 @@ xcs.prediction('nlms_quadratic', args)
 
 ```python
 args = {
-    'x0': 1, # offset value
-    'rls_scale_factor': 1000, # initial diagonal values of the gain-matrix
-    'rls_lambda': 1, # forget rate (small values may be unstable)
+    "x0": 1, # offset value
+    "rls_scale_factor": 1000, # initial diagonal values of the gain-matrix
+    "rls_lambda": 1, # forget rate (small values may be unstable)
 }
-xcs.prediction('rls_linear', args)
-xcs.prediction('rls_quadratic', args)
+xcs.prediction("rls_linear", args)
+xcs.prediction("rls_quadratic", args)
 ```
 
 *Related Literature:*
@@ -382,11 +382,11 @@ xcs.prediction('rls_quadratic', args)
 
 ### Neural Networks
 
-Output layer should be ```'n_init': y_dim```.
+Output layer should be ```"n_init": y_dim```.
 See [Neural Network Initialisation](#neural-network-initialisation).
 
 ```python
-xcs.prediction('neural', layer_args)
+xcs.prediction("neural", layer_args)
 ```
 
 *Related Literature:*
@@ -406,13 +406,13 @@ xcs.prediction('neural', layer_args)
 
 ```python
 layer_args = {
-    'layer_0': { # first hidden layer
-        'type': 'connected', # layer type
+    "layer_0": { # first hidden layer
+        "type": "connected", # layer type
         ..., # layer specific parameters
     },
     ..., # as many layers as desired
-    'layer_n': { # output layer
-        'type': 'connected', # layer type
+    "layer_n": { # output layer
+        "type": "connected", # layer type
         ..., # layer specific parameters
     },          
 }
@@ -424,39 +424,39 @@ Note: Neuron states are clamped [-100,100] before activations are applied.
 Weights are clamped [-10,10].
 
 ```python
-'logistic', # logistic [0,1]
-'relu', # rectified linear unit [0,inf]
-'tanh', # tanh [-1,1]
-'linear', # linear [-inf,inf]
-'gaussian', # Gaussian (0,1]
-'sin', # sine [-1,1]
-'cos', # cosine [-1,1]
-'softplus', # soft plus [0,inf]
-'leaky', # leaky rectified linear unit [-inf,inf]
-'selu', # scaled exponential linear unit [-1.7581,inf]
-'loggy', # logistic [-1,1]
+"logistic", # logistic [0,1]
+"relu", # rectified linear unit [0,inf]
+"tanh", # tanh [-1,1]
+"linear", # linear [-inf,inf]
+"gaussian", # Gaussian (0,1]
+"sin", # sine [-1,1]
+"cos", # cosine [-1,1]
+"softplus", # soft plus [0,inf]
+"leaky", # leaky rectified linear unit [-inf,inf]
+"selu", # scaled exponential linear unit [-1.7581,inf]
+"loggy", # logistic [-1,1]
 ```
 
 ### Connected Layers
 
 ```python
 layer_args = {
-    'layer_0': {
-        'type': 'connected', # layer type
-        'activation': 'relu', # activation function
-        'evolve_weights': True, # whether to evolve weights
-        'evolve_connect': True, # whether to evolve connectivity
-        'evolve_functions': True, # whether to evolve activation function
-        'evolve_neurons': True, # whether to evolve the number of neurons
-        'max_neuron_grow': 5, # maximum number of neurons to add or remove per mut
-        'n_init': 10, # initial number of neurons
-        'n_max': 100, # maximum number of neurons (if evolved)
-        'sgd_weights': True, # whether to use gradient descent (only for predictions)
-        'evolve_eta': True, # whether to evolve the gradient descent rate   
-        'eta': 0.1, # gradient descent update rate (maximum value, if evolved)
-        'eta_min': 0.0001, # minimum gradient descent update rate (if evolved)
-        'momentum': 0.9, # momentum for gradient descent update
-        'decay': 0, # weight decay during gradient descent update
+    "layer_0": {
+        "type": "connected", # layer type
+        "activation": "relu", # activation function
+        "evolve_weights": True, # whether to evolve weights
+        "evolve_connect": True, # whether to evolve connectivity
+        "evolve_functions": True, # whether to evolve activation function
+        "evolve_neurons": True, # whether to evolve the number of neurons
+        "max_neuron_grow": 5, # maximum number of neurons to add or remove per mut
+        "n_init": 10, # initial number of neurons
+        "n_max": 100, # maximum number of neurons (if evolved)
+        "sgd_weights": True, # whether to use gradient descent (only for predictions)
+        "evolve_eta": True, # whether to evolve the gradient descent rate   
+        "eta": 0.1, # gradient descent update rate (maximum value, if evolved)
+        "eta_min": 0.0001, # minimum gradient descent update rate (if evolved)
+        "momentum": 0.9, # momentum for gradient descent update
+        "decay": 0, # weight decay during gradient descent update
     },       
 }
 ```
@@ -465,8 +465,8 @@ layer_args = {
 
 ```python
 layer_args = {
-    'layer_0': {
-        'type': 'recurrent',
+    "layer_0": {
+        "type": "recurrent",
         ..., # other parameters same as for connected layers
     }
 }
@@ -476,10 +476,10 @@ layer_args = {
 
 ```python
 layer_args = {
-    'layer_0': {
-        'type': 'lstm',
-        'activation': 'tanh', # activation function
-        'recurrent_activation': 'logistic', # recurrent activation function
+    "layer_0": {
+        "type": "lstm",
+        "activation": "tanh", # activation function
+        "recurrent_activation": "logistic", # recurrent activation function
         ..., # other parameters same as for connected layers
     }
 }
@@ -491,15 +491,15 @@ Softmax layers can be composed of a linear connected layer and softmax:
 
 ```python
 layer_args = {
-    'layer_0': {
-        'type': 'connected',
-        'activation': 'linear',
-        'n_init': N_ACTIONS, # number of (softmax) outputs
+    "layer_0": {
+        "type": "connected",
+        "activation": "linear",
+        "n_init": N_ACTIONS, # number of (softmax) outputs
         ..., # other parameters same as for connected layers
     },       
-    'layer_1': {
-        'type': 'softmax',
-        'scale': 1, # softmax temperature
+    "layer_1": {
+        "type": "softmax",
+        "scale": 1, # softmax temperature
     },       
 }
 ```
@@ -508,9 +508,9 @@ layer_args = {
 
 ```python
 layer_args = {
-    'layer_0': {
-        'type': 'dropout',
-        'probability': 0.2, # probability of dropping an input
+    "layer_0": {
+        "type": "dropout",
+        "probability": 0.2, # probability of dropping an input
     }
 }
 ```
@@ -521,10 +521,10 @@ Gaussian noise adding layers.
 
 ```python
 layer_args = {
-    'layer_0': {
-        'type': 'noise',
-        'probability': 0.2, # probability of adding noise to an input
-        'scale': 1.0, # standard deviation of Gaussian noise added
+    "layer_0": {
+        "type": "noise",
+        "probability": 0.2, # probability of adding noise to an input
+        "scale": 1.0, # standard deviation of Gaussian noise added
     }
 }
 ```
@@ -533,25 +533,25 @@ layer_args = {
 
 Convolutional layers require image inputs and produce image outputs. If used as
 the first layer, the width, height, and number of channels must be specified.
-If ```'evolve_neurons': True``` the number of filters will be evolved using an
-initial number of filters ```'n_init'``` and maximum number ```'n_max'```.
+If ```"evolve_neurons": True``` the number of filters will be evolved using an
+initial number of filters ```"n_init"``` and maximum number ```"n_max"```.
 
 ```python
 layer_args = {
-    'layer_0': {
-        'type': 'convolutional',
-        'activation': 'relu', # activation function
-        'height': 16, # input height
-        'width': 16, # input width
-        'channels': 1, # number of input channels
-        'n_init': 6, # number of convolutional kernel filters
-        'size': 3, # the size of the convolution window
-        'stride': 1, # the stride of the convolution window
-        'pad': 1, # the padding of the convolution window
+    "layer_0": {
+        "type": "convolutional",
+        "activation": "relu", # activation function
+        "height": 16, # input height
+        "width": 16, # input width
+        "channels": 1, # number of input channels
+        "n_init": 6, # number of convolutional kernel filters
+        "size": 3, # the size of the convolution window
+        "stride": 1, # the stride of the convolution window
+        "pad": 1, # the padding of the convolution window
         ..., # other parameters same as for connected layers
     },       
-    'layer_1': {
-        'type': 'convolutional',
+    "layer_1": {
+        "type": "convolutional",
         ..., # parameters same as above; height, width, channels not needed
     },       
 }
@@ -564,20 +564,20 @@ the first layer, the width, height, and number of channels must be specified.
 
 ```python
 layer_args = {
-    'layer_0': {
-        'type': 'maxpool',
-        'height': 16, # input height
-        'width': 16, # input width
-        'channels': 1, # number of input channels
-        'size': 2, # the size of the maxpooling operation
-        'stride': 2, # the stride of the maxpooling operation
-        'pad': 0, # the padding of the maxpooling operation
+    "layer_0": {
+        "type": "maxpool",
+        "height": 16, # input height
+        "width": 16, # input width
+        "channels": 1, # number of input channels
+        "size": 2, # the size of the maxpooling operation
+        "stride": 2, # the stride of the maxpooling operation
+        "pad": 0, # the padding of the maxpooling operation
     },       
-    'layer_1': {
-        'type': 'maxpool',
-        'size': 2,
-        'stride': 2,
-        'pad': 0,
+    "layer_1": {
+        "type": "maxpool",
+        "size": 2,
+        "stride": 2,
+        "pad": 0,
     },       
 }
 ```
@@ -590,14 +590,14 @@ each input channel.
 
 ```python
 layer_args = {
-    'layer_0': {
-        'type': 'avgpool',
-        'height': 16, # input height
-        'width': 16, # input width
-        'channels': 1, # number of input channels
+    "layer_0": {
+        "type": "avgpool",
+        "height": 16, # input height
+        "width": 16, # input width
+        "channels": 1, # number of input channels
     },       
-    'layer_1': {
-        'type': 'avgpool',
+    "layer_1": {
+        "type": "avgpool",
     },       
 }
 ```
@@ -609,16 +609,16 @@ the first layer, the width, height, and number of channels must be specified.
 
 ```python
 layer_args = {
-    'layer_0': {
-        'type': 'upsample',
-        'height': 16, # input height
-        'width': 16, # input width
-        'channels': 1, # number of input channels
-        'stride': 2, # the stride of the upsampling operation
+    "layer_0": {
+        "type": "upsample",
+        "height": 16, # input height
+        "width": 16, # input width
+        "channels": 1, # number of input channels
+        "stride": 2, # the stride of the upsampling operation
     },       
-    'layer_1': {
-        'type': 'upsample',
-        'stride': 2,
+    "layer_1": {
+        "type": "upsample",
+        "stride": 2,
     },       
 }
 ```
@@ -630,13 +630,13 @@ layer_args = {
 To save the entire current state of XCSF to a binary file:
 
 ```python
-xcs.save('saved_name.bin')
+xcs.save("saved_name.bin")
 ```
 
 To load the entire state of XCSF from a binary file:
 
 ```python
-xcs.load('saved_name.bin')
+xcs.load("saved_name.bin")
 ```
 
 *******************************************************************************
@@ -697,7 +697,7 @@ xcs.pset_mean_cond_size() # returns the mean condition size
 xcs.pset_mean_pred_size() # returns the mean prediction size
 
 # Neural network specific - population set averages
-# 'layer' argument is an integer specifying the location of a layer: first layer=0
+# "layer" argument is an integer specifying the location of a layer: first layer=0
 xcs.pset_mean_pred_eta(layer) # returns the mean eta for a prediction layer
 xcs.pset_mean_pred_neurons(layer) # returns the mean number of neurons for a prediction layer
 xcs.pset_mean_pred_layers() # returns the mean number of layers in the prediction networks
@@ -728,11 +728,11 @@ print(json.dumps(parsed, indent=4))
 Example printing ternary conditions, integer actions, and fitnesses:
 
 ```python
-fitness = [cl['fitness'] for cl in parsed['classifiers']]
-ternary = [cl['condition']['string'] for cl in parsed['classifiers']]
-actions = [cl['action']['action'] for cl in parsed['classifiers']]
+fitness = [cl["fitness"] for cl in parsed["classifiers"]]
+ternary = [cl["condition"]["string"] for cl in parsed["classifiers"]]
+actions = [cl["action"]["action"] for cl in parsed["classifiers"]]
 for i in range(len(fitness)):
-    print('%s %d %.5f' % (ternary[i], actions[i], fitness[i]))
+    print("%s %d %.5f" % (ternary[i], actions[i], fitness[i]))
 ```
 
 Printing and returning the individual weights from neural networks is disabled by default. 
@@ -766,8 +766,8 @@ Example plotting the first classifier condition:
 import json
 from xcsf.utils.viz import TreeViz
 parsed = json.loads(xcs.json(True, True, True))
-trees = [cl['condition']['tree']['array'] for cl in parsed['classifiers']]
-TreeViz(trees[0], 'test')
+trees = [cl["condition"]["tree"]["array"] for cl in parsed["classifiers"]]
+TreeViz(trees[0], "test")
 ```
 
 Note this will require the graphviz package installed with:
@@ -791,10 +791,10 @@ Example plotting the first classifier condition and passing the error as a note:
 import json
 from xcsf.utils.viz import DGPViz
 parsed = json.loads(xcs.json(True, True, True))
-errors = [cl['error'] for cl in parsed['classifiers']]
-graphs = [cl['condition']['graph'] for cl in parsed['classifiers']]
-note = 'Error = %.5f' % errors[0]
-DGPViz(graphs[0], 'test', note=note)
+errors = [cl["error"] for cl in parsed["classifiers"]]
+graphs = [cl["condition"]["graph"] for cl in parsed["classifiers"]]
+note = "Error = %.5f" % errors[0]
+DGPViz(graphs[0], "test", note=note)
 ```
 
 *******************************************************************************
@@ -886,7 +886,7 @@ Initialise XCSF with a single (dummy) integer action. Set
 ```python
 import xcsf
 xcs = xcsf.XCS(x_dim, y_dim, 1) # single action
-xcs.action('integer') # dummy integer actions
+xcs.action("integer") # dummy integer actions
 ```
 
 ### Fitting
