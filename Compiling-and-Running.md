@@ -78,10 +78,6 @@ Some [wheels](https://pypi.org/project/xcsf/#files) are available within the
 [pip](https://pypi.org/project/xcsf/) package manager, as well as a source 
 distribution.
 
-For GNU/Linux, some [manylinux](https://github.com/pypa/manylinux) 
-binary distributions are available. A Windows wheel is also available, 
-built with Python 3.10.
-
 ```
 $ pip install --upgrade pip # ensure the latest version is installed
 $ pip install wheel
@@ -90,24 +86,6 @@ $ pip install xcsf
 
 If installed in this way, the examples will need to be copied from the repository. 
 If this fails to work, see the instructions above.
-
-To build your own wheel, from the source directory containing `setup.py`:
-
-```
-$ python3 -m pip wheel .
-```
-
-The GNU/Linux wheels were built as follows:
-
-```
-$ sudo docker pull quay.io/pypa/manylinux2014_x86_64
-$ sudo docker run -it -v $(pwd):/io quay.io/pypa/manylinux2014_x86_64
-$ yum install python3-devel
-$ for PYBIN in /opt/python/*/bin; do "${PYBIN}/pip" wheel /io/ -w wheelhouse/; done
-$ python3 -m pip install auditwheel
-$ for WHEEL in wheelhouse/*; do auditwheel repair "${WHEEL}"; done
-$ rm wheelhouse/*linux_x86_64.whl
-```
 
 *******************************************************************************
 
