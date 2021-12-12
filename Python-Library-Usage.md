@@ -174,7 +174,7 @@ args = {
 xcs.condition("tree_gp", args)
 ```
 
-Also, see [Visualising GP Trees](#Visualising-GP-Trees).
+See also: [Visualising GP Trees](#Visualising-GP-Trees).
 
 *Related Literature:*
 
@@ -225,7 +225,7 @@ xcs.condition("dgp", args)
 xcs.condition("rule_dgp", args) # conditions + actions in single DGP graphs
 ```
 
-Also, see [Visualising DGP Graphs](#Visualising-DGP-Graphs).
+See also: [Visualising DGP Graphs](#Visualising-DGP-Graphs).
 
 *Related Literature:*
 
