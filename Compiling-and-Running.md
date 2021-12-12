@@ -5,7 +5,7 @@ Some [wheels](https://pypi.org/project/xcsf/#files) are available within the
 distribution.
 
 ```
-$ pip install --upgrade pip # ensure the latest version is installed
+$ pip install --upgrade pip
 $ pip install wheel
 $ pip install xcsf
 ```
