@@ -1,8 +1,7 @@
 ## PyPI
 
-Some [wheels](https://pypi.org/project/xcsf/#files) are available within the 
-[pip](https://pypi.org/project/xcsf/) package manager, as well as a source 
-distribution.
+Some pre-compiled [wheels](https://pypi.org/project/xcsf/#files) are available within 
+the [pip](https://pypi.org/project/xcsf/) package manager, as well as a source distribution.
 
 ```
 $ pip install --upgrade pip
