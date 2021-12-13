@@ -9,8 +9,8 @@ $ pip install wheel
 $ pip install xcsf
 ```
 
-If installed in this way, the examples will need to be copied from the repository. 
-If this fails to work, see the instructions below.
+If installed in this way, the [examples](https://github.com/rpreen/xcsf/tree/master/python)
+will need to be copied from the repository. If this fails to work, see the instructions below.
 
 *******************************************************************************
 
