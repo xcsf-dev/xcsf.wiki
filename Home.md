@@ -68,7 +68,7 @@ A number of interacting pressures have been identified. A set pressure provides 
 
 ## Features
 
-This project implements both [supervised learning](https://en.wikipedia.org/wiki/Supervised_learning) via the updating of match set predictions directly and [reinforcement learning](https://en.wikipedia.org/wiki/Reinforcement_learning) via the updating of action set predictions with an environment reward. All mutation rates self-adapted. See `cfg/default.ini` for a list of options.
+This project implements both [supervised learning](https://en.wikipedia.org/wiki/Supervised_learning) via the updating of match set predictions directly and [reinforcement learning](https://en.wikipedia.org/wiki/Reinforcement_learning) via the updating of action set predictions with an environment reward. All mutation rates self-adapted.
 
 ### Python Library
 
