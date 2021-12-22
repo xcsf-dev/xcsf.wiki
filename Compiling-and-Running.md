@@ -94,7 +94,8 @@ Alternatively see: [XCSF documentation](https://rpreen.github.io/xcsf/).
 
 ### Stand-alone
 
-Default parameters are hard-coded. These are overridden by `default.ini` at runtime.
+Default parameters are hard-coded. These are overridden by `default.json` at runtime.
+The JSON configuration file follows a similar structure to the [Python library](Python-Library-Usage).
 Currently there are 3 built-in problem environments: {csv, mp, maze}.
 
 Example real-multiplexer classification:
