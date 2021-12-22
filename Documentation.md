@@ -32,13 +32,12 @@ The sub-structures containing groups of parameters are:
 Every parameter needs the following tasks implemented:
 1) setting the parameter value - this provides a single point at which the values change and minimums and maximums can be defined to help users and avoid undefined behaviour;
 2) setting the default parameter value;
-3) returning the parameter as a JSON formatted string;
-4) printing the parameter value (using the JSON function);
-5) saving the parameter value to persistent storage;
-6) loading the parameter value from persistent storage;
+3) exporting the parameter as a JSON formatted string;
+4) importing the parameter with a JSON string;
+5) printing the parameter value (using the JSON export function);
+6) saving the parameter value to persistent storage;
+7) loading the parameter value from persistent storage;
 
 These functions for general parameters are defined within `param.c`. For the above-mentioned sub-structures, the functions are located within the respective `*.c` files. These can then be accessed through the XCSF structure, e.g., ```xcsf->cond->bits```.
-
-To enable the values to be read from the ini configuration file they must also be added to `config.c`.
 
 Finally, to enable the parameters to be set by Python, they need to be added to `pybind_wrapper.cpp`.
