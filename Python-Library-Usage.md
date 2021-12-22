@@ -165,8 +165,8 @@ functions.
 
 ```python
 args = {
-    "min": 0, # minimum value of a constant
-    "max": 1, # maximum value of a constant
+    "min_constant": 0, # minimum value of a constant
+    "max_constant": 1, # maximum value of a constant
     "n_constants": 100, # number of (global) constants available
     "init_depth": 5, # initial depth of a tree
     "max_len": 10000, # maximum initial length of a tree
