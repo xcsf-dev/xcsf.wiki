@@ -40,4 +40,4 @@ Every parameter needs the following tasks implemented:
 
 These functions for general parameters are defined within `param.c`. For the above-mentioned sub-structures, the functions are located within the respective `*.c` files. These can then be accessed through the XCSF structure, e.g., ```xcsf->cond->bits```.
 
-Finally, to enable the parameters to be set by Python, they need to be added to `pybind_wrapper.cpp`.
+Finally, to enable the parameters to be set by Python, they may also need to be added to `pybind_wrapper.cpp`.
