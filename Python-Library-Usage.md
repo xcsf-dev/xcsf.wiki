@@ -741,7 +741,9 @@ print(json.dumps(parsed_args, indent=4))
 
 ## Seeding the Population
 
-The `json_insert()` function can be used to insert a single new classifier into the population.
+Classifiers can be inserted into the population in a number of ways.
+
+The `json_insert_cl()` function can be used to insert a single new classifier into the population.
 The new classifier is initialised with a random condition, action, prediction, and then
 any supplied properties overwrite these values. This means that all properties are optional.
 If the population set numerosity exceeds `xcs.POP_SIZE` after inserting the rule, the standard
@@ -784,8 +786,22 @@ cl_dict = {
 }
 
 json_str = json.dumps(cl_dict) # dictionary to JSON
-xcs.json_insert(json_str)
+xcs.json_insert_cl(json_str)
 xcs.print_pset(True, True, True)
+```
+
+Multiple classifiers can be added with a single JSON string with `json_insert()`.
+
+Additionally, the entire population set can be written in JSON format to a plain text file:
+
+```python
+xcs.json_write("pset.txt")
+```
+
+And read into the population with:
+
+```python
+xcs.json_read("pset.txt")
 ```
 
 *******************************************************************************
