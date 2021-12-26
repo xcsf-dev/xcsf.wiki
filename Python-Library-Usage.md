@@ -790,7 +790,7 @@ xcs.json_insert_cl(json_str)
 xcs.print_pset(True, True, True)
 ```
 
-Multiple classifiers can be added with a single JSON string with `json_insert()`.
+Multiple classifiers can be added through the same mechanism as a single JSON string with `json_insert()`.
 
 Additionally, the entire population set can be written in JSON format to a plain text file:
 
