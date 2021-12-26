@@ -744,6 +744,8 @@ print(json.dumps(parsed_args, indent=4))
 The `json_insert()` function can be used to insert a single new classifier into the population.
 The new classifier is initialised with a random condition, action, prediction, and then
 any supplied properties overwrite these values. This means that all properties are optional.
+If the population set numerosity exceeds `xcs.POP_SIZE` after inserting the rule, the standard
+roulette wheel deletion mechanism will be invoked to maintain the population limit.
 
 GP trees and neural networks are not yet implemented.
 
