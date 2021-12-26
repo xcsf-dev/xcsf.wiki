@@ -795,13 +795,13 @@ Multiple classifiers can be added through the same mechanism as a single JSON st
 Additionally, the entire population set can be written in JSON format to a plain text file:
 
 ```python
-xcs.json_write("pset.txt")
+xcs.json_write("pset.json")
 ```
 
 And read into the population with:
 
 ```python
-xcs.json_read("pset.txt")
+xcs.json_read("pset.json")
 ```
 
 *******************************************************************************
