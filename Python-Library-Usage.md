@@ -739,8 +739,6 @@ print(json.dumps(parsed_args, indent=4))
 
 *******************************************************************************
 
-*******************************************************************************
-
 ## Seeding the Population
 
 The `json_insert()` function can be used to insert a single new classifier into the population.
