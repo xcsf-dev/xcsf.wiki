@@ -745,7 +745,7 @@ print(json.dumps(parsed_args, indent=4))
 
 The `json_insert()` function can be used to insert a single new classifier into the population.
 The new classifier is initialised with a random condition, action, prediction, and then
-any supplied properties are overwrite these values. This means that all properties are optional.
+any supplied properties overwrite these values. This means that all properties are optional.
 
 Example inserting a rule with specified a hyperrectangle condition and action, while the prediction
 is initialised as normal.
