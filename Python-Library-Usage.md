@@ -772,7 +772,7 @@ cl_dict = {
         "type": "hyperrectangle",
         "center": [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8],
         "spread": [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8],
-        "mutation": [0.2]
+        "mutation": [0.2] # this parameter still self-adapts
     },
     "action": {
         "type": "integer",
