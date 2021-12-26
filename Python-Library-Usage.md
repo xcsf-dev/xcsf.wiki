@@ -804,6 +804,10 @@ And read into the population with:
 xcs.json_read("pset.json")
 ```
 
+Note that this is not the recommended way to backup the system to persistent storage since temporary
+memory buffers (e.g., update matrices) and parameters are not saved and reloaded. For this purpose,
+see [Saving and Loading XCSF](#Saving-and-Loading-XCSF).
+
 *******************************************************************************
 
 ## Visualising GP Trees
