@@ -753,7 +753,7 @@ is initialised as normal.
 ```python
 import json
 import xcsf
-xcs = xcsf.XCS(8, 1, 1)
+xcs = xcsf.XCS(8, 1, 2)
 xcs.condition("hyperrectangle")
 xcs.action("integer")
 xcs.prediction("nlms_linear")
