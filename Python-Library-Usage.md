@@ -739,6 +739,53 @@ print(json.dumps(parsed_args, indent=4))
 
 *******************************************************************************
 
+*******************************************************************************
+
+## Seeding the Population
+
+The `json_insert()` function can be used to insert a single new classifier into the population.
+The new classifier is initialised with a random condition, action, prediction, and then
+any supplied properties are overwrite these values. This means that all properties are optional.
+
+Example inserting a rule with specified a hyperrectangle condition and action, while the prediction
+is initialised as normal.
+
+```python
+import json
+import xcsf
+xcs = xcsf.XCS(8, 1, 1)
+
+cl_dict = {
+    "error": 10, # each of these properties are optional
+    "fitness": 1.01,
+    "accuracy": 2,
+    "set_size": 100,
+    "numerosity": 2,
+    "experience": 3,
+    "time": 3,
+    "samples_seen": 2,
+    "samples_matched": 1,
+    "condition": {
+        "type": "hyperrectangle",
+        "center": [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8],
+        "spread": [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8],
+        "mutation": [0.2]
+    },
+    "action": {
+        "type": "integer",
+        "action": 1,
+        "mutation": [0.28]
+    }
+}
+
+json_str = json.dumps(cl_dict)) # dictionary to JSON
+xcs.json_insert(json_str)
+xcs.print_pset(True, True, True)
+exit()
+```
+
+*******************************************************************************
+
 ## Visualising GP Trees
 
 The `TreeViz` class from `viz.py` will generate a tree with [graphviz](https://pypi.org/project/graphviz/).
