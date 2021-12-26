@@ -779,7 +779,7 @@ cl_dict = {
     }
 }
 
-json_str = json.dumps(cl_dict)) # dictionary to JSON
+json_str = json.dumps(cl_dict) # dictionary to JSON
 xcs.json_insert(json_str)
 xcs.print_pset(True, True, True)
 exit()
