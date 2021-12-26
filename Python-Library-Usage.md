@@ -745,13 +745,16 @@ The `json_insert()` function can be used to insert a single new classifier into 
 The new classifier is initialised with a random condition, action, prediction, and then
 any supplied properties overwrite these values. This means that all properties are optional.
 
-Example inserting a rule with specified a hyperrectangle condition and action, while the prediction
+Example inserting a rule with specified hyperrectangle condition and action, while the prediction
 is initialised as normal.
 
 ```python
 import json
 import xcsf
 xcs = xcsf.XCS(8, 1, 1)
+xcs.condition("hyperrectangle")
+xcs.action("integer")
+xcs.prediction("nlms_linear")
 
 cl_dict = {
     "error": 10, # each of these properties are optional
