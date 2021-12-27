@@ -38,6 +38,7 @@ Python library:
 * `XCSF_PYLIB=ON` : Build the Python library (CMake default = OFF)
 * `PARALLEL=ON` : CPU parallelised matching, predicting, and updating with OpenMP (CMake default = ON)
 * `ENABLE_TESTS=ON` : Build and execute unit tests (CMake default = OFF)
+* `NATIVE_OPT=ON` : Optimise for the native system architecture (CMake default = ON)
   
 ### Ubuntu
 
