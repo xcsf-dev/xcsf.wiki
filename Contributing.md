@@ -30,8 +30,7 @@ $ pre-commit run --all-files
 
 ## Version Numbering
 
-Version number format: `MAJOR.MINOR.BUILD` - specified in `xcsf.h` and `CMakeLists.txt` (PROJECT_VERSION)
-and `setup.py`.
+Version number format: `MAJOR.MINOR.BUILD` - specified in `xcsf.h`, `CMakeLists.txt` and `setup.py`.
 
 * Increment `BUILD` number for minor bug fixes and changes that do not break compatability with file saving/loading.
 * Increment `MINOR` number for major bug fixes and changes that break compatability with file saving/loading.
