@@ -295,6 +295,8 @@ xcs.action("neural", layer_args)
 
 * T. O'Hara and L. Bull (2005) "A memetic accuracy-based neural learning
   classifier system"
+* P.-L. Lanzi and D. Loiacono (2007) "Classifier systems that compute action mappings" 
+  https://doi.org/10.1145/1276958.1277322
 * D. Howard, L. Bull, and P.-L. Lanzi (2015) "A cognitive architecture based on
   a learning classifier system with spiking classifiers"
   https://doi.org/10.1007/s11063-015-9451-4
