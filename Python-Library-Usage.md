@@ -331,7 +331,8 @@ xcs.prediction("constant")
 If `eta` is evolved, the rate is initialised uniformly random `[eta_min, eta]`.
 Offspring inherit the rate and a single ([log normal](#notes)) self-adaptive
 mutation rate specifies the standard deviation used to sample a random Gaussian
-(with zero mean) which is added to `eta` (similar to evolution strategies).
+(with zero mean) which is added to `eta` (similar to 
+[evolution strategies](https://en.wikipedia.org/wiki/Evolution_strategy)).
 
 ```python
 args = {
@@ -1009,8 +1010,9 @@ predictions. The smallest allowable mutation rate `MU_EPSILON = 0.0005`.
 Initially the rate is drawn at random ~U[MU_EPSILON,1]. Offspring inherit 
 the parent's rate, but with 10% probability the rate is randomly redrawn.
 * Log normal adaptation: selects rates using a log normal method (similar to
-evolution strategies). Initially the rate is selected at random from a uniform
-distribution ~U[MU_EPSILON,1]. Offspring inherit the parent's rate, before 
+[evolution strategies](https://en.wikipedia.org/wiki/Evolution_strategy)).
+Initially the rate is selected at random from a uniform distribution 
+~U[MU_EPSILON,1]. Offspring inherit the parent's rate, before 
 applying log normal adaptation: *&mu; &larr; &mu; e<sup>N(0,1)</sup>*.
 * Rate selection adaptation: selects rates from the following set of 10 values:
 `{0.0005, 0.001, 0.002, 0.003, 0.005, 0.01, 0.015, 0.02, 0.05, 0.1}`.
