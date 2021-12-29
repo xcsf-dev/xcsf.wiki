@@ -153,9 +153,10 @@ xcs.condition("hyperellipsoid", args)
 
 ### GP Trees
 
-GP trees currently use arithmetic operators from the set `{+,-,/,*}`. Return
-values from each node are clamped [-1000,1000]. The rule matches if the output
-node is greater than 0.5. Subsumption is not implemented.
+[GP](https://en.wikipedia.org/wiki/Genetic_programming) trees currently use 
+arithmetic operators from the set `{+,-,/,*}`. Return values from each node 
+are clamped [-1000,1000]. The rule matches if the output node is greater than 
+0.5. Subsumption is not implemented.
 
 Sub-tree crossover is applied with probability `P_CROSSOVER`. A single
 self-adaptive mutation rate ([rate selection](#notes)) is used to specify the
@@ -195,10 +196,11 @@ See also: [Visualising GP Trees](#Visualising-GP-Trees).
 
 ### DGP Graphs
 
-Temporally dynamic graphs with fuzzy symbolic functions selected from the CFMQVS set:
-`{fuzzy NOT, fuzzy AND, fuzzy OR}`. Each graph is initialised with a randomly
-selected function assigned to each node and random connectivity (including
-recurrent connections) and is synchronously updated in parallel for T cycles
+Temporally dynamic [graphs](https://en.wikipedia.org/wiki/Graph_(discrete_mathematics)) 
+with [fuzzy](https://en.wikipedia.org/wiki/Fuzzy_logic) symbolic functions selected 
+from the CFMQVS set: `{fuzzy NOT, fuzzy AND, fuzzy OR}`. Each graph is initialised 
+with a randomly selected function assigned to each node and random connectivity
+(including recurrent connections) and is synchronously updated in parallel for T cycles
 before sampling the output node(s). These graphs can exhibit inherent memory by
 retaining state across inputs. Inputs must be in the range [0,1].
 
