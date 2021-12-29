@@ -52,17 +52,13 @@ A number of interacting pressures have been identified. A set pressure provides 
 
 *Related Literature:*
 
-* S. W. Wilson (1995) "Classifier fitness based on accuracy"
-  https://doi.org/10.1162/evco.1995.3.2.149
+* S. W. Wilson (1995) "Classifier fitness based on accuracy" https://doi.org/10.1162/evco.1995.3.2.149
 * S. W. Wilson (2001) "Function approximation with a classifier system"
-* S. W. Wilson (2002) "Classifiers that approximate functions"
-  https://doi.org/10.1023/A:1016535925043
-* M. V. Butz (2006) "Rule-based evolutionary online learning systems"
-  https://doi.org/10.1007/b104669
-* L. Bull (2015) "A brief history of learning classifier systems: From CS-1 to
-  XCS and its variants" https://doi.org/10.1007/s12065-015-0125-y
-* R. J. Urbanowicz and W. N. Browne (2017) "Introduction to learning classifier
-  systems" https://doi.org/10.1007/978-3-662-55007-6
+* S. W. Wilson (2002) "Classifiers that approximate functions" https://doi.org/10.1023/A:1016535925043
+* M. V. Butz (2006) "Rule-based evolutionary online learning systems" https://doi.org/10.1007/b104669
+* R. J. Urbanowicz and J. H. Moore (2009) "Learning classifier systems: A complete introduction, review, and roadmap" https://doi.org/10.1155/2009/736398
+* L. Bull (2015) "A brief history of learning classifier systems: From CS-1 to XCS and its variants" https://doi.org/10.1007/s12065-015-0125-y
+* R. J. Urbanowicz and W. N. Browne (2017) "Introduction to learning classifier systems" https://doi.org/10.1007/978-3-662-55007-6
 
 *******************************************************************************
 
