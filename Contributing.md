@@ -8,10 +8,14 @@ Remember to add your `@author` at the top of each modified source file. New file
 
 Each data structure and function should be documented with [Doxygen comments](https://www.doxygen.nl/manual/docblocks.html). Please try to follow the general style of existing code by using [const-correctness](https://en.wikipedia.org/wiki/Const_(computer_programming)) and avoid typedefs to aid comprehension. Python code should be linted with [pylint](https://www.pylint.org); a perfect score is not necessary, but try to clean up as much as is reasonable. Python code should also be type checked with [mypy](https://github.com/python/mypy) and an [XCSF stub](Python-Library-Usage#Static-Type-Checking) is provided for this purpose. Yaml files should be linted with [yamllint](https://github.com/adrienverge/yamllint).
 
-A [pre-commit](https://pre-commit.com) configuration file is provided to automatically format:
-* C/C++ with [clang-format](https://clang.llvm.org/docs/ClangFormat.html);
-* CMakeLists with [cmake-format](https://github.com/cheshirekow/cmake_format);
-* Python with [black](https://github.com/psf/black);
+A [pre-commit](https://pre-commit.com) configuration file is provided to automatically:
+* Trim trailing whitespace and fix line endings;
+* Check for spelling errors;
+* Check and format JSON files;
+* Check Yaml files;
+* Format C/C++ with [clang-format](https://clang.llvm.org/docs/ClangFormat.html);
+* Format CMakeLists with [cmake-format](https://github.com/cheshirekow/cmake_format);
+* Format Python with [black](https://github.com/psf/black);
 * Upgrade Python syntax with [pyupgrade](https://github.com/asottile/pyupgrade).
 
 Pre-commit hooks can be setup as follows:
