@@ -15,6 +15,7 @@ A [pre-commit](https://pre-commit.com) configuration file is provided to automat
 * Check Yaml files;
 * Format C/C++ with [clang-format](https://clang.llvm.org/docs/ClangFormat.html);
 * Format CMakeLists with [cmake-format](https://github.com/cheshirekow/cmake_format);
+* Check Python with [flake8](https://github.com/pycqa/flake8);
 * Format Python with [black](https://github.com/psf/black);
 * Upgrade Python syntax with [pyupgrade](https://github.com/asottile/pyupgrade).
 
