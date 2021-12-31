@@ -23,7 +23,6 @@ Pre-commit hooks can be setup as follows:
 
 ```
 $ pip install pre-commit
-
 ```
 
 Then to run on all files in the repository:
