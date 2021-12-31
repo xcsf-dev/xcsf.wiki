@@ -23,13 +23,19 @@ Pre-commit hooks can be setup as follows:
 
 ```
 $ pip install pre-commit
-$ pre-commit install
+
 ```
 
-To check it's setup correctly run:
+Then to run on all files in the repository:
 
 ```
 $ pre-commit run --all-files
+```
+
+To install as a hook that executes with every `git commit`:
+
+```
+$ pre-commit install
 ```
 
 *******************************************************************************
