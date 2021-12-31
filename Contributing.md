@@ -19,7 +19,7 @@ A [pre-commit](https://pre-commit.com) configuration file is provided to automat
 * Format Python with [black](https://github.com/psf/black);
 * Upgrade Python syntax with [pyupgrade](https://github.com/asottile/pyupgrade).
 
-Pre-commit hooks can be setup as follows:
+Pre-commit can be setup as follows:
 
 ```
 $ pip install pre-commit
