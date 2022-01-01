@@ -903,7 +903,7 @@ Note this will require the graphviz package installed with:
 $ pip install graphviz
 ```
 
-Library Stub:
+TreeViz Stub:
 ```python
 def __init__(self, 
     tree: list[str], 
@@ -934,7 +934,7 @@ note = "Error = %.5f" % errors[0]
 DGPViz(graphs[0], "test", note=note)
 ```
 
-Library Stub:
+DGPViz Stub:
 ```python
 def __init__(self, 
     graph: dict, 
