@@ -1029,7 +1029,7 @@ def end_trial(self) -> None: ...
 @typing.overload
 def fit(
     self,
-    state: np.ndarray[Any, np.dtype[np.float64]], #  shape = (x_dim, )
+    state: np.ndarray[Any, np.dtype[np.float64]],  # shape = (x_dim, )
     action: int,
     reward: float,
 ) -> float: ...
@@ -1047,8 +1047,8 @@ Initialise XCSF with a single (dummy) integer action. Set
 
 ```python
 import xcsf
-xcs = xcsf.XCS(x_dim, y_dim, 1) # single action
-xcs.action("integer") # dummy integer actions
+xcs = xcsf.XCS(x_dim, y_dim, 1)  # single action
+xcs.action("integer")  # dummy integer actions
 ```
 
 ### Fitting
@@ -1189,11 +1189,11 @@ These can then be added as type hints to Python code. For example:
 from __future__ import annotations
 from xcsf.utils.types import NeuralActivationType, NeuralLayerType, NeuralLayerArgs
 
-ACTIVATION: NeuralActivationType = "sselu" # fails mypy
-ACTIVATION: NeuralActivationType = "selu" # passes mypy
+ACTIVATION: NeuralActivationType = "sselu"  # fails mypy
+ACTIVATION: NeuralActivationType = "selu"  # passes mypy
 
-LAYER_TYPE: NeuralLayerType = "connectedd" # fails mypy
-LAYER_TYPE: NeuralLayerType = "connected" # passes mypy
+LAYER_TYPE: NeuralLayerType = "connectedd"  # fails mypy
+LAYER_TYPE: NeuralLayerType = "connected"  # passes mypy
 
 layer_connected: NeuralLayerArgs = {
      "type": LAYER_TYPE,
