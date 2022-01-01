@@ -11,7 +11,7 @@ n_actions = 2  # number of actions or classes (1 for supervised learning)
 xcs = xcsf.XCS(x_dim, y_dim, n_actions)
 ```
 
-Stub:
+Library Stub:
 ```python
 def __init__(self, x_dim: int, y_dim: int, n_actions: int) -> None ...
 ```
@@ -636,7 +636,7 @@ xcs.load("saved_name.bin")
 
 Functions return the total number of elements written or read.
 
-Stub:
+Library Stub:
 ```python
 def save(self, filename: str) -> int: ...
 def load(self, filename: str) -> int: ...
@@ -659,7 +659,7 @@ Example retrieving the previously stored XCSF population from memory:
 xcs.retrieve()
 ```
 
-Stub:
+Library Stub:
 ```python
 def store(self) -> None: ...
 def retrieve(self) -> None: ...
@@ -684,7 +684,7 @@ print_prediction = True # whether to print the classifier predictions
 xcs.print_pset(print_condition, print_action, print_prediction)
 ```
 
-Stub:
+Library Stub:
 ```python
 def print_params(self) -> None: ...
 def print_pset(self, print_condition: bool, print_action: bool, print_prediction: bool) -> None: ...
@@ -722,7 +722,7 @@ xcs.pset_mean_cond_layers() # returns the mean number of layers in the condition
 xcs.pset_mean_cond_connections(layer) # returns the number of active connections for a condition layer
 ```
 
-Stub:
+Library Stub:
 ```python
 def aset_size(self) -> float: ...
 def mfrac(self) -> float: ...
@@ -776,7 +776,7 @@ for i in range(len(fitness)):
 Printing and returning the individual weights from neural networks is disabled by default. 
 To enable, change the flags in the `neural_json_export()` functions in `cond_neural.c`, `pred_neural.c`, etc.
 
-Stub:
+Library Stub:
 ```python
 def json(self, return_condition: bool, return_action: bool, return_prediction: bool) -> str: ...
 ```
@@ -794,7 +794,7 @@ parsed_args = json.loads(json_params)
 print(json.dumps(parsed_args, indent=4))
 ```
 
-Stub:
+Library Stub:
 ```python
 def json_parameters(self) -> str: ...
 ```
@@ -870,7 +870,7 @@ Note that this is not the recommended way to backup the system to persistent sto
 memory buffers (e.g., update matrices) and parameters are not saved and reloaded. For this purpose,
 see [Saving and Loading XCSF](#Saving-and-Loading-XCSF).
 
-Stub:
+Library Stub:
 ```python
 def json_insert(self, clset_json_str: str) -> None: ...
 def json_insert_cl(self, cl_json_str: str) -> None: ...
@@ -903,7 +903,7 @@ Note this will require the graphviz package installed with:
 $ pip install graphviz
 ```
 
-Stub:
+Library Stub:
 ```python
 def __init__(self, 
     tree: list[str], 
@@ -934,7 +934,7 @@ note = "Error = %.5f" % errors[0]
 DGPViz(graphs[0], "test", note=note)
 ```
 
-Stub:
+Library Stub:
 ```python
 def __init__(self, 
     graph: dict, 
@@ -1020,6 +1020,21 @@ See example using experience replay: `example_cartpole.py`.
 * A. Stein, R. Maier, L. Rosenbauer, and J. Hähner (2020) "XCS classifier
   system with experience replay" https://doi.org/10.1145/3377930.3390249
 
+Library Stub:
+```python
+def init_step(self) -> None: ...
+def init_trial(self) -> None: ...
+def end_step(self) -> None: ...
+def end_trial(self) -> None: ...
+@typing.overload
+def fit(
+    self,
+    state: np.ndarray[Any, np.dtype[np.float64]], #  shape = (x_dim, )
+    action: int,
+    reward: float,
+) -> float: ...
+```
+
 *******************************************************************************
 
 ## Supervised Learning
@@ -1053,6 +1068,16 @@ batch size of one by reshaping the data and set `xcs.MAX_TRIALS = 1`.
 train_error = xcs.fit(X_train, y_train, True)
 ```
 
+Library Stub:
+```python
+def fit(
+    self,
+    X_train: np.ndarray[Any, np.dtype[np.float64]],  # shape = (n_samples, x_dim)
+    y_train: np.ndarray[Any, np.dtype[np.float64]],  # shape = (n_samples, y_dim)
+    shuffle: bool,
+) -> float: ...
+```
+
 ### Scoring
 
 The `score()` function may be used as below to calculate the prediction error
@@ -1067,6 +1092,24 @@ as inputs.
 val_error = xcs.score(X_val, y_val)
 ```
 
+Library Stub:
+```python
+@typing.overload
+def score(
+    self,
+    X_val: np.ndarray[Any, np.dtype[np.float64]],  # shape = (n_samples, x_dim)
+    y_val: np.ndarray[Any, np.dtype[np.float64]],  # shape = (n_samples, y_dim)
+) -> float: ...
+
+@typing.overload
+def score(
+    self,
+    X_val: np.ndarray[Any, np.dtype[np.float64]],  # shape = (n_samples, x_dim)
+    y_val: np.ndarray[Any, np.dtype[np.float64]],  # shape = (n_samples, y_dim)
+    max_samples: int,
+) -> float: ...
+```
+
 ### Predicting
 
 The `predict()` function may be used as below to calculate the XCSF predictions
@@ -1076,6 +1119,14 @@ numpy array of shape (n_samples, y_dim).
 
 ```python
 predictions = xcs.predict(X_test)
+```
+
+Library Stub:
+```python
+def predict(
+    self, 
+    X_test: np.ndarray[Any, np.dtype[np.float64]],  # shape = (n_samples, x_dim)
+) -> np.ndarray[Any, np.dtype[np.float64]]: ...   # shape = (n_samples, y_dim)
 ```
 
 ### Examples
