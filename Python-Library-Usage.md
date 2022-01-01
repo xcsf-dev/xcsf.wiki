@@ -1,13 +1,17 @@
 ## Constructor
 
-XCSF can be initialised in the following way. The `x_dim` is an integer
-specifying the number of input feature variables; `y_dim` is an integer
-specifying the number of predicted target variables (1 for reinforcement
-learning); and `n_actions` is an integer specifying the number of actions or
-classes (1 for supervised learning).
+Stub:
+```python
+def __init__(self, x_dim: int, y_dim: int, n_actions: int) -> None ...
+```
 
+Example:
 ```python
 import xcsf
+
+x_dim = 8  # number of input feature variables
+y_dim = 1  # number of predicted target variables (1 for reinforcement learning)
+n_actions = 2  # number of actions or classes (1 for supervised learning)
 
 xcs = xcsf.XCS(x_dim, y_dim, n_actions)
 ```
@@ -21,52 +25,52 @@ may be overridden within Python by using the following properties:
 
 ```python
 # General XCSF
-xcs.OMP_NUM_THREADS = 8 # number of CPU cores to use 
-xcs.POP_INIT = True # whether to seed the population with random rules
-xcs.POP_SIZE = 200 # maximum population size
-xcs.MAX_TRIALS = 1000 # number of trials to execute for each xcs.fit()
-xcs.PERF_TRIALS = 1000 # number of trials to average performance output
-xcs.LOSS_FUNC = "mae" # mean absolute error
-xcs.LOSS_FUNC = "mse" # mean squared error
-xcs.LOSS_FUNC = "rmse" # root mean squared error
-xcs.LOSS_FUNC = "log" # log loss (cross-entropy)
-xcs.LOSS_FUNC = "binary_log" # binary log loss
-xcs.LOSS_FUNC = "onehot" # one-hot encoding classification error
-xcs.LOSS_FUNC = "huber" # Huber error
-xcs.HUBER_DELTA = 1 # delta parameter for Huber error calculation
-xcs.seed(seed) # sets the random number seed; uses the current time if not set
+xcs.OMP_NUM_THREADS = 8  # number of CPU cores to use 
+xcs.POP_INIT = True  # whether to seed the population with random rules
+xcs.POP_SIZE = 200  # maximum population size
+xcs.MAX_TRIALS = 1000  # number of trials to execute for each xcs.fit()
+xcs.PERF_TRIALS = 1000  # number of trials to average performance output
+xcs.LOSS_FUNC = "mae"  # mean absolute error
+xcs.LOSS_FUNC = "mse"  # mean squared error
+xcs.LOSS_FUNC = "rmse"  # root mean squared error
+xcs.LOSS_FUNC = "log"  # log loss (cross-entropy)
+xcs.LOSS_FUNC = "binary_log"  # binary log loss
+xcs.LOSS_FUNC = "onehot"  # one-hot encoding classification error
+xcs.LOSS_FUNC = "huber"  # Huber error
+xcs.HUBER_DELTA = 1  # delta parameter for Huber error calculation
+xcs.seed(seed)  # sets the random number seed; uses the current time if not set
 
 # General Classifier
-xcs.E0 = 0.01 # target error, under which accuracy is set to 1
-xcs.ALPHA = 0.1 # accuracy offset for rules above E0 (1=disabled)
-xcs.NU = 5 # accuracy slope for rules with error above E0
-xcs.BETA = 0.1 # learning rate for updating error, fitness, and set size
-xcs.DELTA = 0.1 # fraction of least fit classifiers to increase deletion vote
-xcs.THETA_DEL = 20 # min experience before fitness used in probability of deletion
-xcs.INIT_FITNESS = 0.01 # initial classifier fitness
-xcs.INIT_ERROR = 0 # initial classifier error
-xcs.M_PROBATION = 10000 # trials since creation a rule must match at least 1 input or be deleted
-xcs.STATEFUL = True # whether classifiers should retain state across trials
-xcs.SET_SUBSUMPTION = False # whether to perform set subsumption
-xcs.THETA_SUB = 100 # minimum experience of a classifier to become a subsumer
-xcs.COMPACTION = False # if enabled and sys err < E0, the largest of 2 roulette spins is deleted
+xcs.E0 = 0.01  # target error, under which accuracy is set to 1
+xcs.ALPHA = 0.1  # accuracy offset for rules above E0 (1=disabled)
+xcs.NU = 5  # accuracy slope for rules with error above E0
+xcs.BETA = 0.1  # learning rate for updating error, fitness, and set size
+xcs.DELTA = 0.1  # fraction of least fit classifiers to increase deletion vote
+xcs.THETA_DEL = 20  # min experience before fitness used in probability of deletion
+xcs.INIT_FITNESS = 0.01  # initial classifier fitness
+xcs.INIT_ERROR = 0  # initial classifier error
+xcs.M_PROBATION = 10000  # trials since creation a rule must match at least 1 input or be deleted
+xcs.STATEFUL = True  # whether classifiers should retain state across trials
+xcs.SET_SUBSUMPTION = False  # whether to perform set subsumption
+xcs.THETA_SUB = 100  # minimum experience of a classifier to become a subsumer
+xcs.COMPACTION = False  # if enabled and sys err < E0, the largest of 2 roulette spins is deleted
 
 # Multi-step Problems
-xcs.TELETRANSPORTATION = 50 # num steps to reset a multistep problem if goal not found
-xcs.GAMMA = 0.95 # discount factor in calculating the reward for multistep problems
-xcs.P_EXPLORE = 0.9 # probability of exploring vs. exploiting in a multistep trial
+xcs.TELETRANSPORTATION = 50  # num steps to reset a multistep problem if goal not found
+xcs.GAMMA = 0.95  # discount factor in calculating the reward for multistep problems
+xcs.P_EXPLORE = 0.9  # probability of exploring vs. exploiting in a multistep trial
 
 # Evolutionary Algorithm
-xcs.EA_SELECT_TYPE = "roulette" # roulette wheel parental selection
-xcs.EA_SELECT_TYPE = "tournament" # tournament parental selection
-xcs.EA_SELECT_SIZE = 0.4 # fraction of set size for tournament parental selection
-xcs.THETA_EA = 50 # average set time between EA invocations
-xcs.LAMBDA = 2 # number of offspring to create each EA invocation (use multiples of 2)
-xcs.P_CROSSOVER = 0.8 # probability of applying crossover
-xcs.ERR_REDUC = 1.0 # amount to reduce an offspring error (1=disabled)
-xcs.FIT_REDUC = 0.1 # amount to reduce an offspring fitness (1=disabled)
-xcs.EA_SUBSUMPTION = False # whether to try and subsume offspring classifiers
-xcs.EA_PRED_RESET = False # whether to reset offspring predictions instead of copying
+xcs.EA_SELECT_TYPE = "roulette"  # roulette wheel parental selection
+xcs.EA_SELECT_TYPE = "tournament"  # tournament parental selection
+xcs.EA_SELECT_SIZE = 0.4  # fraction of set size for tournament parental selection
+xcs.THETA_EA = 50  # average set time between EA invocations
+xcs.LAMBDA = 2  # number of offspring to create each EA invocation (use multiples of 2)
+xcs.P_CROSSOVER = 0.8  # probability of applying crossover
+xcs.ERR_REDUC = 1.0  # amount to reduce an offspring error (1=disabled)
+xcs.FIT_REDUC = 0.1  # amount to reduce an offspring fitness (1=disabled)
+xcs.EA_SUBSUMPTION = False  # whether to try and subsume offspring classifiers
+xcs.EA_PRED_RESET = False  # whether to reset offspring predictions instead of copying
 ```
 
 Please note that the default parameters are not intended as general values suitable for
