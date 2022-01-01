@@ -1026,6 +1026,7 @@ def init_step(self) -> None: ...
 def init_trial(self) -> None: ...
 def end_step(self) -> None: ...
 def end_trial(self) -> None: ...
+
 @typing.overload
 def fit(
     self,
@@ -1070,6 +1071,7 @@ train_error = xcs.fit(X_train, y_train, True)
 
 Library Stub:
 ```python
+@typing.overload
 def fit(
     self,
     X_train: np.ndarray[Any, np.dtype[np.float64]],  # shape = (n_samples, x_dim)
