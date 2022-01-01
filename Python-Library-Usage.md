@@ -1,10 +1,5 @@
 ## Constructor
 
-Stub:
-```python
-def __init__(self, x_dim: int, y_dim: int, n_actions: int) -> None ...
-```
-
 Example:
 ```python
 import xcsf
@@ -14,6 +9,11 @@ y_dim = 1  # number of predicted target variables (1 for reinforcement learning)
 n_actions = 2  # number of actions or classes (1 for supervised learning)
 
 xcs = xcsf.XCS(x_dim, y_dim, n_actions)
+```
+
+Stub:
+```python
+def __init__(self, x_dim: int, y_dim: int, n_actions: int) -> None ...
 ```
 
 *******************************************************************************
@@ -622,52 +622,72 @@ layer_args = {
 
 ## Saving and Loading XCSF
 
-To save the entire current state of XCSF to a binary file:
+Example saving the entire current state of XCSF to a binary file:
 
 ```python
 xcs.save("saved_name.bin")
 ```
 
-To load the entire state of XCSF from a binary file:
+Example loading the entire state of XCSF from a binary file:
 
 ```python
 xcs.load("saved_name.bin")
+```
+
+Functions return the total number of elements written or read.
+
+Stub:
+```python
+def save(self, filename: str) -> int: ...
+def load(self, filename: str) -> int: ...
 ```
 
 *******************************************************************************
 
 ## Storing and Retrieving XCSF
 
-To store the current XCSF population in memory for later retrieval, overwriting
+Example storing the current XCSF population in memory for later retrieval, overwriting
 any previously stored population:
 
 ```python
 xcs.store()
 ```
 
-To retrieve the previously stored XCSF population from memory:
+Example retrieving the previously stored XCSF population from memory:
 
 ```python
 xcs.retrieve()
+```
+
+Stub:
+```python
+def store(self) -> None: ...
+def retrieve(self) -> None: ...
 ```
 
 *******************************************************************************
 
 ## Printing XCSF
 
-To print the current XCSF parameters:
+Example printing the current XCSF parameters:
 
 ```python
 xcs.print_params()
 ```
 
-To print the current XCSF population:
+Example printing the current XCSF population:
 
 ```python
 print_condition = True # whether to print the classifier conditions
 print_action = True # whether to print the classifier actions
 print_prediction = True # whether to print the classifier predictions
 xcs.print_pset(print_condition, print_action, print_prediction)
+```
+
+Stub:
+```python
+def print_params(self) -> None: ...
+def print_pset(self, print_condition: bool, print_action: bool, print_prediction: bool) -> None: ...
 ```
 
 *******************************************************************************
@@ -733,6 +753,11 @@ for i in range(len(fitness)):
 Printing and returning the individual weights from neural networks is disabled by default. 
 To enable, change the flags in the `neural_json_export()` functions in `cond_neural.c`, `pred_neural.c`, etc.
 
+Stub:
+```python
+def json(self, return_condition: bool, return_action: bool, return_prediction: bool) -> str: ...
+```
+
 *******************************************************************************
 
 ## Getting the Parameters as JSON
@@ -744,6 +769,11 @@ import json
 json_params = xcs.json_parameters()
 parsed_args = json.loads(json_params)
 print(json.dumps(parsed_args, indent=4))
+```
+
+Stub:
+```python
+def json_parameters(self) -> str: ...
 ```
 
 *******************************************************************************
@@ -817,6 +847,14 @@ Note that this is not the recommended way to backup the system to persistent sto
 memory buffers (e.g., update matrices) and parameters are not saved and reloaded. For this purpose,
 see [Saving and Loading XCSF](#Saving-and-Loading-XCSF).
 
+Stub:
+```python
+def json_insert(self, clset_json_str: str) -> None: ...
+def json_insert_cl(self, cl_json_str: str) -> None: ...
+def json_read(self, filename: str) -> None: ...
+def json_write(self, filename: str) -> None: ...
+```
+
 *******************************************************************************
 
 ## Visualising GP Trees
@@ -842,6 +880,16 @@ Note this will require the graphviz package installed with:
 $ pip install graphviz
 ```
 
+Stub:
+```python
+def __init__(self, 
+    tree: list[str], 
+    filename: str, 
+    note: str | None = None, 
+    feature_names: list[str] | None = None,
+) -> None: ...
+```
+
 *******************************************************************************
 
 ## Visualising DGP Graphs
@@ -861,6 +909,16 @@ errors = [cl["error"] for cl in parsed["classifiers"]]
 graphs = [cl["condition"]["graph"] for cl in parsed["classifiers"]]
 note = "Error = %.5f" % errors[0]
 DGPViz(graphs[0], "test", note=note)
+```
+
+Stub:
+```python
+def __init__(self, 
+    graph: dict, 
+    filename: str, 
+    note: str | None = None, 
+    feature_names: list[str] | None = None,
+) -> None: ...
 ```
 
 *******************************************************************************
