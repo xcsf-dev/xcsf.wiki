@@ -1008,18 +1008,6 @@ prediction_array = xcs.predict(state.reshape(1,-1))[0]
 
 See `example_rmux.py`.
 
-### Method 3
-
-The supervised `fit()` and `predict()` functions can be used for reinforcement
-learning without action sets, i.e., [A] = [M].
-
-See example using experience replay: `example_cartpole.py`.
-
-*Related Literature:*
-
-* A. Stein, R. Maier, L. Rosenbauer, and J. Hähner (2020) "XCS classifier
-  system with experience replay" https://doi.org/10.1145/3377930.3390249
-
 Library Stub:
 ```python
 def init_step(self) -> None: ...
@@ -1042,6 +1030,18 @@ def fit(
     reward: float,
 ) -> float: ...
 ```
+
+### Method 3
+
+The supervised `fit()` and `predict()` functions can be used for reinforcement
+learning without action sets, i.e., [A] = [M].
+
+See example using experience replay: `example_cartpole.py`.
+
+*Related Literature:*
+
+* A. Stein, R. Maier, L. Rosenbauer, and J. Hähner (2020) "XCS classifier
+  system with experience replay" https://doi.org/10.1145/3377930.3390249
 
 *******************************************************************************
 
