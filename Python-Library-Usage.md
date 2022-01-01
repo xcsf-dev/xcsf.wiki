@@ -984,6 +984,21 @@ xcs.end_trial()
 
 See `example_maze.py`.
 
+Library Stub:
+```python
+def init_step(self) -> None: ...
+def init_trial(self) -> None: ...
+def end_step(self) -> None: ...
+def end_trial(self) -> None: ...
+def error(self) -> float: ...
+def update(self, reward: float, done: bool) -> None: ...
+def decision(
+    self,
+    state: np.ndarray[Any, np.dtype[np.float64]],  # shape = (x_dim, )
+    explore: bool,
+) -> int: ...
+```
+
 ### Method 2
 
 The `fit()` function may be used as below to execute one single-step learning
@@ -1010,18 +1025,6 @@ See `example_rmux.py`.
 
 Library Stub:
 ```python
-def init_step(self) -> None: ...
-def init_trial(self) -> None: ...
-def end_step(self) -> None: ...
-def end_trial(self) -> None: ...
-def error(self) -> float: ...
-def update(self, reward: float, done: bool) -> None: ...
-def decision(
-    self,
-    state: np.ndarray[Any, np.dtype[np.float64]],  # shape = (x_dim, )
-    explore: bool,
-) -> int: ...
-
 @typing.overload
 def fit(
     self,
@@ -1029,6 +1032,11 @@ def fit(
     action: int,
     reward: float,
 ) -> float: ...
+
+def predict(
+    self,
+    X_predict: np.ndarray[Any, np.dtype[np.float64]],  # shape = (n_samples, x_dim)
+) -> np.ndarray[Any, np.dtype[np.float64]]: ...   # shape = (n_samples, y_dim)
 ```
 
 ### Method 3
