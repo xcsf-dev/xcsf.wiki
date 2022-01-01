@@ -756,8 +756,8 @@ roulette wheel deletion mechanism will be invoked to maintain the population lim
 
 GP trees and neural networks are not yet implemented.
 
-Example inserting a rule with specified hyperrectangle condition and action, while the prediction
-is initialised as normal.
+Example inserting a rule with specified hyperrectangle condition and integer action, while the 
+prediction is initialised as normal. See `example_seeding.py`.
 
 ```python
 import json
