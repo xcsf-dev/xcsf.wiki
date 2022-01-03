@@ -355,6 +355,12 @@ xcs.prediction("nlms_quadratic", args)
 * S. W. Wilson (2001) "Function approximation with a classifier system"
 * S. W. Wilson (2002) "Classifiers that approximate functions"
   https://doi.org/10.1023/A:1016535925043
+* P.-L. Lanzi, D. Loiacono, S. W. Wilson, and D. E. Goldberg (2005) 
+  "XCS with computed prediction in multistep environments"
+  https://doi.org/10.1145/1068009.1068323
+* P.-L. Lanzi, D. Loiacono, S. W. Wilson, and D. E. Goldberg (2005)
+  "Extending XCSF beyond linear approximation"
+  https://doi.org/10.1145/1068009.1068319
 
 ### Recursive Least Mean Squares
 
@@ -370,6 +376,11 @@ xcs.prediction("rls_quadratic", args)
 
 *Related Literature:*
 
+* P.-L. Lanzi, D. Loiacono, S. W. Wilson, and D. E. Goldberg (2006) 
+ "Prediction update algorithms for XCSF: RLS, Kalman filter, and gain adaptation"
+  https://doi.org/10.1145/1143997.1144243
+* D. Loiacono and P.-L. Lanzi (2007) "Recursive least squares and quadratic 
+  prediction in continuous multistep problems" https://doi.org/10.1145/1388969.1389011
 * M. V. Butz, P.-L. Lanzi, and S. W. Wilson (2008) "Function approximation with
   XCS: Hyperellipsoidal conditions, recursive least squares, and compaction"
   https://doi.org/10.1109/TEVC.2007.903551
