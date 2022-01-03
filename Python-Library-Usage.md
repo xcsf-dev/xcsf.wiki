@@ -384,6 +384,8 @@ xcs.prediction("rls_quadratic", args)
   https://doi.org/10.1145/1143997.1144243
 * D. Loiacono and P.-L. Lanzi (2007) "Recursive least squares and quadratic 
   prediction in continuous multistep problems" https://doi.org/10.1145/1388969.1389011
+* D. Loiacono and P.-L. Lanzi (2008) "Computed prediction in binary multistep problems" 
+  https://doi.org/10.1109/CEC.2008.4631251
 * M. V. Butz, P.-L. Lanzi, and S. W. Wilson (2008) "Function approximation with
   XCS: Hyperellipsoidal conditions, recursive least squares, and compaction"
   https://doi.org/10.1109/TEVC.2007.903551
