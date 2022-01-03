@@ -313,14 +313,13 @@ xcs.action("neural", layer_args)
 
 ### Constant
 
-Piece-wise constant predictions. Updated with (reward or payoff) target *y* and
+Original XCS behaviour can be specified with piece-wise constant predictions. These are updated with (reward or payoff) target *y* and
 learning rate *&beta;*:
 
 - if *exp<sub>j</sub> < 1 / &beta;*:
     * *p<sub>j</sub> &larr; (p<sub>j</sub> &times; (exp<sub>j</sub> &minus; 1) + y) / exp<sub>j</sub>*
 - otherwise:
     * *p<sub>j</sub> &larr; p<sub>j</sub> + &beta;* (*y* &minus; *p<sub>j</sub>*)
-
 
 ```python
 xcs.BETA = 0.1 # classifier update rate includes constant predictions
