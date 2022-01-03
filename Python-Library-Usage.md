@@ -356,6 +356,9 @@ xcs.prediction("nlms_quadratic", args)
 * S. W. Wilson (2002) "Classifiers that approximate functions"
   https://doi.org/10.1023/A:1016535925043
 * P.-L. Lanzi, D. Loiacono, S. W. Wilson, and D. E. Goldberg (2005) 
+  "XCS with computed prediction for the learning of Boolean functions"
+  https://doi.org/10.1109/CEC.2005.1554736
+* P.-L. Lanzi, D. Loiacono, S. W. Wilson, and D. E. Goldberg (2005) 
   "XCS with computed prediction in multistep environments"
   https://doi.org/10.1145/1068009.1068323
 * P.-L. Lanzi, D. Loiacono, S. W. Wilson, and D. E. Goldberg (2005)
