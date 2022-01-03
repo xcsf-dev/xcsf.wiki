@@ -389,6 +389,8 @@ xcs.prediction("rls_quadratic", args)
   https://doi.org/10.1109/TEVC.2007.903551
 * D. Loiacono and P.-L. Lanzi (2008) "Computed prediction in binary multistep problems" 
   https://doi.org/10.1109/CEC.2008.4631251
+* D. Loiacono and P.-L. Lanzi (2009) "Recursive least squares and quadratic prediction 
+  in continuous multistep problems" https://doi.org/10.1007/978-3-642-17508-4_6
 
 ### Neural Networks
 
