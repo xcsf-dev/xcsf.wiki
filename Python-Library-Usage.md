@@ -152,6 +152,9 @@ xcs.condition("hyperellipsoid", args)
   https://doi.org/10.1162/106365603322365315
 * M. V. Butz (2005) "Kernel-based, ellipsoidal conditions in the real-valued
   XCS classifier system" https://doi.org/10.1145/1068009.1068320
+* M. V. Butz, P.-L. Lanzi, and S. W. Wilson (2006) "Hyper-ellipsoidal 
+  conditions in XCS: rotation, linear approximation, and solution structure" 
+  https://doi.org/10.1145/1143997.1144237
 * K. Tamee, L. Bull, and O. Pinngern (2007) "Towards clustering with XCS"
   https://doi.org/10.1145/1276958.1277326
 
