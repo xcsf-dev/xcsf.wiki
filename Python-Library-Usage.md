@@ -314,7 +314,7 @@ xcs.action("neural", layer_args)
 ### Constant
 
 Original XCS behaviour can be specified with piece-wise constant predictions. These are updated with (reward or payoff) target *y* and
-learning rate *&beta;*:
+learning rate *&beta;*. For example, with the original mean absolute error `xcs.LOSS_FUNC = "mae"`:
 
 - if *exp<sub>j</sub> < 1 / &beta;*:
     * *p<sub>j</sub> &larr; (p<sub>j</sub> &times; (exp<sub>j</sub> &minus; 1) + y) / exp<sub>j</sub>*
