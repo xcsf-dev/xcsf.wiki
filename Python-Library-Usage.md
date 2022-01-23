@@ -1002,7 +1002,7 @@ cnt += 1
 xcs.end_trial()
 ```
 
-See `example_maze.py`.
+See [notebook example](../blob/master/python/notebooks/example_maze.ipynb).
 
 Library Stub:
 ```python
