@@ -834,7 +834,7 @@ roulette wheel deletion mechanism will be invoked to maintain the population lim
 GP trees and neural networks are not yet implemented.
 
 Example inserting a rule with specified hyperrectangle condition and integer action, while the 
-prediction is initialised as normal. See `example_seeding.py`.
+prediction is initialised as normal. See [notebook example](../blob/master/python/notebooks/example_seeding.ipynb).
 
 ```python
 import json
@@ -1041,7 +1041,7 @@ example:
 prediction_array = xcs.predict(state.reshape(1,-1))[0]
 ```
 
-See `example_rmux.py`.
+See [notebook example](../blob/master/python/notebooks/example_rmux.ipynb).
 
 Library Stub:
 ```python
@@ -1064,7 +1064,7 @@ def predict(
 The supervised `fit()` and `predict()` functions can be used for reinforcement
 learning without action sets, i.e., [A] = [M].
 
-See example using experience replay: `example_cartpole.py`.
+See [notebook example](../blob/master/python/notebooks/example_cartpole.ipynb) using experience replay.
 
 *Related Literature:*
 
@@ -1166,10 +1166,10 @@ def predict(
 ) -> np.ndarray[Any, np.dtype[np.float64]]: ...   # shape = (n_samples, y_dim)
 ```
 
-### Examples
+### Notebook Examples
 
-`example_regression.py`
-`example_classification.py`
+[regression](../blob/master/python/notebooks/example_regression.ipynb)
+[classification](../blob/master/python/notebooks/example_classification.ipynb)
 
 *******************************************************************************
 
