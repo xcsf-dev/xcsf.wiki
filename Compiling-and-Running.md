@@ -121,7 +121,9 @@ $ ./xcsf/main csv ../env/csv/sine_3var
 
 After building with CMake option: `-DXCSF_PYLIB=ON`
 
-See the Python examples. For example, single-step reinforcement learning:
+See the Python examples and [notebooks](../tree/master/python/notebooks).
+
+For example, single-step reinforcement learning:
 
 ```
 $ python3 example_rmux.py
