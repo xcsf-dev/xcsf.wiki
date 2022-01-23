@@ -1168,8 +1168,8 @@ def predict(
 
 ### Notebook Examples
 
-[regression](../blob/master/python/notebooks/example_regression.ipynb)
-[classification](../blob/master/python/notebooks/example_classification.ipynb)
+* [regression](../blob/master/python/notebooks/example_regression.ipynb)
+* [classification](../blob/master/python/notebooks/example_classification.ipynb)
 
 *******************************************************************************
 
