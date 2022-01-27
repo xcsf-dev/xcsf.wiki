@@ -120,8 +120,7 @@ xcs.condition("ternary", args)
 
 *Related Literature:*
 
-* S. W. Wilson (1995) "Classifier fitness based on accuracy"
-  https://doi.org/10.1162/evco.1995.3.2.149
+* S. W. Wilson (1995) [Classifier fitness based on accuracy](https://doi.org/10.1162/evco.1995.3.2.149)
 
 ### Hyperrectangles and Hyperellipsoids
 
@@ -146,17 +145,11 @@ xcs.condition("hyperellipsoid", args)
 
 *Related Literature:*
 
-* S. W. Wilson (2000) "Get real! XCS with continuous-valued inputs"
-  https://doi.org/10.1007/3-540-45027-0_11
-* C. Stone and L. Bull (2003) "For real! XCS with continuous-valued inputs"
-  https://doi.org/10.1162/106365603322365315
-* M. V. Butz (2005) "Kernel-based, ellipsoidal conditions in the real-valued
-  XCS classifier system" https://doi.org/10.1145/1068009.1068320
-* M. V. Butz, P.-L. Lanzi, and S. W. Wilson (2006) "Hyper-ellipsoidal 
-  conditions in XCS: rotation, linear approximation, and solution structure" 
-  https://doi.org/10.1145/1143997.1144237
-* K. Tamee, L. Bull, and O. Pinngern (2007) "Towards clustering with XCS"
-  https://doi.org/10.1145/1276958.1277326
+* S. W. Wilson (2000) [Get real! XCS with continuous-valued inputs](https://doi.org/10.1007/3-540-45027-0_11)
+* C. Stone and L. Bull (2003) [For real! XCS with continuous-valued inputs](https://doi.org/10.1162/106365603322365315)
+* M. V. Butz (2005) [Kernel-based, ellipsoidal conditions in the real-valued XCS classifier system](https://doi.org/10.1145/1068009.1068320)
+* M. V. Butz, P.-L. Lanzi, and S. W. Wilson (2006) [Hyper-ellipsoidal conditions in XCS: rotation, linear approximation, and solution structure](https://doi.org/10.1145/1143997.1144237)
+* K. Tamee, L. Bull, and O. Pinngern (2007) [Towards clustering with XCS](https://doi.org/10.1145/1276958.1277326)
 
 ### GP Trees
 
@@ -186,20 +179,12 @@ See also: [Visualising GP Trees](#Visualising-GP-Trees).
 
 *Related Literature:*
 
-* M. Ahluwalia and L. Bull (1999) "A genetic programming-based classifier
-  system".
-* P.-L. Lanzi (1999) "Extending the representation of classifier conditions
-  Part II: From messy coding to S-expressions"
-* P.-L. Lanzi (2003) "XCS with stack-based genetic programming"
-  https://doi.org/10.1109/CEC.2003.1299803
-* C. Ioannides and W. Browne (2007) "Investigating scaling of an abstracted LCS
-  utilising ternary and S-expression alphabets"
-  https://doi.org/10.1007/978-3-540-88138-4_3 
-* S. W. Wilson (2008) "Classifier conditions using gene expression programming"
-  https://doi.org/10.1007/978-3-540-88138-4_12
-* M. Iqbal, W. N. Browne, and M. Zhang (2014) "Reusing building blocks of
-  extracted knowledge to solve complex, large-scale Boolean problems"
-  https://doi.org/10.1109/TEVC.2013.2281537
+* M. Ahluwalia and L. Bull (1999) A genetic programming-based classifier system.
+* P.-L. Lanzi (1999) Extending the representation of classifier conditions Part II: From messy coding to S-expressions
+* P.-L. Lanzi (2003) [XCS with stack-based genetic programming](https://doi.org/10.1109/CEC.2003.1299803)
+* C. Ioannides and W. Browne (2007) [Investigating scaling of an abstracted LCS utilising ternary and S-expression alphabets](https://doi.org/10.1007/978-3-540-88138-4_3)
+* S. W. Wilson (2008) [Classifier conditions using gene expression programming](https://doi.org/10.1007/978-3-540-88138-4_12)
+* M. Iqbal, W. N. Browne, and M. Zhang (2014) [Reusing building blocks of extracted knowledge to solve complex, large-scale Boolean problems](https://doi.org/10.1109/TEVC.2013.2281537)
 
 ### DGP Graphs
 
@@ -238,14 +223,9 @@ See also: [Visualising DGP Graphs](#Visualising-DGP-Graphs).
 
 *Related Literature:*
 
-* R. J. Preen and L. Bull (2013) "Dynamical genetic programming in XCSF"
-  https://doi.org/10.1162/EVCO_a_00080
-* R. J. Preen and L. Bull (2014) "Discrete and fuzzy dynamical genetic
-  programming in the XCSF learning classifier system"
-  https://doi.org/10.1007/s00500-013-1044-4
-* M. Iqbal, W. N. Browne, and M. Zhang (2017) "Extending XCS with cyclic graphs
-  for scalability on complex Boolean problems"
-  https://doi.org/10.1162/EVCO_a_00167
+* R. J. Preen and L. Bull (2013) [Dynamical genetic programming in XCSF](https://doi.org/10.1162/EVCO_a_00080)
+* R. J. Preen and L. Bull (2014) [Discrete and fuzzy dynamical genetic programming in the XCSF learning classifier system](https://doi.org/10.1007/s00500-013-1044-4)
+* M. Iqbal, W. N. Browne, and M. Zhang (2017) [Extending XCS with cyclic graphs for scalability on complex Boolean problems](https://doi.org/10.1162/EVCO_a_00167)
 
 ### Neural Networks
 
@@ -268,10 +248,8 @@ xcs.condition("rule_neural", layer_args) # conditions + actions in single neural
 
 *Related Literature:*
 
-* L. Bull (2002) "On using constructivism in neural classifier systems"
-  https://doi.org/10.1007/3-540-45712-7_54
-* R. J. Preen, S. W. Wilson, and L. Bull (2021) "Autoencoding with a classifier
-  system" https://doi.org/10.1109/TEVC.2021.3079320
+* L. Bull (2002) [On using constructivism in neural classifier systems"](https://doi.org/10.1007/3-540-45712-7_54)
+* R. J. Preen, S. W. Wilson, and L. Bull (2021) [Autoencoding with a classifier system](https://doi.org/10.1109/TEVC.2021.3079320)
 
 *******************************************************************************
 
@@ -288,8 +266,7 @@ xcs.action("integer")
 
 *Related Literature:*
 
-* S. W. Wilson (1995). "Classifier fitness based on accuracy".
-  https://doi.org/10.1162/evco.1995.3.2.149
+* S. W. Wilson (1995) [Classifier fitness based on accuracy](https://doi.org/10.1162/evco.1995.3.2.149)
 
 ### Neural Networks
 
@@ -302,13 +279,9 @@ xcs.action("neural", layer_args)
 
 *Related Literature:*
 
-* T. O'Hara and L. Bull (2005) "A memetic accuracy-based neural learning
-  classifier system"
-* P.-L. Lanzi and D. Loiacono (2007) "Classifier systems that compute action mappings" 
-  https://doi.org/10.1145/1276958.1277322
-* D. Howard, L. Bull, and P.-L. Lanzi (2015) "A cognitive architecture based on
-  a learning classifier system with spiking classifiers"
-  https://doi.org/10.1007/s11063-015-9451-4
+* T. O'Hara and L. Bull (2005) A memetic accuracy-based neural learning classifier system
+* P.-L. Lanzi and D. Loiacono (2007) [Classifier systems that compute action mappings](https://doi.org/10.1145/1276958.1277322)
+* D. Howard, L. Bull, and P.-L. Lanzi (2015) [A cognitive architecture based on a learning classifier system with spiking classifiers]( https://doi.org/10.1007/s11063-015-9451-4)
 
 *******************************************************************************
 
@@ -331,8 +304,7 @@ xcs.prediction("constant")
 
 *Related Literature:*
 
-* S. W. Wilson (1995) "Classifier fitness based on accuracy"
-  https://doi.org/10.1162/evco.1995.3.2.149
+* S. W. Wilson (1995) [Classifier fitness based on accuracy](https://doi.org/10.1162/evco.1995.3.2.149)
 
 ### Normalised Least Mean Squares
 
@@ -355,18 +327,11 @@ xcs.prediction("nlms_quadratic", args)
 
 *Related Literature:*
 
-* S. W. Wilson (2001) "Function approximation with a classifier system"
-* S. W. Wilson (2002) "Classifiers that approximate functions"
-  https://doi.org/10.1023/A:1016535925043
-* P.-L. Lanzi, D. Loiacono, S. W. Wilson, and D. E. Goldberg (2005) 
-  "XCS with computed prediction for the learning of Boolean functions"
-  https://doi.org/10.1109/CEC.2005.1554736
-* P.-L. Lanzi, D. Loiacono, S. W. Wilson, and D. E. Goldberg (2005) 
-  "XCS with computed prediction in multistep environments"
-  https://doi.org/10.1145/1068009.1068323
-* P.-L. Lanzi, D. Loiacono, S. W. Wilson, and D. E. Goldberg (2005)
-  "Extending XCSF beyond linear approximation"
-  https://doi.org/10.1145/1068009.1068319
+* S. W. Wilson (2001) Function approximation with a classifier system
+* S. W. Wilson (2002) [Classifiers that approximate functions](https://doi.org/10.1023/A:1016535925043)
+* P.-L. Lanzi, D. Loiacono, S. W. Wilson, and D. E. Goldberg (2005) [XCS with computed prediction for the learning of Boolean functions](https://doi.org/10.1109/CEC.2005.1554736)
+* P.-L. Lanzi, D. Loiacono, S. W. Wilson, and D. E. Goldberg (2005) [XCS with computed prediction in multistep environments](https://doi.org/10.1145/1068009.1068323)
+* P.-L. Lanzi, D. Loiacono, S. W. Wilson, and D. E. Goldberg (2005) [Extending XCSF beyond linear approximation](https://doi.org/10.1145/1068009.1068319)
 
 ### Recursive Least Mean Squares
 
@@ -382,18 +347,11 @@ xcs.prediction("rls_quadratic", args)
 
 *Related Literature:*
 
-* P.-L. Lanzi, D. Loiacono, S. W. Wilson, and D. E. Goldberg (2006) 
- "Prediction update algorithms for XCSF: RLS, Kalman filter, and gain adaptation"
-  https://doi.org/10.1145/1143997.1144243
-* D. Loiacono and P.-L. Lanzi (2007) "Recursive least squares and quadratic 
-  prediction in continuous multistep problems" https://doi.org/10.1145/1388969.1389011
-* M. V. Butz, P.-L. Lanzi, and S. W. Wilson (2008) "Function approximation with XCS: 
-  Hyperellipsoidal conditions, recursive least squares, and compaction"
-  https://doi.org/10.1109/TEVC.2007.903551
-* D. Loiacono and P.-L. Lanzi (2008) "Computed prediction in binary multistep problems" 
-  https://doi.org/10.1109/CEC.2008.4631251
-* D. Loiacono and P.-L. Lanzi (2009) "Recursive least squares and quadratic prediction 
-  in continuous multistep problems" https://doi.org/10.1007/978-3-642-17508-4_6
+* P.-L. Lanzi, D. Loiacono, S. W. Wilson, and D. E. Goldberg (2006) [Prediction update algorithms for XCSF: RLS, Kalman filter, and gain adaptation](https://doi.org/10.1145/1143997.1144243)
+* D. Loiacono and P.-L. Lanzi (2007) [Recursive least squares and quadratic prediction in continuous multistep problems](https://doi.org/10.1145/1388969.1389011)
+* M. V. Butz, P.-L. Lanzi, and S. W. Wilson (2008) [Function approximation with XCS: Hyperellipsoidal conditions, recursive least squares, and compaction](https://doi.org/10.1109/TEVC.2007.903551)
+* D. Loiacono and P.-L. Lanzi (2008) [Computed prediction in binary multistep problems](https://doi.org/10.1109/CEC.2008.4631251)
+* D. Loiacono and P.-L. Lanzi (2009) [Recursive least squares and quadratic prediction in continuous multistep problems](https://doi.org/10.1007/978-3-642-17508-4_6)
 
 ### Neural Networks
 
@@ -406,12 +364,9 @@ xcs.prediction("neural", layer_args)
 
 *Related Literature:*
 
-* P.-L. Lanzi and D. Loiacono (2006) "XCSF with neural prediction"
-  https://doi.org/10.1109/CEC.2006.1688588
-* T. O'Hara and L. Bull (2007) "Backpropagation in accuracy-based neural
-  learning classifier systems" https://doi.org/10.1007/978-3-540-71231-2_3
-* R. J. Preen, S. W. Wilson, and L. Bull (2021) "Autoencoding with a classifier
-  system" https://doi.org/10.1109/TEVC.2021.3079320
+* P.-L. Lanzi and D. Loiacono (2006) [XCSF with neural prediction](https://doi.org/10.1109/CEC.2006.1688588)
+* T. O'Hara and L. Bull (2007) [Backpropagation in accuracy-based neural learning classifier systems](https://doi.org/10.1007/978-3-540-71231-2_3)
+* R. J. Preen, S. W. Wilson, and L. Bull (2021) [Autoencoding with a classifier system](https://doi.org/10.1109/TEVC.2021.3079320)
 
 *******************************************************************************
 
@@ -1068,8 +1023,7 @@ See [notebook example](../blob/master/python/notebooks/example_cartpole.ipynb) u
 
 *Related Literature:*
 
-* A. Stein, R. Maier, L. Rosenbauer, and J. Hähner (2020) "XCS classifier
-  system with experience replay" https://doi.org/10.1145/3377930.3390249
+* A. Stein, R. Maier, L. Rosenbauer, and J. Hähner (2020) [XCS classifier system with experience replay](https://doi.org/10.1145/3377930.3390249)
 
 *******************************************************************************
 
@@ -1196,15 +1150,10 @@ but with 10% probability the rate is randomly reselected.
 
 *Related Literature:*
 
-* L. Bull and J. Hurst (2003) "A neural learning classifier system with
-  self-adaptive constructivism" https://doi.org/10.1109/CEC.2003.1299775
-* G. D. Howard, L. Bull, and P.-L. Lanzi (2008) "Self-adaptive constructivism
-  in neural XCS and XCSF" https://doi.org/10.1145/1389095.1389364
-* M. V. Butz, P. O. Stalph, and P.-L. Lanzi (2008) "Self-adaptive mutation in
-  XCSF" https://doi.org/10.1145/1389095.1389361
-* M. Serpell and J. E. Smith (2010) "Self-adaptation of mutation operator and
-  probability for permutation representations in genetic algorithms"
-  https://doi.org/10.1162/EVCO_a_00006
+* L. Bull and J. Hurst (2003) [A neural learning classifier system with self-adaptive constructivism](https://doi.org/10.1109/CEC.2003.1299775
+* G. D. Howard, L. Bull, and P.-L. Lanzi (2008) [Self-adaptive constructivism in neural XCS and XCSF](https://doi.org/10.1145/1389095.1389364)
+* M. V. Butz, P. O. Stalph, and P.-L. Lanzi (2008) [Self-adaptive mutation in XCSF](https://doi.org/10.1145/1389095.1389361)
+* M. Serpell and J. E. Smith (2010) [Self-adaptation of mutation operator and probability for permutation representations in genetic algorithms](https://doi.org/10.1162/EVCO_a_00006)
 
 *******************************************************************************
 
