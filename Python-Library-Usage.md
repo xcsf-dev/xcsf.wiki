@@ -338,8 +338,8 @@ xcs.prediction("nlms_quadratic", args)
 ```python
 args = {
     "x0": 1, # offset value
-    "rls_scale_factor": 1000, # initial diagonal values of the gain-matrix
-    "rls_lambda": 1, # forget rate (small values may be unstable)
+    "scale_factor": 1000, # initial diagonal values of the gain-matrix
+    "lambda": 1, # forget rate (small values may be unstable)
 }
 xcs.prediction("rls_linear", args)
 xcs.prediction("rls_quadratic", args)
