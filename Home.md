@@ -68,7 +68,7 @@ This project implements both [supervised learning](https://en.wikipedia.org/wiki
 
 ### Python Library
 
-See [Python Library Usage](wiki/Python-Library-Usage).
+See example [notebooks](../tree/master/python/notebooks) and [Python Library API](wiki/Python-Library-Usage).
 
 ### Conditions
 
