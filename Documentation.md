@@ -6,6 +6,7 @@
 * `env` contains data files for problem environments
 * `lib` contains third-party libraries for random number generation, unit testing, pybind, etc.
 * `python` contains example Python scripts
+* `python/notebooks` contains jupyter notebook examples
 * `test` contains unit tests
 * `xcsf` contains XCSF source code
 * `xcsf/utils` contains Python utilities for visualisation, etc.
