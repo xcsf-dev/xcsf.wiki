@@ -289,8 +289,8 @@ xcs.action("neural", layer_args)
 
 ### Constant
 
-Original XCS behaviour can be specified with piece-wise constant predictions. These are updated with (reward or payoff) target *y* and
-learning rate *&beta;*. For example, with the original mean absolute error `xcs.LOSS_FUNC = "mae"`:
+Original XCS behaviour can be specified with piece-wise constant predictions. These are updated with (reward or payoff) target $y$ and
+learning rate $\beta$. For example:
 
 - if $exp_j < 1 / \beta$:
     * $p_j \leftarrow (p_j \times (exp_j - 1) + y) / exp_j$
@@ -1142,7 +1142,7 @@ the parent's rate, but with 10% probability the rate is randomly redrawn.
 [evolution strategies](https://en.wikipedia.org/wiki/Evolution_strategy)).
 Initially the rate is selected at random from a uniform distribution 
 ~U[MU_EPSILON,1]. Offspring inherit the parent's rate, before 
-applying log normal adaptation: *&mu; &larr; &mu; e<sup>N(0,1)</sup>*.
+applying log normal adaptation: $\mu \leftarrow \mu e^{\mathcal{N}(0,1)}$.
 * Rate selection adaptation: selects rates from the following set of 10 values:
 `{0.0005, 0.001, 0.002, 0.003, 0.005, 0.01, 0.015, 0.02, 0.05, 0.1}`.
 Initially the rate is selected at random. Offspring inherit the parent's rate,
