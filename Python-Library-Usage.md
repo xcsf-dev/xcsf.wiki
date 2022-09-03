@@ -797,7 +797,7 @@ prediction is initialised as normal. See [notebook example](../blob/master/pytho
 import json
 import xcsf
 xcs = xcsf.XCS(8, 1, 2)
-xcs.condition("hyperrectangle")
+xcs.condition("hyperrectangle_ubr")
 xcs.action("integer")
 xcs.prediction("nlms_linear")
 
@@ -812,9 +812,9 @@ cl_dict = {
     "samples_seen": 2,
     "samples_matched": 1,
     "condition": {
-        "type": "hyperrectangle",
-        "center": [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8],
-        "spread": [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8],
+        "type": "hyperrectangle_ubr",
+        "bound1": [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8],
+        "bound2": [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8],
         "mutation": [0.2] # this parameter still self-adapts
     },
     "action": {
