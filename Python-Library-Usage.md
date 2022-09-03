@@ -124,8 +124,9 @@ xcs.condition("ternary", args)
 
 ### Hyperrectangles and Hyperellipsoids
 
-Hyperrectangles and hyperellipsoids currently use the centre-spread
-representation (and axis-rotation is not yet implemented.)
+Hyperellipsoids currently use the centre-spread representation (and axis-rotation is not yet implemented.)
+
+Hyperrectangles currently implement the center-spread and unordered-bound representations.
 
 Uniform crossover is applied with probability `P_CROSSOVER`. A single
 self-adaptive mutation rate ([log normal](#notes)) specifies the standard
@@ -134,13 +135,14 @@ each centre and spread value.
 
 ```python
 args = {
-    "min": 0, # minimum value of a center
-    "max": 1, # maximum value of a center
+    "min": 0, # minimum value of a center/bound
+    "max": 1, # maximum value of a center/bound
     "min_spread": 0.1, # minimum initial spread
     "eta": 0, # gradient descent rate for moving centers to mean inputs matched
 }
-xcs.condition("hyperrectangle", args)
-xcs.condition("hyperellipsoid", args)
+xcs.condition("hyperrectangle_csr", args)  # center-spread
+xcs.condition("hyperrectangle_ubr", args)  # unordered-bound
+xcs.condition("hyperellipsoid", args)  # center-spread
 ```
 
 *Related Literature:*
