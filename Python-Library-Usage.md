@@ -254,7 +254,7 @@ xcs.condition("rule_neural", layer_args) # conditions + actions in single neural
 
 *Related Literature:*
 
-* L. Bull (2002) [On using constructivism in neural classifier systems"](https://doi.org/10.1007/3-540-45712-7_54)
+* L. Bull (2002) [On using constructivism in neural classifier systems](https://doi.org/10.1007/3-540-45712-7_54)
 * R. J. Preen, S. W. Wilson, and L. Bull (2021) [Autoencoding with a classifier system](https://doi.org/10.1109/TEVC.2021.3079320)
 
 *******************************************************************************
