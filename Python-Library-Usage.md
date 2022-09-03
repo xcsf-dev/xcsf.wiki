@@ -1156,7 +1156,7 @@ but with 10% probability the rate is randomly reselected.
 
 *Related Literature:*
 
-* L. Bull and J. Hurst (2003) [A neural learning classifier system with self-adaptive constructivism](https://doi.org/10.1109/CEC.2003.1299775
+* L. Bull and J. Hurst (2003) [A neural learning classifier system with self-adaptive constructivism](https://doi.org/10.1109/CEC.2003.1299775)
 * G. D. Howard, L. Bull, and P.-L. Lanzi (2008) [Self-adaptive constructivism in neural XCS and XCSF](https://doi.org/10.1145/1389095.1389364)
 * M. V. Butz, P. O. Stalph, and P.-L. Lanzi (2008) [Self-adaptive mutation in XCSF](https://doi.org/10.1145/1389095.1389361)
 * M. Serpell and J. E. Smith (2010) [Self-adaptation of mutation operator and probability for permutation representations in genetic algorithms](https://doi.org/10.1162/EVCO_a_00006)
