@@ -73,8 +73,8 @@ See example [notebooks](../tree/master/python/notebooks) and [Python Library API
 ### Conditions
 
 * Always matching dummy conditions
-* Hyperrectangles
-* Hyperellipsoids
+* Hyperrectangles (center-spread and unordered bound)
+* Hyperellipsoids (center-spread)
 * Neural networks
 * GP trees
 * Dynamical GP graphs
