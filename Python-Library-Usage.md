@@ -131,7 +131,11 @@ Hyperrectangles currently implement the center-spread and unordered-bound repres
 Uniform crossover is applied with probability `P_CROSSOVER`. A single
 self-adaptive mutation rate ([log normal](#notes)) specifies the standard
 deviation used to sample a random Gaussian (with zero mean) which is added to
-each centre and spread value.
+each centre and spread value (or bound for unordered-bounds).
+
+For center-spread representations, if `eta > 0` each classifier's centers are 
+adjusted at rate $\eta$ towards the mean of the observed inputs during each update
+(see Tamee et al., 2007).
 
 ```python
 args = {
