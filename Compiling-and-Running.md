@@ -132,7 +132,7 @@ $ python3 example_rmux.py
 Note that many of the examples require a few other Python packages, which can be installed:
 
 ```
-$ pip install numpy matplotlib tqdm sklearn
+$ pip install numpy matplotlib tqdm sklearn gym
 ```
 
 See [Python Library Usage](Python-Library-Usage) for more information.
