@@ -42,7 +42,7 @@ Python library:
   
 ### Ubuntu
 
-18.04 / 20.04
+18.04 / 20.04 / 22.04
 
 ```
 $ sudo apt install python3 python3-dev cmake
