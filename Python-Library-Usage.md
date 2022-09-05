@@ -100,12 +100,15 @@ xcs.condition("dummy")
 
 ### Ternary Bitstrings
 
-Ternary bitstrings binarise real-valued inputs to a specified number of `bits`
-with the assumption that the inputs are in the range [0,1]. For example with 2
-bits, an input vector `[0.23,0.76,0.45,0.5]` will be converted to
+With ternary bitstrings, each classifier's condition is represented as $cl.C \in \\{0,1,\\#\\}^L$
+where the length of the string $L$ is equal to the `x_dim` multiplied by the number of encoding `bits`.
+
+For binary problems, the number of encoding bits is simply: `bits = 1`. 
+For real-valued inputs, the values are binarised to the specified number of `bits` with the 
+assumption that the inputs are in the range [0,1]. 
+For example with 2 bits, an input vector `[0.23,0.76,0.45,0.5]` will be converted to
 `[0,0,1,1,0,1,0,1]` before being tested for matching with the ternary bitstring
-using the alphabet `{0,1,#}` where the don't care symbol `#` matches either
-bit.
+using the alphabet `{0,1,#}` where the don't care symbol `#` matches either bit.
 
 Uniform crossover is applied with probability `P_CROSSOVER` and a single
 self-adaptive mutation rate ([log normal](#notes)) is used.
