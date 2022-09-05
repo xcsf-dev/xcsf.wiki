@@ -259,6 +259,7 @@ xcs.condition("rule_neural", layer_args) # conditions + actions in single neural
 
 * L. Bull (2002) [On using constructivism in neural classifier systems](https://doi.org/10.1007/3-540-45712-7_54)
 * R. J. Preen, S. W. Wilson, and L. Bull (2021) [Autoencoding with a classifier system](https://doi.org/10.1109/TEVC.2021.3079320)
+* R. J. Preen and L. Bull (2021) [Deep learning with a classifier system: Initial results](https://arxiv.org/abs/2103.01118)
 
 *******************************************************************************
 
@@ -376,6 +377,7 @@ xcs.prediction("neural", layer_args)
 * P.-L. Lanzi and D. Loiacono (2006) [XCSF with neural prediction](https://doi.org/10.1109/CEC.2006.1688588)
 * T. O'Hara and L. Bull (2007) [Backpropagation in accuracy-based neural learning classifier systems](https://doi.org/10.1007/978-3-540-71231-2_3)
 * R. J. Preen, S. W. Wilson, and L. Bull (2021) [Autoencoding with a classifier system](https://doi.org/10.1109/TEVC.2021.3079320)
+* R. J. Preen and L. Bull (2021) [Deep learning with a classifier system: Initial results](https://arxiv.org/abs/2103.01118)
 
 *******************************************************************************
 
