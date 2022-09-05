@@ -131,6 +131,10 @@ Hyperellipsoids currently use the centre-spread representation (and axis-rotatio
 
 Hyperrectangles currently implement the center-spread and unordered-bound representations.
 
+With the unordered-bound representation, each classifier condition is represented as a concatenation 
+of interval predicates, $cl.C = (p_i, q_i)^L$ where $L$ is equal to the `x_dim` and $p_i, u_i \in \mathbb{R}$. 
+A classifier matches an input $x$ with attributes $x_i$ if and only if $min(p_i, q_i) \le x_i \le max(p_i, q_i)$ for all $x_i$.
+
 Uniform crossover is applied with probability `P_CROSSOVER`. A single
 self-adaptive mutation rate ([log normal](#notes)) specifies the standard
 deviation used to sample a random Gaussian (with zero mean) which is added to
