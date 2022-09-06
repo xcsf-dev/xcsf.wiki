@@ -127,18 +127,23 @@ xcs.condition("ternary", args)
 
 ### Hyperrectangles and Hyperellipsoids
 
-Hyperellipsoids currently use the centre-spread representation (and axis-rotation is not yet implemented.)
+Hyperellipsoids currently use the center-spread representation (and axis-rotation is not yet implemented.)
 
 Hyperrectangles currently implement the center-spread and unordered-bound representations.
 
-With the unordered-bound representation, each classifier condition is represented as a concatenation 
+With the hyperrectangle center-spread representation, each classifier condition is represented as a concatenation
+of interval predicates, $cl.C = (c_i, s_i)^L$ where $L$ is equal to the `x_dim` and $c_i, s_i \in \mathbb{R}$.
+$c_i$ encodes the center of the interval and $s_i$ encodes the spread (or width.)
+A classifier matches an input $x$ with attributes $x_i$ if and only if $(c_i - s_i) \le x_i \le (c_i + s_i)$ for all $x_i$.
+
+With the hyperrectangle unordered-bound representation, each classifier condition is represented as a concatenation 
 of interval predicates, $cl.C = (p_i, q_i)^L$ where $L$ is equal to the `x_dim` and $p_i, q_i \in \mathbb{R}$. 
 A classifier matches an input $x$ with attributes $x_i$ if and only if $min(p_i, q_i) \le x_i \le max(p_i, q_i)$ for all $x_i$.
 
 Uniform crossover is applied with probability `P_CROSSOVER`. A single
 self-adaptive mutation rate ([log normal](#notes)) specifies the standard
 deviation used to sample a random Gaussian (with zero mean) which is added to
-each centre and spread value (or bound for unordered-bounds).
+each center and spread value (or bound for unordered-bounds).
 
 For center-spread representations, if `eta > 0` each classifier's centers are 
 adjusted at rate $\eta$ towards the mean of the observed inputs during each update
