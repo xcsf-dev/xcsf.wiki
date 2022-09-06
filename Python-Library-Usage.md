@@ -147,7 +147,7 @@ each center and spread value (or bound for unordered-bounds).
 
 For center-spread representations, if `eta > 0` each classifier's centers are 
 adjusted at rate $\eta$ towards the mean of the observed inputs during each update
-(see Tamee et al., 2007).
+(see Tamee et al., 2007). That is, $c_i \leftarrow c_i + \eta (x_i - c_i)$.
 
 ```python
 args = {
