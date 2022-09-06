@@ -1,6 +1,10 @@
-Contributions to this repository are very welcome. If you are interested in contributing, feel free to contact me or create an issue in the [issue tracking system](https://github.com/rpreen/xcsf/issues). Alternatively, you may [fork](https://docs.github.com/en/github/getting-started-with-github/fork-a-repo) the project and submit a [pull request](https://docs.github.com/en/github/collaborating-with-issues-and-pull-requests/creating-a-pull-request-from-a-fork). All contributions must be made under the same license as the rest of the project: [GNU Public License v3](http://www.gnu.org/licenses/gpl-3.0). Ideally new code should be accompanied with appropriate test cases and documented.
+Contributions to this repository are very welcome. If you are interested in contributing, feel free to contact me or create an issue in the [issue tracking system](https://github.com/rpreen/xcsf/issues). Alternatively, you may [fork](https://docs.github.com/en/github/getting-started-with-github/fork-a-repo) the project and submit a [pull request](https://docs.github.com/en/github/collaborating-with-issues-and-pull-requests/creating-a-pull-request-from-a-fork). All contributions must be made under the same license as the rest of the project: [GNU Public License v3](http://www.gnu.org/licenses/gpl-3.0). Ideally, new code would be accompanied with appropriate test cases and documented &mdash; but most importantly the code just needs to work and I'm happy to help assimilate/clean up any useful contribution.
 
-Remember to add your `@author` at the top of each modified source file. New files should include a GPLv3 license at the top.
+Remember to:
+1.    Add your `@author` at the top of each modified source file and update the date.
+2.    Include a GPLv3 license at the top of any new files.
+3.    Include a description of the changes in `CHANGELOG.md`
+4.    Add your details to the `CITATION.cff`. 
 
 *******************************************************************************
 
