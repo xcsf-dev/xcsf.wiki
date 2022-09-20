@@ -12,7 +12,9 @@ $ pip install xcsf
 ```
 
 If installed in this way, the [examples](../tree/master/python) and [notebooks](../tree/master/python/notebooks)
-will need to be copied from the repository. If this fails to work, see the instructions below.
+will need to be copied from the repository. 
+
+If this fails to work, see the instructions below.
 
 *******************************************************************************
 
