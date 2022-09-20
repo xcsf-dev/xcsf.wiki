@@ -1,4 +1,4 @@
-# Welcome to the XCSF wiki! 
+## Welcome to the XCSF wiki! 
 
 Please feel free to help improve these pages.
 
