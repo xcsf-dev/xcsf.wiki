@@ -2,6 +2,8 @@
 
 Please feel free to help improve these pages.
 
+Quick start: [Compiling and Running](Compiling-and-Running).
+
 *******************************************************************************
 
 ## Overview
