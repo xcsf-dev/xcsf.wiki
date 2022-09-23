@@ -57,9 +57,7 @@ $ cmake -DCMAKE_BUILD_TYPE=Release -DXCSF_PYLIB=ON -DENABLE_TESTS=ON ..
 $ make
 ```
 
-### OSX
-
-XCode 10.1 + Clang
+### macOS
 
 ```
 $ brew install libomp cmake python
