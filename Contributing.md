@@ -3,8 +3,8 @@ Contributions to this repository are very welcome. If you are interested in cont
 Remember to:
 1.    Add your `@author` at the top of each modified source file and update the date.
 2.    Include a GPLv3 license at the top of any new files.
-3.    Include a description of the changes in `CHANGELOG.md`
-4.    Add your details to the `CITATION.cff`. 
+3.    Include a description of the changes in [`CHANGELOG.md`](../tree/master/CHANGELOG.md).
+4.    Add your details to the [`CITATION.cff`](../tree/master/CITATION.cff).
 
 *******************************************************************************
 
