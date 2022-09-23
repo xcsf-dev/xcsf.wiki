@@ -10,7 +10,7 @@ Remember to:
 
 ## Style Guides
 
-Each data structure and function should be documented with [Doxygen comments](https://www.doxygen.nl/manual/docblocks.html). Please try to follow the general style of existing code by using [const-correctness](https://en.wikipedia.org/wiki/Const_(computer_programming)) and avoid typedefs to aid comprehension. Python code should be linted with [pylint](https://www.pylint.org); a perfect score is not necessary, but try to clean up as much as is reasonable. Python code should also be type checked with [mypy](https://github.com/python/mypy) and an [XCSF stub](Python-Library-Usage#Static-Type-Checking) is provided for this purpose. Yaml files should be linted with [yamllint](https://github.com/adrienverge/yamllint).
+Each data structure and function should be documented with [Doxygen comments](https://www.doxygen.nl/manual/docblocks.html). Please try to follow the general style of existing code by using [const-correctness](https://en.wikipedia.org/wiki/Const_(computer_programming)) and avoid typedefs to aid comprehension. Python code should be linted with [pylint](https://www.pylint.org); a perfect score is not necessary, but try to clean up as much as is reasonable. Yaml files should be linted with [yamllint](https://github.com/adrienverge/yamllint).
 
 A [pre-commit](https://pre-commit.com) configuration [file](../tree/master/.pre-commit-config.yaml) is provided to automatically:
 * Trim trailing whitespace and fix line endings;
