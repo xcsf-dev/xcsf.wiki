@@ -4,6 +4,8 @@ Please feel free to help improve these pages.
 
 Quick start: [Compiling and Running](Compiling-and-Running).
 
+Changes made in each version are recorded in [`CHANGELOG.md`](../tree/master/CHANGELOG.md).
+
 *******************************************************************************
 
 ## Overview
