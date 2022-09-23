@@ -47,8 +47,6 @@ Python library:
   
 ### Ubuntu
 
-18.04 / 20.04 / 22.04
-
 ```
 $ sudo apt install python3 python3-dev cmake
 $ git clone --recurse-submodules https://github.com/rpreen/xcsf.git
