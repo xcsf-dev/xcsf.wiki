@@ -31,7 +31,7 @@ Python library:
  
 * All of the above for building the stand-alone executable.
 * C++11 compliant compiler.
-* [Python](https://www.python.org "Python") (>= 3)
+* [Python](https://www.python.org "Python") (>= 3.6)
 
 *******************************************************************************
 
