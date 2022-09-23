@@ -3,8 +3,8 @@
 [![PyPI package](https://img.shields.io/pypi/v/xcsf.svg)](https://pypi.org/project/xcsf)
 [![Python versions](https://img.shields.io/pypi/pyversions/xcsf.svg)](https://pypi.org/project/xcsf)
 
-Some compiled [wheels](https://pypi.org/project/xcsf/#files) are available within 
-the [pip](https://pypi.org/project/xcsf/) package manager, as well as a source distribution.
+Some compiled [wheels](https://peps.python.org/pep-0427/) are available within 
+the [pip](https://pypi.org) package manager, as well as a source distribution.
 
 ```
 $ pip install --upgrade pip
