@@ -19,7 +19,9 @@ If this fails to work, see the instructions below.
 
 *******************************************************************************
 
-## Requirements
+## Building
+
+### Requirements
 
 Stand-alone binary:
  
@@ -32,10 +34,6 @@ Python library:
 * All of the above for building the stand-alone executable.
 * C++11 compliant compiler.
 * [Python](https://www.python.org "Python") (>= 3.6)
-
-*******************************************************************************
-
-## Building
 
 ### Compiler Options
 
