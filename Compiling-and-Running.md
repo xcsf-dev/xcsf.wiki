@@ -42,6 +42,7 @@ Python library:
 * `PARALLEL=ON` : CPU parallelised matching, predicting, and updating with OpenMP (CMake default = ON)
 * `ENABLE_TESTS=ON` : Build and execute unit tests (CMake default = OFF)
 * `NATIVE_OPT=ON` : Optimise for the native system architecture (CMake default = ON)
+* `SANITIZE=ON` : Enable [AddressSanitizer](https://github.com/google/sanitizers/wiki/AddressSanitizer) and [UndefinedBehaviorSanitizer](https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html) - must be compiled as Debug (CMake default = OFF)
   
 ### Ubuntu
 
