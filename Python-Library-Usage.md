@@ -1,3 +1,11 @@
+## Help
+
+Documentation can be displayed within Python:
+```python
+import xcsf
+help(xcsf.xcsf)
+```
+
 ## Constructor
 
 Example:
