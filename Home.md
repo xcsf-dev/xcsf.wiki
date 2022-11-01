@@ -4,7 +4,7 @@ Please feel free to help improve these pages.
 
 * Quick start: [Compiling and Running](Compiling-and-Running).
 * Note: changes made in each version are recorded in [`CHANGELOG.md`](../tree/master/CHANGELOG.md).
-* Not familiar with [learning classifier systems](https://en.wikipedia.org/wiki/Learning_classifier_system)? See this introductory [video](https://www.youtube.com/watch?v=HNmNgacg8XE).
+* Not familiar with [learning classifier systems](https://en.wikipedia.org/wiki/Learning_classifier_system)? See these introductory videos: [[1]](https://www.youtube.com/watch?v=HNmNgacg8XE), [[2]](https://www.youtube.com/watch?v=fN1Fkbx3TnU).
 
 *******************************************************************************
 
