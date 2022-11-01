@@ -2,9 +2,9 @@
 
 Please feel free to help improve these pages.
 
-Quick start: [Compiling and Running](Compiling-and-Running).
-
-Changes made in each version are recorded in [`CHANGELOG.md`](../tree/master/CHANGELOG.md).
+* Quick start: [Compiling and Running](Compiling-and-Running).
+* Note: changes made in each version are recorded in [`CHANGELOG.md`](../tree/master/CHANGELOG.md).
+* Not familiar with [learning classifier systems](https://en.wikipedia.org/wiki/Learning_classifier_system)? See this introductory [video](https://www.youtube.com/watch?v=HNmNgacg8XE).
 
 *******************************************************************************
 
