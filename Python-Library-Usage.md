@@ -1103,31 +1103,31 @@ def fit(
 
 The `score()` function may be used as below to calculate the prediction error
 over a single pass of a supplied data set without updates or the EA being
-invoked (e.g., for scoring a validation set). An optional third argument may be
+invoked (e.g., for scoring a validation set). An argument `N` may be
 supplied that specifies the maximum number of iterations performed; if this
 value is less than the number of instances supplied, samples will be drawn
 randomly. Returns a scalar representing the error. 2-D numpy arrays are expected
-as inputs.
+as inputs. 
+
+Note that if the match set is empty for a given sample then covering will be invoked
+and this may alter the population set. If this behaviour is undesirable, an optional 
+argument `cover` can be used to specify the values to use as system output 
+instead of invoking covering. `cover` must be an array of length `y_dim`.
 
 ```python
 val_error = xcs.score(X_val, y_val)
+
+val_error = xcs.score(X_val, y_val, N=1000, cover=[0.1])
 ```
 
 Library Stub:
 ```python
-@typing.overload
 def score(
     self,
     X_val: np.ndarray[Any, np.dtype[np.float64]],  # shape = (n_samples, x_dim)
     y_val: np.ndarray[Any, np.dtype[np.float64]],  # shape = (n_samples, y_dim)
-) -> float: ...
-
-@typing.overload
-def score(
-    self,
-    X_val: np.ndarray[Any, np.dtype[np.float64]],  # shape = (n_samples, x_dim)
-    y_val: np.ndarray[Any, np.dtype[np.float64]],  # shape = (n_samples, y_dim)
-    max_samples: int,
+    N: int = 0,  # max number of samples to use
+    cover: Optional[np.ndarray[Any, np.dtype[np.float64]]],  # shape = (1, y_dim)
 ) -> float: ...
 ```
 
@@ -1138,8 +1138,16 @@ for a supplied data set. No updates or EA invocations are performed. The input
 vector must be a 2-D numpy array of the shape (n_samples, x_dim). Returns a 2-D 
 numpy array of shape (n_samples, y_dim).
 
+Note that similar to `score()`, if the match set is empty for a given sample then 
+covering will be invoked and this may alter the population set. If this behaviour 
+is undesirable, an optional argument `cover` can be used to specify the 
+values to use as system output instead of invoking covering. `cover` must be an 
+array of length `y_dim`.
+
 ```python
 predictions = xcs.predict(X_test)
+
+predictions = xcs.predict(X_test, cover=[0.1])
 ```
 
 Library Stub:
@@ -1147,6 +1155,7 @@ Library Stub:
 def predict(
     self, 
     X_test: np.ndarray[Any, np.dtype[np.float64]],  # shape = (n_samples, x_dim)
+    cover: Optional[np.ndarray[Any, np.dtype[np.float64]]],  # shape = (1, y_dim)
 ) -> np.ndarray[Any, np.dtype[np.float64]]: ...   # shape = (n_samples, y_dim)
 ```
 
