@@ -56,6 +56,8 @@ $ make
 
 ### macOS
 
+Note: Try GCC if having problems with AppleClang and OpenMP.
+
 ```
 $ brew install libomp cmake python
 $ git clone --recurse-submodules https://github.com/rpreen/xcsf.git
