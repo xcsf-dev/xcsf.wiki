@@ -926,7 +926,7 @@ Example plotting the first classifier condition and passing the error as a note:
 ```python
 import json
 from xcsf.utils.viz import DGPViz
-parsed = json.loads(xcs.json(True, True, True))
+parsed = json.loads(xcs.json())
 errors = [cl["error"] for cl in parsed["classifiers"]]
 graphs = [cl["condition"]["graph"] for cl in parsed["classifiers"]]
 note = "Error = %.5f" % errors[0]
