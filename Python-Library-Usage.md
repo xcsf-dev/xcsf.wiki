@@ -891,7 +891,7 @@ Example plotting the first classifier condition:
 ```python
 import json
 from xcsf.utils.viz import TreeViz
-parsed = json.loads(xcs.json(True, True, True))
+parsed = json.loads(xcs.json())
 trees = [cl["condition"]["tree"]["array"] for cl in parsed["classifiers"]]
 TreeViz(trees[0], "test")
 ```
