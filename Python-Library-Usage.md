@@ -681,16 +681,13 @@ xcs.print_params()
 Example printing the current XCSF population:
 
 ```python
-print_condition = True # whether to print the classifier conditions
-print_action = True # whether to print the classifier actions
-print_prediction = True # whether to print the classifier predictions
-xcs.print_pset(print_condition, print_action, print_prediction)
+xcs.print_pset()
 ```
 
 Library Stub:
 ```python
 def print_params(self) -> None: ...
-def print_pset(self, print_condition: bool, print_action: bool, print_prediction: bool) -> None: ...
+def print_pset(self, condition: bool = True, action: bool = True, prediction: bool = True) -> None: ...
 ```
 
 *******************************************************************************
@@ -753,10 +750,7 @@ def version_minor(self) -> int: ...
 
 ```python
 import json
-return_condition = True # whether to return the classifier conditions
-return_action = True # whether to return the classifier actions
-return_prediction = True # whether to return the classifier predictions
-json_string = xcs.json(return_condition, return_action, return_prediction)
+json_string = xcs.json()
 parsed = json.loads(json_string)
 ```
 
@@ -781,7 +775,7 @@ To enable, change the flags in the `neural_json_export()` functions in `cond_neu
 
 Library Stub:
 ```python
-def json(self, return_condition: bool, return_action: bool, return_prediction: bool) -> str: ...
+def json(self, condition: bool = True, action: bool = True, prediction: bool = True) -> str: ...
 ```
 
 *******************************************************************************
@@ -822,7 +816,7 @@ prediction is initialised as normal. See [notebook example](../blob/master/pytho
 ```python
 import json
 import xcsf
-xcs = xcsf.XCS(8, 1, 2)
+xcs = xcsf.XCS(x_dim=8, y_dim=1, n_actions=2)
 xcs.condition("hyperrectangle_ubr")
 xcs.action("integer")
 xcs.prediction("nlms_linear")
@@ -852,7 +846,7 @@ cl_dict = {
 
 json_str = json.dumps(cl_dict) # dictionary to JSON
 xcs.json_insert_cl(json_str)
-xcs.print_pset(True, True, True)
+xcs.print_pset()
 ```
 
 Note: when manually adding classifiers, be careful that the keys are correct because if an exact match is not found it will be ignored silently.
@@ -959,7 +953,7 @@ Initialise XCSF with `y_dim = 1` for predictions to estimate the scalar reward.
 
 ```python
 import xcsf
-xcs = xcsf.XCS(x_dim, 1, n_actions)
+xcs = xcsf.XCS(x_dim=X_DIM, y_dim=1, n_actions=N_ACTIONS)
 ```
 
 ### Method 1
@@ -1085,7 +1079,7 @@ usual online way: one sample at a time. To execute a single trial simply pass a
 batch size of one by reshaping the data and set `xcs.MAX_TRIALS = 1`.
 
 ```python
-train_error = xcs.fit(X_train, y_train, True)
+train_error = xcs.fit(X_train, y_train, shuffle=True)
 ```
 
 Library Stub:
@@ -1095,7 +1089,7 @@ def fit(
     self,
     X_train: np.ndarray[Any, np.dtype[np.float64]],  # shape = (n_samples, x_dim)
     y_train: np.ndarray[Any, np.dtype[np.float64]],  # shape = (n_samples, y_dim)
-    shuffle: bool,
+    shuffle: bool = True,
 ) -> float: ...
 ```
 
