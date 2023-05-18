@@ -12,11 +12,11 @@ Example:
 ```python
 import xcsf
 
-x_dim = 8  # number of input feature variables
-y_dim = 1  # number of predicted target variables (1 for reinforcement learning)
-n_actions = 2  # number of actions or classes (1 for supervised learning)
-
-xcs = xcsf.XCS(x_dim, y_dim, n_actions)
+xcs = xcsf.XCS(
+    x_dim=8,  # number of input feature variables
+    y_dim=1,  # number of predicted target variables (1 for reinforcement learning)
+    n_actions=2  # number of actions or classes (1 for supervised learning)
+)
 ```
 
 Library Stub:
