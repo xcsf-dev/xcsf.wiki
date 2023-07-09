@@ -625,6 +625,9 @@ layer_args = {
 
 ## Saving and Loading XCSF
 
+XCSF provides support for [pickle](https://docs.python.org/3/library/pickle.html) 
+and also provides the following functions for serializing to a binary file.
+
 Example saving the entire current state of XCSF to a binary file:
 
 ```python
