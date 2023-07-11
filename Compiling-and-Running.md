@@ -21,6 +21,13 @@ If this fails to work, see the instructions below.
 
 ## Building
 
+Note that the `$ git clone` commands below will checkout the latest development branch.
+
+If you need to checkout a specific release to compile locally use the following command:
+```
+$ git clone --recurse-submodules --branch v.1.2.9 https://github.com/rpreen/xcsf.git
+```
+
 ### Requirements
 
 Stand-alone binary:
