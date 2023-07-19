@@ -1,3 +1,5 @@
+# Version 1.2.9
+
 ## Help
 
 Documentation can be displayed within Python:
