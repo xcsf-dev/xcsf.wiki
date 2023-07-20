@@ -83,7 +83,7 @@ def __init__(
     #############################################
     ea: dict = {
         "select_type": "roulette",  # parental selection; options = {"roulette", "tournament"}
-        "select_size": = 0.4  # fraction of set size for tournament parental selection
+        "select_size": 0.4,  # fraction of set size for tournament parental selection
         "theta_ea": 50,  # average set time between EA invocations
         "lambda": 2,  # number of offspring to create each EA invocation (use multiples of 2)
         "p_crossover": 0.8,  # probability of applying crossover
