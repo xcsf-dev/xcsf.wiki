@@ -1154,7 +1154,7 @@ def fit(
     verbose: bool = True,
     validation_data: tuple[np.ndarray, np.ndarray] | None = None,
     callbacks: list | None = None,
-) -> float: ...
+) -> xcsf.XCS: ...
 ```
 
 ### Callbacks
