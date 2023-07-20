@@ -144,7 +144,7 @@ and benchmarking.
 Additionally, a single global model (e.g., a linear regression) can be fit by
 also setting `pop_size = 1` and disabling the evolutionary algorithm by setting
 the invocation frequency to a larger number than will ever be executed, e.g.,
-`theta_ea = 5000000`. This can also be useful for debugging and benchmarking.
+`ea = {"theta_ea": 5000000}`. This can also be useful for debugging and benchmarking.
 
 ```python
 condition = {
