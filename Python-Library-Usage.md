@@ -1131,6 +1131,7 @@ Note that while the training data is supplied as a batch, learning proceeds in t
 usual online way: one sample at a time. To execute a single trial simply pass a
 batch size of one by reshaping the data and set `max_trials=1`.
 
+Example:
 ```python
 xcs.fit(
     X_train, # numpy array of shape (n_samples, x_dim). 
@@ -1195,6 +1196,7 @@ callback = xcsf.CheckpointCallback(
 )
 
 xcs.fit(X_train, y_train, validation_data=(X_val, y_val), callbacks=[callback])
+```
 
 ### Scoring
 
