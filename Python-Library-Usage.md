@@ -772,8 +772,7 @@ def print_pset(self, condition: bool = True, action: bool = True, prediction: bo
 
 ## XCSF Getters
 
-Values for all [general parameters](#initialising-general-parameters) are
-directly accessible via the property. Specific getter functions:
+Specific getter functions:
 
 ```python
 # General
