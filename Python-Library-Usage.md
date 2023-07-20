@@ -890,9 +890,7 @@ wheel deletion mechanism will be invoked to maintain the population limit.
 
 GP trees and neural networks are not yet implemented.
 
-Example inserting a rule with specified hyperrectangle condition, while the
-prediction is initialised as normal. See [notebook
-example](../blob/master/python/notebooks/example_seeding.ipynb).
+See [notebook example](../blob/master/python/notebooks/example_seeding.ipynb).
 
 Note: when manually adding classifiers, be careful that the keys are correct
 because if an exact match is not found it will be ignored silently.
