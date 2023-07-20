@@ -1261,6 +1261,7 @@ def predict(
 
 * [regression](../blob/master/python/notebooks/example_regression.ipynb)
 * [classification](../blob/master/python/notebooks/example_classification.ipynb)
+* [hyperparameter tuning](../blob/master/python/notebooks/example_tuning.ipynb)
 
 *******************************************************************************
 
