@@ -1,4 +1,4 @@
-# Version 1.2.9
+# Version 1.3.0
 
 ## Help
 
@@ -10,77 +10,116 @@ help(xcsf.xcsf)
 
 ## Constructor
 
+Specifying the input dimensionality `x_dim`, the output dimensionality
+`y_dim`, and the number of actions (or classes) `n_actions` is required.
+Other parameters may be specified when changing from the default value.
+
 Example:
 ```python
 import xcsf
 
-xcs = xcsf.XCS(
-    x_dim=8,  # number of input feature variables
-    y_dim=1,  # number of predicted target variables (1 for reinforcement learning)
-    n_actions=2  # number of actions or classes (1 for supervised learning)
-)
+xcs = xcsf.XCS(x_dim=1, y_dim=1, n_actions=1)
 ```
 
 Library Stub:
 ```python
-def __init__(self, x_dim: int, y_dim: int, n_actions: int) -> None ...
-```
-
-*******************************************************************************
-
-## Initialising General Parameters
-
-Default parameter values are hard-coded within XCSF. At run-time, the values 
-may be overridden within Python by using the following properties:
-
-```python
-# General XCSF
-xcs.OMP_NUM_THREADS = 8  # number of CPU cores to use 
-xcs.POP_INIT = True  # whether to seed the population with random rules
-xcs.POP_SIZE = 200  # maximum population size
-xcs.MAX_TRIALS = 1000  # number of trials to execute for each xcs.fit()
-xcs.PERF_TRIALS = 1000  # number of trials to average performance output
-xcs.LOSS_FUNC = "mae"  # mean absolute error
-xcs.LOSS_FUNC = "mse"  # mean squared error
-xcs.LOSS_FUNC = "rmse"  # root mean squared error
-xcs.LOSS_FUNC = "log"  # log loss (cross-entropy)
-xcs.LOSS_FUNC = "binary_log"  # binary log loss
-xcs.LOSS_FUNC = "onehot"  # one-hot encoding classification error
-xcs.LOSS_FUNC = "huber"  # Huber error
-xcs.HUBER_DELTA = 1  # delta parameter for Huber error calculation
-xcs.seed(seed)  # sets the random number seed; uses the current time if not set
-
-# General Classifier
-xcs.E0 = 0.01  # target error, under which accuracy is set to 1
-xcs.ALPHA = 0.1  # accuracy offset for rules above E0 (1=disabled)
-xcs.NU = 5  # accuracy slope for rules with error above E0
-xcs.BETA = 0.1  # learning rate for updating error, fitness, and set size
-xcs.DELTA = 0.1  # fraction of least fit classifiers to increase deletion vote
-xcs.THETA_DEL = 20  # min experience before fitness used in probability of deletion
-xcs.INIT_FITNESS = 0.01  # initial classifier fitness
-xcs.INIT_ERROR = 0  # initial classifier error
-xcs.M_PROBATION = 10000  # trials since creation a rule must match at least 1 input or be deleted
-xcs.STATEFUL = True  # whether classifiers should retain state across trials
-xcs.SET_SUBSUMPTION = False  # whether to perform set subsumption
-xcs.THETA_SUB = 100  # minimum experience of a classifier to become a subsumer
-xcs.COMPACTION = False  # if enabled and sys err < E0, the largest of 2 roulette spins is deleted
-
-# Multi-step Problems
-xcs.TELETRANSPORTATION = 50  # num steps to reset a multistep problem if goal not found
-xcs.GAMMA = 0.95  # discount factor in calculating the reward for multistep problems
-xcs.P_EXPLORE = 0.9  # probability of exploring vs. exploiting in a multistep trial
-
-# Evolutionary Algorithm
-xcs.EA_SELECT_TYPE = "roulette"  # roulette wheel parental selection
-xcs.EA_SELECT_TYPE = "tournament"  # tournament parental selection
-xcs.EA_SELECT_SIZE = 0.4  # fraction of set size for tournament parental selection
-xcs.THETA_EA = 50  # average set time between EA invocations
-xcs.LAMBDA = 2  # number of offspring to create each EA invocation (use multiples of 2)
-xcs.P_CROSSOVER = 0.8  # probability of applying crossover
-xcs.ERR_REDUC = 1.0  # amount to reduce an offspring error (1=disabled)
-xcs.FIT_REDUC = 0.1  # amount to reduce an offspring fitness (1=disabled)
-xcs.EA_SUBSUMPTION = False  # whether to try and subsume offspring classifiers
-xcs.EA_PRED_RESET = False  # whether to reset offspring predictions instead of copying
+def __init__(
+    self,
+    #############################################
+    # Required
+    #############################################
+    x_dim: int = 1,  # input dimensionality
+    y_dim: int = 1,  # output dimensionality
+    n_actions: int = 1,  # number of actions or classes; 1 for supervised learning
+    #############################################
+    # General
+    #############################################
+    omp_num_threads: int = 8,  # number of CPU cores to use
+    random_state: int = 0,  # sets the random number seed; uses the current time if = 0
+    population_file: str = "",  # JSON file with an initial population set
+    pop_init: bool = True,  # whether to seed the population with random rules
+    max_trials: int = 100000,  # number of trials to execute for each xcs.fit()
+    perf_trials: int = 1000,  # number of trials to average performance output
+    pop_size: int = 2000,   # maximum population size
+    set_subsumption: bool = False,  # whether to perform set subsumption
+    theta_sub: int = 100,  # minimum experience of a classifier to become a subsumer
+    #############################################
+    # Error Function
+    #############################################
+    loss_func: str = "mae",
+    # "mae" = mean absolute error
+    # "mse" = mean squared error
+    # "rmse" = root mean squared error
+    # "log" = log loss (cross-entropy)
+    # "binary_log" = binary log loss
+    # "onehot" = one-hot encoding classification error
+    # "huber" = Huber error
+    huber_delta: float = 1,  # delta parameter for Huber error calculation
+    #############################################
+    # Multi-step Problems
+    #############################################
+    teletransportation: int = 50  # num steps to reset a multistep problem if goal not found
+    gamma: float = 0.95  # discount factor in calculating the reward for multistep problems
+    p_explore: float = 0.9  # probability of exploring vs. exploiting in a multistep trial
+    #############################################
+    # Classifier
+    #############################################
+    e0: float = 0.01,  # target error, under which accuracy is set to 1
+    alpha: float = 0.1,  # accuracy offset for rules above E0 (1=disabled)
+    nu: float = 5,  # accuracy slope for rules with error above E0
+    beta: float = 0.1,  # learning rate for updating error, fitness, and set size
+    delta: float = 0.1,  # fraction of least fit classifiers to increase deletion vote
+    theta_del: int = 20,  # min experience before fitness used in probability of deletion
+    init_fitness: float = 0.01,  # initial classifier fitness
+    init_error: float = 0,  # initial classifier error
+    m_probation: int = 10000,  # trials since creation a rule must match at least 1 input or be deleted
+    stateful: bool = True,  # whether classifiers should retain state across trials
+    compaction: bool = False,  # if enabled and sys err < E0, the largest of 2 roulette spins is deleted
+    #############################################
+    # Evolutionary Algorithm
+    #############################################
+    ea: dict = {
+        "select_type": "roulette",  # parental selection; options = {"roulette", "tournament"}
+        "select_size": = 0.4  # fraction of set size for tournament parental selection
+        "theta_ea": 50,  # average set time between EA invocations
+        "lambda": 2,  # number of offspring to create each EA invocation (use multiples of 2)
+        "p_crossover": 0.8,  # probability of applying crossover
+        "err_reduc": 1.0,  # amount to reduce an offspring error (1=disabled)
+        "fit_reduc": 0.1,  # amount to reduce an offspring fitness (1=disabled)
+        "subsumption": False,  # whether to try and subsume offspring classifiers
+        "pred_reset": False,  # whether to reset offspring predictions instead of copying
+    },  
+    #############################################
+    # Action: See [Initialising Actions](#Initialising-Actions).
+    ##################################
+    action: dict = {
+        "type": "integer",
+    },
+    #############################################
+    # Condition: See [Initialising Conditions](#Initialising-Conditions).
+    #############################################
+    condition: dict = {
+        "type": "hyperrectangle_csr",
+        "args": {
+            "eta": 0.0,
+            "min": 0.0,
+            "max": 1.0,
+            "spread_min": 0.1,
+        },
+    },
+    #############################################
+    # Prediction: See [Initialising Predictions](#Initialising-Predictions).
+    #############################################
+    prediction: dict = {
+        "type": "nlms_linear",
+        "args": {
+            "x0": 1.0,
+            "eta": 0.1,
+            "evolve_eta": True,
+            "eta_min": 1e-05,
+        },
+    },
+) -> None: ...
 ```
 
 Please note that the default parameters are not intended as general values suitable for
@@ -105,7 +144,9 @@ the invocation frequency to a larger number than will ever be executed, e.g.,
 `THETA_EA = 5000000`. This can also be useful for debugging and benchmarking.
 
 ```python
-xcs.condition("dummy")
+condition = {
+    "type": "dummy",
+}
 ```
 
 ### Ternary Bitstrings
@@ -124,11 +165,13 @@ Uniform crossover is applied with probability `P_CROSSOVER` and a single
 self-adaptive mutation rate ([log normal](#notes)) is used.
 
 ```python
-args = {
-    "bits": 2, # number of bits per float to binarise inputs
-    "p_dontcare": 0.5, # don't care probability during covering
+condition = {
+    "type": "ternary",
+    "args": {
+        "bits": 2, # number of bits per float to binarise inputs
+        "p_dontcare": 0.5, # don't care probability during covering
+    }
 }
-xcs.condition("ternary", args)
 ```
 
 *Related Literature:*
@@ -160,15 +203,17 @@ adjusted at rate $\eta$ towards the mean of the observed inputs during each upda
 (see Tamee et al., 2007). That is, $c_i \leftarrow c_i + \eta (x_i - c_i)$.
 
 ```python
-args = {
-    "min": 0, # minimum value of a center/bound
-    "max": 1, # maximum value of a center/bound
-    "min_spread": 0.1, # minimum initial spread
-    "eta": 0, # gradient descent rate for moving centers to mean inputs matched
+condition = {
+    "type": "hyperrectangle_csr", # center-spread
+    # "type": "hyperrectangle_ubr", # unordered-bound
+    # "type": "hyperellipsoid", # center-spread
+    "args": {
+        "min": 0, # minimum value of a center/bound
+        "max": 1, # maximum value of a center/bound
+        "min_spread": 0.1, # minimum initial spread
+        "eta": 0, # gradient descent rate for moving centers to mean inputs matched
+    }
 }
-xcs.condition("hyperrectangle_csr", args)  # center-spread
-xcs.condition("hyperrectangle_ubr", args)  # unordered-bound
-xcs.condition("hyperellipsoid", args)  # center-spread
 ```
 
 *Related Literature:*
@@ -193,14 +238,16 @@ replaced with other terminals and functions randomly replaced with other
 functions.
 
 ```python
-args = {
-    "min_constant": 0, # minimum value of a constant
-    "max_constant": 1, # maximum value of a constant
-    "n_constants": 100, # number of (global) constants available
-    "init_depth": 5, # initial depth of a tree
-    "max_len": 10000, # maximum initial length of a tree
+condition = {
+    "type": "tree_gp",
+    "args": {
+        "min_constant": 0, # minimum value of a constant
+        "max_constant": 1, # maximum value of a constant
+        "n_constants": 100, # number of (global) constants available
+        "init_depth": 5, # initial depth of a tree
+        "max_len": 10000, # maximum initial length of a tree 
+    }
 }
-xcs.condition("tree_gp", args)
 ```
 
 See also: [Visualising GP Trees](#Visualising-GP-Trees).
@@ -237,14 +284,16 @@ example with 8 actions, a minimum of 3 additional nodes are required.
 Subsumption is not implemented.
 
 ```python
-args = {
-    "max_k": 2, # number of connections per node
-    "max_t": 10, # maximum number of cycles to update graphs
-    "n": 20, # number of nodes in the graph
-    "evolve_cycles": True, # whether to evolve the number of update cycles
+condition = {
+    "type": "dgp",
+    # "type": "rule_dgp" # conditions + actions in single DGP graphs
+    "args": {
+        "max_k": 2, # number of connections per node
+        "max_t": 10, # maximum number of cycles to update graphs
+        "n": 20, # number of nodes in the graph
+        "evolve_cycles": True, # whether to evolve the number of update cycles
+    }
 }
-xcs.condition("dgp", args)
-xcs.condition("rule_dgp", args) # conditions + actions in single DGP graphs
 ```
 
 See also: [Visualising DGP Graphs](#Visualising-DGP-Graphs).
@@ -267,11 +316,16 @@ actions, 3 binary outputs are required and the output layer should contain 4
 neurons. Again, the neuron states of the action outputs are discretised with
 threshold 0.5. Subsumption is not implemented.
 
-See [Neural Network Initialisation](#neural-network-initialisation).
-
 ```python
-xcs.condition("neural", layer_args)
-xcs.condition("rule_neural", layer_args) # conditions + actions in single neural nets
+condition = {
+    "type": "neural",
+    "args": layer_args, # See [Neural Network Initialisation](#neural-network-initialisation).
+}
+
+condition = {
+    "type": "rule_neural" # conditions + actions in single neural nets
+    "args": layer_args,
+}
 ```
 
 *Related Literature:*
@@ -290,7 +344,9 @@ A constant integer value. A single self-adaptive mutation rate ([log
 normal](#notes)) specifies the probability of randomly reselecting the value.
 
 ```python
-xcs.action("integer")
+action = {
+    "type": "integer",
+}
 ```
 
 *Related Literature:*
@@ -300,10 +356,12 @@ xcs.action("integer")
 ### Neural Networks
 
 Output layer should be a softmax.
-See [Neural Network Initialisation](#neural-network-initialisation).
 
 ```python
-xcs.action("neural", layer_args)
+action = {
+    "type": "neural",
+    "args": layer_args, # See [Neural Network Initialisation](#neural-network-initialisation).
+}
 ```
 
 *Related Literature:*
@@ -327,8 +385,11 @@ learning rate $\beta$. For example:
     * $p_j \leftarrow p_j + \beta (y - p_j)$
 
 ```python
-xcs.BETA = 0.1 # classifier update rate includes constant predictions
-xcs.prediction("constant")
+beta = 0.1  # classifier update rate includes constant predictions
+
+prediction = {
+    "type": "constant",
+}
 ```
 
 *Related Literature:*
@@ -344,14 +405,15 @@ mutation rate specifies the standard deviation used to sample a random Gaussian
 [evolution strategies](https://en.wikipedia.org/wiki/Evolution_strategy)).
 
 ```python
-args = {
-    "x0": 1, # offset value
-    "eta": 0.1, # gradient descent update rate (maximum value, if evolved)
-    "eta_min": 0.0001, # minimum gradient descent update rate (if evolved)
-    "evolve_eta": True, # whether to evolve the gradient descent rate
+prediction = {
+    "type": "nlms_linear", # options: {"nlms_linear", "nlms_quadratic"}
+    "args": {
+        "x0": 1, # offset value
+        "eta": 0.1, # gradient descent update rate (maximum value, if evolved)
+        "eta_min": 0.0001, # minimum gradient descent update rate (if evolved)
+        "evolve_eta": True, # whether to evolve the gradient descent rate
+    }
 }
-xcs.prediction("nlms_linear", args)
-xcs.prediction("nlms_quadratic", args)
 ```
 
 *Related Literature:*
@@ -365,13 +427,14 @@ xcs.prediction("nlms_quadratic", args)
 ### Recursive Least Mean Squares
 
 ```python
-args = {
-    "x0": 1, # offset value
-    "scale_factor": 1000, # initial diagonal values of the gain-matrix
-    "lambda": 1, # forget rate (small values may be unstable)
+prediction = {
+    "type": "rls_linear", # options: {"rls_linear", "rls_quadratic"}
+    "args": {
+        "x0": 1, # offset value
+        "scale_factor": 1000, # initial diagonal values of the gain-matrix
+        "lambda": 1, # forget rate (small values may be unstable)
+    }
 }
-xcs.prediction("rls_linear", args)
-xcs.prediction("rls_quadratic", args)
 ```
 
 *Related Literature:*
@@ -385,10 +448,12 @@ xcs.prediction("rls_quadratic", args)
 ### Neural Networks
 
 Output layer should be ```"n_init": y_dim```.
-See [Neural Network Initialisation](#neural-network-initialisation).
 
 ```python
-xcs.prediction("neural", layer_args)
+prediction = {
+    "type": "neural",
+    "args": layer_args,  # See [Neural Network Initialisation](#neural-network-initialisation).
+}
 ```
 
 *Related Literature:*
@@ -680,7 +745,7 @@ def retrieve(self) -> None: ...
 Example printing the current XCSF parameters:
 
 ```python
-xcs.print_params()
+print(json.dumps(xcs.internal_params(), indent=4))
 ```
 
 Example printing the current XCSF population:
@@ -691,7 +756,6 @@ xcs.print_pset()
 
 Library Stub:
 ```python
-def print_params(self) -> None: ...
 def print_pset(self, condition: bool = True, action: bool = True, prediction: bool = True) -> None: ...
 ```
 
@@ -710,9 +774,6 @@ xcs.mset_size() # returns the mean match set size
 xcs.aset_size() # returns the mean action set size
 xcs.mfrac() # returns the mean fraction of inputs matched by the best rule
 xcs.time() # returns the current EA time
-xcs.version_major() # returns the XCSF major version number
-xcs.version_minor() # returns the XCSF minor version number
-xcs.version_build() # returns the XCSF build version number
 xcs.pset_mean_cond_size() # returns the mean condition size
 xcs.pset_mean_pred_size() # returns the mean prediction size
 
@@ -785,20 +846,23 @@ def json(self, condition: bool = True, action: bool = True, prediction: bool = T
 
 *******************************************************************************
 
-## Getting the Parameters as JSON
+## Getting the Parameters
+
+```python
+xcs.get_params()  # returns external parameters (used for sklearn)
+xcs.internal_params()  # returns the internal parameters actually used by XCSF
+```
 
 Example getting and printing the current parameters:
 
 ```python
-import json
-json_params = xcs.json_parameters()
-parsed_args = json.loads(json_params)
-print(json.dumps(parsed_args, indent=4))
+print(json.dumps(xcs.internal_params(), indent=4))
 ```
 
 Library Stub:
 ```python
-def json_parameters(self) -> str: ...
+def get_params(self) -> dict: ...
+def internal_params(self) -> dict: ...
 ```
 
 *******************************************************************************
@@ -807,58 +871,31 @@ def json_parameters(self) -> str: ...
 
 Classifiers can be inserted into the population in a number of ways.
 
-The `json_insert_cl()` function can be used to insert a single new classifier into the population.
-The new classifier is initialised with a random condition, action, prediction, and then
-any supplied properties overwrite these values. This means that all properties are optional.
-If the population set numerosity exceeds `xcs.POP_SIZE` after inserting the rule, the standard
-roulette wheel deletion mechanism will be invoked to maintain the population limit.
+Firstly, the initial population can be set with a JSON file containing an
+existing population set. This can be specified in the constructor with the
+argument `population_file`.
+
+The `json_insert_cl()` function can be used to insert a single new classifier
+into the population.  The new classifier is initialised with a random
+condition, action, prediction, and then any supplied properties overwrite these
+values. This means that all properties are optional.  If the population set
+numerosity exceeds `pop_size` after inserting the rule, the standard roulette
+wheel deletion mechanism will be invoked to maintain the population limit.
 
 GP trees and neural networks are not yet implemented.
 
-Example inserting a rule with specified hyperrectangle condition and integer action, while the 
-prediction is initialised as normal. See [notebook example](../blob/master/python/notebooks/example_seeding.ipynb).
+Example inserting a rule with specified hyperrectangle condition, while the
+prediction is initialised as normal. See [notebook
+example](../blob/master/python/notebooks/example_seeding.ipynb).
 
-```python
-import json
-import xcsf
-xcs = xcsf.XCS(x_dim=8, y_dim=1, n_actions=2)
-xcs.condition("hyperrectangle_ubr")
-xcs.action("integer")
-xcs.prediction("nlms_linear")
+Note: when manually adding classifiers, be careful that the keys are correct
+because if an exact match is not found it will be ignored silently.
 
-cl_dict = {
-    "error": 10, # each of these properties are optional
-    "fitness": 1.01,
-    "accuracy": 2,
-    "set_size": 100,
-    "numerosity": 2,
-    "experience": 3,
-    "time": 3,
-    "samples_seen": 2,
-    "samples_matched": 1,
-    "condition": {
-        "type": "hyperrectangle_ubr",
-        "bound1": [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8],
-        "bound2": [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8],
-        "mutation": [0.2] # this parameter still self-adapts
-    },
-    "action": {
-        "type": "integer",
-        "action": 1,
-        "mutation": [0.28]
-    }
-}
+Multiple classifiers can be added through the same mechanism as a single JSON
+string with `json_insert()`.
 
-json_str = json.dumps(cl_dict) # dictionary to JSON
-xcs.json_insert_cl(json_str)
-xcs.print_pset()
-```
-
-Note: when manually adding classifiers, be careful that the keys are correct because if an exact match is not found it will be ignored silently.
-
-Multiple classifiers can be added through the same mechanism as a single JSON string with `json_insert()`.
-
-Additionally, the entire population set can be written in JSON format to a plain text file:
+Additionally, the entire population set can be written in JSON format to a
+plain text file:
 
 ```python
 xcs.json_write("pset.json")
@@ -870,9 +907,14 @@ And read into the population with:
 xcs.json_read("pset.json")
 ```
 
-Note that this is not the recommended way to backup the system to persistent storage since temporary
-memory buffers (e.g., update matrices) and parameters are not saved and reloaded. For this purpose,
-see [Saving and Loading XCSF](#Saving-and-Loading-XCSF).
+Notes:
+
+Make sure to set `warm_start=True` in `fit()` to continue using the population.
+
+This is not the recommended way to backup the system to persistent
+storage since temporary memory buffers (e.g., update matrices) and parameters
+are not saved and reloaded. For this purpose, see [Saving and Loading
+XCSF](#Saving-and-Loading-XCSF).
 
 Library Stub:
 ```python
@@ -886,10 +928,12 @@ def json_write(self, filename: str) -> None: ...
 
 ## Visualising GP Trees
 
-The `TreeViz` class from `viz.py` will generate a tree with [graphviz](https://pypi.org/project/graphviz/).
-The first argument must be the tree array; and the second, the filename to save the output as a pdf.
+The `TreeViz` class from `viz.py` will generate a tree with
+[graphviz](https://pypi.org/project/graphviz/). The first argument must be the
+tree array; and the second, the filename to save the output as a pdf.
 Optionally accepts a list of strings representing the `feature_names`.
-Optionally accepts a string `note`, which will add a note/caption at the bottom.
+Optionally accepts a string `note`, which will add a note/caption at the
+bottom.
 
 Example plotting the first classifier condition:
 
@@ -921,10 +965,11 @@ def __init__(self,
 
 ## Visualising DGP Graphs
 
-The `DGPViz` class from `viz.py` will generate a graph with [graphviz](https://pypi.org/project/graphviz/).
-The first argument must be the graph; and the second, the filename to save the output as a pdf.
-Optionally accepts a list of strings representing the `feature_names`.
-Optionally accepts a string `note`, which will add a note/caption at the bottom.
+The `DGPViz` class from `viz.py` will generate a graph with
+[graphviz](https://pypi.org/project/graphviz/). The first argument must be the
+graph; and the second, the filename to save the output as a pdf. Optionally
+accepts a list of strings representing the `feature_names`. Optionally accepts
+a string `note`, which will add a note/caption at the bottom.
 
 Example plotting the first classifier condition and passing the error as a note:
 
@@ -1048,7 +1093,8 @@ def predict(
 The supervised `fit()` and `predict()` functions can be used for reinforcement
 learning without action sets, i.e., [A] = [M].
 
-See [notebook example](../blob/master/python/notebooks/example_cartpole.ipynb) using experience replay.
+See [notebook example](../blob/master/python/notebooks/example_cartpole.ipynb)
+using experience replay.
 
 *Related Literature:*
 
@@ -1066,25 +1112,30 @@ Initialise XCSF with a single (dummy) integer action. Set
 
 ```python
 import xcsf
-xcs = xcsf.XCS(x_dim, y_dim, 1)  # single action
+xcs = xcsf.XCS(x_dim=X_DIM, y_dim=Y_DIM, n_actions=1)
 xcs.action("integer")  # dummy integer actions
 ```
 
 ### Fitting
 
-The `fit()` function may be used as below to execute `xcs.MAX_TRIALS` number of
+The `fit()` function may be used as below to execute `max_trials` number of
 learning iterations (i.e., single-step trials) using a supplied training set.
 The input arrays `X_train` and `y_train` must be 2-D numpy arrays of the shape 
-(n_samples, x_dim) and (n_samples, y_dim). The third parameter specifies whether 
-to randomly shuffle the training data. The function will return a scalar representing
-the training prediction error using the loss function as specified by `xcs.LOSS_FUNC`.
+(n_samples, x_dim) and (n_samples, y_dim). 
 
 Note that while the training data is supplied as a batch, learning proceeds in the 
 usual online way: one sample at a time. To execute a single trial simply pass a
-batch size of one by reshaping the data and set `xcs.MAX_TRIALS = 1`.
+batch size of one by reshaping the data and set `max_trials=1`.
 
 ```python
-train_error = xcs.fit(X_train, y_train, shuffle=True)
+xcs.fit(
+    X_train, # numpy array of shape (n_samples, x_dim). 
+    y_train, # numpy array of shape (n_samples, y_dim). 
+    shuffle=True,  # whether to randomly draw samples
+    verbose=True,  # whether to display performance
+    validation_data=(X_val, y_val),  # optional validation data
+    callbacks=[callback],  # optional callbacks
+)
 ```
 
 Library Stub:
@@ -1095,8 +1146,51 @@ def fit(
     X_train: np.ndarray[Any, np.dtype[np.float64]],  # shape = (n_samples, x_dim)
     y_train: np.ndarray[Any, np.dtype[np.float64]],  # shape = (n_samples, y_dim)
     shuffle: bool = True,
+    verbose: bool = True,
+    validation_data: tuple[np.ndarray, np.ndarray] | None = None,
+    callbacks: list | None = None,
 ) -> float: ...
 ```
+
+### Callbacks
+
+The following callbacks can be provided to `fit()`
+
+#### EarlyStoppingCallback
+
+Stop training when a monitored metric has stopped improving.
+
+Example:
+```python
+callback = xcsf.EarlyStoppingCallback(
+    # note: perf_trials is considered an "epoch" for callbacks
+    monitor="val",  # which metric to monitor: {"train", "val"}
+    patience=20000,  # trials with no improvement after which training will be stopped
+    restore_best=True,  # whether to make checkpoints and restore best population
+    min_delta=0,  # minimum change to qualify as an improvement
+    start_from=0,  # trials to wait before starting to monitor improvement
+    verbose=True,  # whether to display when an action is taken
+)
+
+xcs.fit(X_train, y_train, validation_data=(X_val, y_val), callbacks=[callback])
+```
+
+#### CheckpointCallback
+
+Callback to save XCSF at some frequency.
+
+Example:
+```python
+callback = xcsf.CheckpointCallback(
+    # note: perf_trials is considered an "epoch" for callbacks
+    monitor="val",  # which metric to monitor: {"train", "val"}
+    filename="xcsf.bin",  # name of the file to save XCSF
+    save_best_only=False,  # Whether to only save the best population.
+    save_freq=0,  # Trial frequency to (possibly) make checkpoints.
+    verbose=True,  # whether to display when an action is taken
+)
+
+xcs.fit(X_train, y_train, validation_data=(X_val, y_val), callbacks=[callback])
 
 ### Scoring
 
@@ -1108,10 +1202,10 @@ value is less than the number of instances supplied, samples will be drawn
 randomly. Returns a scalar representing the error. 2-D numpy arrays are expected
 as inputs. 
 
-Note that if the match set is empty for a given sample then covering will be invoked
-and this may alter the population set. If this behaviour is undesirable, an optional 
-argument `cover` can be used to specify the values to use as system output 
-instead of invoking covering. `cover` must be an array of length `y_dim`.
+Note that if the match set is empty for a given sample, the prediction will be
+set to zeros. An optional argument `cover` can be used to specify the values to
+use as system output instead of returning zeros. `cover` must be an array of
+length `y_dim`.
 
 ```python
 val_error = xcs.score(X_val, y_val)
@@ -1137,11 +1231,10 @@ for a supplied data set. No updates or EA invocations are performed. The input
 vector must be a 2-D numpy array of the shape (n_samples, x_dim). Returns a 2-D 
 numpy array of shape (n_samples, y_dim).
 
-Note that similar to `score()`, if the match set is empty for a given sample then 
-covering will be invoked and this may alter the population set. If this behaviour 
-is undesirable, an optional argument `cover` can be used to specify the 
-values to use as system output instead of invoking covering. `cover` must be an 
-array of length `y_dim`.
+Note that similar to `score()`, if the match set is empty for a given sample,
+the prediction will be set to zeros. An optional argument `cover` can be used
+to specify the values to use as system output instead of returning zeros.
+`cover` must be an array of length `y_dim`.
 
 ```python
 predictions = xcs.predict(X_test)
