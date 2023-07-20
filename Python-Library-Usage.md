@@ -319,10 +319,12 @@ actions, 3 binary outputs are required and the output layer should contain 4
 neurons. Again, the neuron states of the action outputs are discretised with
 threshold 0.5. Subsumption is not implemented.
 
+See [Neural Network Initialisation](#neural-network-initialisation).
+
 ```python
 condition = {
     "type": "neural",
-    "args": layer_args, # See [Neural Network Initialisation](#neural-network-initialisation).
+    "args": layer_args,
 }
 
 condition = {
@@ -360,10 +362,12 @@ action = {
 
 Output layer should be a softmax.
 
+See [Neural Network Initialisation](#neural-network-initialisation).
+
 ```python
 action = {
     "type": "neural",
-    "args": layer_args, # See [Neural Network Initialisation](#neural-network-initialisation).
+    "args": layer_args,
 }
 ```
 
@@ -452,10 +456,12 @@ prediction = {
 
 Output layer should be ```"n_init": y_dim```.
 
+See [Neural Network Initialisation](#neural-network-initialisation).
+
 ```python
 prediction = {
     "type": "neural",
-    "args": layer_args,  # See [Neural Network Initialisation](#neural-network-initialisation).
+    "args": layer_args, 
 }
 ```
 
