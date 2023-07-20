@@ -90,13 +90,13 @@ def __init__(
         "pred_reset": False,  # whether to reset offspring predictions instead of copying
     },  
     #############################################
-    # Action: See [Initialising Actions](#Initialising-Actions).
-    ##################################
+    # Action: See below for options.
+    #############################################
     action: dict = {
         "type": "integer",
     },
     #############################################
-    # Condition: See [Initialising Conditions](#Initialising-Conditions).
+    # Condition: See below for options.
     #############################################
     condition: dict = {
         "type": "hyperrectangle_csr",
@@ -108,7 +108,7 @@ def __init__(
         },
     },
     #############################################
-    # Prediction: See [Initialising Predictions](#Initialising-Predictions).
+    # Prediction: See below for options.
     #############################################
     prediction: dict = {
         "type": "nlms_linear",
