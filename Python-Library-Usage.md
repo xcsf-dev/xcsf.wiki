@@ -772,8 +772,6 @@ def print_pset(self, condition: bool = True, action: bool = True, prediction: bo
 
 ## XCSF Getters
 
-Specific getter functions:
-
 ```python
 # General
 xcs.pset_size() # returns the mean population size
