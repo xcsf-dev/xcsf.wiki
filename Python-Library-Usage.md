@@ -818,12 +818,12 @@ def version_minor(self) -> int: ...
 
 *******************************************************************************
 
-## Getting the Population as JSON
+## Getting the Population
 
 ```python
 import json
-json_string = xcs.json()
-parsed = json.loads(json_string)
+json_string = xcs.json()  # returns the current population as JSON
+parsed = json.loads(json_string)  # convert to dict
 ```
 
 Then to print the current population:
