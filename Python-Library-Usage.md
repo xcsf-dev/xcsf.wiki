@@ -774,14 +774,15 @@ def print_pset(self, condition: bool = True, action: bool = True, prediction: bo
 
 ```python
 # General
-xcs.pset_size() # returns the mean population size
-xcs.pset_num() # returns the mean population numerosity
-xcs.mset_size() # returns the mean match set size
-xcs.aset_size() # returns the mean action set size
-xcs.mfrac() # returns the mean fraction of inputs matched by the best rule
-xcs.time() # returns the current EA time
-xcs.pset_mean_cond_size() # returns the mean condition size
-xcs.pset_mean_pred_size() # returns the mean prediction size
+xcs.get_metrics()  # returns a dictionary of performance metrics
+xcs.pset_size()  # returns the mean population size
+xcs.pset_num()  # returns the mean population numerosity
+xcs.mset_size()  # returns the mean match set size
+xcs.aset_size()  # returns the mean action set size
+xcs.mfrac()  # returns the mean fraction of inputs matched by the best rule
+xcs.time()  # returns the current EA time
+xcs.pset_mean_cond_size()  # returns the mean condition size
+xcs.pset_mean_pred_size()  # returns the mean prediction size
 
 # Neural network specific - population set averages
 # "layer" argument is an integer specifying the location of a layer: first layer=0
@@ -796,6 +797,7 @@ xcs.pset_mean_cond_connections(layer) # returns the number of active connections
 
 Library Stub:
 ```python
+def get_metrics(self) -> dict: ...
 def aset_size(self) -> float: ...
 def mfrac(self) -> float: ...
 def mset_size(self) -> float: ...
