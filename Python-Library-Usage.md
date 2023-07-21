@@ -772,50 +772,29 @@ def print_pset(self, condition: bool = True, action: bool = True, prediction: bo
 
 ## XCSF Getters
 
+Library Stub:
 ```python
 # General
-xcs.get_metrics()  # returns a dictionary of performance metrics
-xcs.pset_size()  # returns the mean population size
-xcs.pset_num()  # returns the mean population numerosity
-xcs.mset_size()  # returns the mean match set size
-xcs.aset_size()  # returns the mean action set size
-xcs.mfrac()  # returns the mean fraction of inputs matched by the best rule
-xcs.time()  # returns the current EA time
-xcs.pset_mean_cond_size()  # returns the mean condition size
-xcs.pset_mean_pred_size()  # returns the mean prediction size
+def get_metrics(self) -> dict: ...  # returns a dictionary of performance metrics
+def aset_size(self) -> float: ...  # returns the mean action set size
+def mfrac(self) -> float: ...  # returns the mean fraction of inputs matched by the best rule
+def mset_size(self) -> float: ...  # returns the mean match set size
+def pset_mean_cond_size(self) -> float: ...  # returns the mean condition size
+def pset_mean_pred_size(self) -> float: ...  # returns the mean prediction size
+def pset_num(self) -> int: ...  # returns the mean population numerosity
+def pset_size(self) -> int: ...  # returns the mean population size
+def time(self) -> int: ...  # returns the current EA time
 
 # Neural network specific - population set averages
 # "layer" argument is an integer specifying the location of a layer: first layer=0
-xcs.pset_mean_pred_eta(layer) # returns the mean eta for a prediction layer
-xcs.pset_mean_pred_neurons(layer) # returns the mean number of neurons for a prediction layer
-xcs.pset_mean_pred_layers() # returns the mean number of layers in the prediction networks
-xcs.pset_mean_pred_connections(layer) # returns the number of active connections for a prediction layer
-xcs.pset_mean_cond_neurons(layer) # returns the mean number of neurons for a condition layer
-xcs.pset_mean_cond_layers() # returns the mean number of layers in the condition networks
-xcs.pset_mean_cond_connections(layer) # returns the number of active connections for a condition layer
-```
+def pset_mean_cond_connections(self, layer: int) -> float: ...  # returns the number of active connections for a condition layer
+def pset_mean_cond_layers(self) -> float: ...  # returns the mean number of layers in the condition networks
+def pset_mean_cond_neurons(self, layer: int) -> float: ...   # returns the mean number of neurons for a condition layer
+def pset_mean_pred_connections(self, layer: int) -> float: ...  # returns the number of active connections for a prediction layer
+def pset_mean_pred_eta(self, layer: int) -> float: ...   # returns the mean eta for a prediction layer
+def pset_mean_pred_layers(self) -> float: ...  # returns the mean number of layers in the prediction networks
+def pset_mean_pred_neurons(self, layer: int) -> float: ...  # returns the mean number of neurons for a prediction layer
 
-Library Stub:
-```python
-def get_metrics(self) -> dict: ...
-def aset_size(self) -> float: ...
-def mfrac(self) -> float: ...
-def mset_size(self) -> float: ...
-def pset_mean_cond_connections(self, layer: int) -> float: ...
-def pset_mean_cond_layers(self) -> float: ...
-def pset_mean_cond_neurons(self, layer: int) -> float: ...
-def pset_mean_cond_size(self) -> float: ...
-def pset_mean_pred_connections(self, layer: int) -> float: ...
-def pset_mean_pred_eta(self, layer: int) -> float: ...
-def pset_mean_pred_layers(self) -> float: ...
-def pset_mean_pred_neurons(self, layer: int) -> float: ...
-def pset_mean_pred_size(self) -> float: ...
-def pset_num(self) -> int: ...
-def pset_size(self) -> int: ...
-def time(self) -> int: ...
-def version_build(self) -> int: ...
-def version_major(self) -> int: ...
-def version_minor(self) -> int: ...
 ```
 
 *******************************************************************************
