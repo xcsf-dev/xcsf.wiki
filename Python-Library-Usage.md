@@ -130,6 +130,32 @@ all problems and must be set appropriately for the specific learning task.
 
 *******************************************************************************
 
+## Setting Parameters
+
+The parameters listed above can be modified on an instantiated XCS object using `set_params()`
+
+For example:
+```python
+xcs.set_params(beta=0.5)
+```
+
+Note that while EA parameters require specifying a dictionary, only the values that should be 
+modified need to be present, for example only changing `theta_ea`:
+
+```python
+xcs.set_params(ea={"theta_ea": 100})
+```
+
+However, setting the `action`, `condition`, and `prediction` requires providing a complete `dict`
+including the type and args.
+
+Library Stub:
+```python
+def set_params(**kwargs) -> xcsf.XCS: ...
+```
+
+*******************************************************************************
+
 ## Initialising Conditions
 
 ### Always match (dummy)
