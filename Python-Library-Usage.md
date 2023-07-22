@@ -132,7 +132,7 @@ all problems and must be set appropriately for the specific learning task.
 
 ## Setting Parameters
 
-The parameters listed above can be modified on an instantiated XCS object using `set_params()`
+The parameters listed above can be modified on an instantiated `xcsf.XCS` object using `set_params()`
 
 For example:
 ```python
