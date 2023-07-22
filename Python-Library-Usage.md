@@ -607,6 +607,9 @@ layer_args = {
 
 Convolutional layers require image inputs and produce image outputs. If used as
 the first layer, the width, height, and number of channels must be specified.
+RGB images must be in the array format: R1,R2,R3,...,G1,G2,G3,...B1,B2,B3,..., 
+this is in contrast with Keras for example, which requires R1,G1,B1,R2,G2,B2, etc.
+
 If ```"evolve_neurons": True``` the number of filters will be evolved using an
 initial number of filters ```"n_init"``` and maximum number ```"n_max"```.
 
