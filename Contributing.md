@@ -45,8 +45,10 @@ $ pre-commit install
 
 ## Version Numbering
 
-Version number format: `MAJOR.MINOR.BUILD` - specified in `xcsf.h`, `CMakeLists.txt` and `setup.py`.
+Version number format: `MAJOR.MINOR.PATCH` - specified in `xcsf.h`, `CMakeLists.txt` and `setup.py`.
 
-* Increment `BUILD` number for minor bug fixes and changes that do not break compatability with file saving/loading.
-* Increment `MINOR` number for major bug fixes and changes that break compatability with file saving/loading.
-* Criteria for incrementing the `MAJOR` number to be determined later.
+From v1.3.0 onwards, [semantic versioning](https://www.semver.org) will be used:
+
+* `MAJOR` version: Increment the MAJOR version when you make incompatible API changes or introduce significant changes that might break existing functionality. These changes typically involve removing or changing existing APIs or adding new features that are not backward compatible.
+* `MINOR` version: Increment the MINOR version when you add new features or functionalities in a backward-compatible manner. This means that existing APIs remain intact, and users can upgrade to the new version without making changes to their code.
+* `PATCH` version: Increment the PATCH version for backward-compatible bug fixes or minor improvements that do not affect the existing APIs significantly. These updates should not introduce any new features or break existing functionality.
