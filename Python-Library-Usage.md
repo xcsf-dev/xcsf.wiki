@@ -726,6 +726,10 @@ layer_args = {
 }
 ```
 
+### Note
+
+When using layers that include random numbers (e.g., dropout and noise) during forward propagation, results are not guaranteed to be reproducible with a given `random_state` if parallel CPU processing is enabled.
+
 *******************************************************************************
 
 ## Saving and Loading XCSF
