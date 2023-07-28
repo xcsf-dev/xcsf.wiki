@@ -1,4 +1,4 @@
-# Version 1.3.0
+# Version 1.3.1
 
 Older versions:
 * [v.1.2.9](https://github.com/rpreen/xcsf/wiki/Python-Library-Usage/8c986d66f6dd628e4975399e2760473d56c1e38a)
