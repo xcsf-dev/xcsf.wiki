@@ -17,6 +17,9 @@ Specifying the input dimensionality `x_dim`, the output dimensionality
 `y_dim`, and the number of actions (or classes) `n_actions` is required.
 Other parameters may be specified when changing from the default value.
 
+Please note that the default parameters are not intended as general values suitable for
+all problems and must be set appropriately for the specific learning task.
+
 Example:
 ```python
 import xcsf
@@ -124,9 +127,6 @@ def __init__(
     },
 ) -> None: ...
 ```
-
-Please note that the default parameters are not intended as general values suitable for
-all problems and must be set appropriately for the specific learning task.
 
 *******************************************************************************
 
@@ -1143,7 +1143,7 @@ The input arrays `X_train` and `y_train` must be 2-D numpy arrays of the shape
 
 Note that while the training data is supplied as a batch, learning proceeds in the 
 usual online way: one sample at a time. To execute a single trial simply pass a
-batch size of one by reshaping the data and set `max_trials=1`.
+batch size of one by reshaping the data and set `max_trials=1` and `warm_start=True`.
 
 Example:
 ```python
@@ -1151,6 +1151,7 @@ xcs.fit(
     X_train, # numpy array of shape (n_samples, x_dim). 
     y_train, # numpy array of shape (n_samples, y_dim). 
     shuffle=True,  # whether to randomly draw samples
+    warm_start=False,  # whether to continue using the existing population
     verbose=True,  # whether to display performance
     validation_data=(X_val, y_val),  # optional validation data
     callbacks=[callback],  # optional callbacks
@@ -1165,6 +1166,7 @@ def fit(
     X_train: np.ndarray[Any, np.dtype[np.float64]],  # shape = (n_samples, x_dim)
     y_train: np.ndarray[Any, np.dtype[np.float64]],  # shape = (n_samples, y_dim)
     shuffle: bool = True,
+    warm_start: bool = False,
     verbose: bool = True,
     validation_data: tuple[np.ndarray, np.ndarray] | None = None,
     callbacks: list | None = None,
