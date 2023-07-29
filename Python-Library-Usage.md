@@ -1187,7 +1187,7 @@ callback = xcsf.EarlyStoppingCallback(
     # note: perf_trials is considered an "epoch" for callbacks
     monitor="val",  # which metric to monitor: {"train", "val"}
     patience=20000,  # trials with no improvement after which training will be stopped
-    restore_best=True,  # whether to make checkpoints and restore best population
+    restore_best=True,  # whether to restore the best population after terminating
     min_delta=0,  # minimum change to qualify as an improvement
     start_from=0,  # trials to wait before starting to monitor improvement
     verbose=True,  # whether to display when an action is taken
