@@ -800,6 +800,23 @@ Library Stub:
 ```python
 def print_pset(self, condition: bool = True, action: bool = True, prediction: bool = True) -> None: ...
 ```
+*******************************************************************************
+
+## Learning Metrics
+
+The learning performance metrics dictionary is updated after `perf_trials` number of trials during `fit()`
+and can be accessed through the following method:
+
+```python
+metrics: dict = xcs.get_metrics()
+
+trials: list[int] = metrics["trials"]  # cumulative total number of learning trials performed at each update
+train: list[float] = metrics["train"]  # system error on the training set at each update
+val: list[float] = metrics["val"]  # system error on the validation set at each update
+psize: list[float] = metrics["psize"]  # population set size (macro-classifiers) at each update
+msize: list[float] = metrics["msize"]  # average match set size (macro-classifiers) at each update
+mfrac: list[float] = metrics["mfrac"]  # fraction of samples matched by the best rule at each update
+```
 
 *******************************************************************************
 
