@@ -495,6 +495,7 @@ prediction = {
 
 * P.-L. Lanzi and D. Loiacono (2006) [XCSF with neural prediction](https://doi.org/10.1109/CEC.2006.1688588)
 * T. O'Hara and L. Bull (2007) [Backpropagation in accuracy-based neural learning classifier systems](https://doi.org/10.1007/978-3-540-71231-2_3)
+* H. H. Dam, H. A. Abbass, C. Lokan, and X. Yao (2008) [Neural-based learning classifier systems](https://doi.org/10.1109/TKDE.2007.190671)
 * R. J. Preen, S. W. Wilson, and L. Bull (2021) [Autoencoding with a classifier system](https://doi.org/10.1109/TEVC.2021.3079320)
 * R. J. Preen and L. Bull (2021) [Deep learning with a classifier system: Initial results](https://arxiv.org/abs/2103.01118)
 
