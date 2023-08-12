@@ -48,7 +48,7 @@ Python library:
 
 ```
 $ sudo apt install python3 python3-dev cmake
-$ git clone --recurse-submodules https://github.com/rpreen/xcsf.git
+$ git clone --recurse-submodules https://github.com/xcsf-dev/xcsf.git
 $ cd xcsf/build
 $ cmake -DCMAKE_BUILD_TYPE=Release -DXCSF_PYLIB=ON -DENABLE_TESTS=ON ..
 $ make
@@ -60,7 +60,7 @@ Note: Try GCC if having problems with AppleClang and OpenMP.
 
 ```
 $ brew install libomp cmake python
-$ git clone --recurse-submodules https://github.com/rpreen/xcsf.git
+$ git clone --recurse-submodules https://github.com/xcsf-dev/xcsf.git
 $ cd xcsf/build
 $ cmake -DCMAKE_BUILD_TYPE=Release -DXCSF_PYLIB=ON -DENABLE_TESTS=ON ..
 $ make
@@ -73,7 +73,7 @@ $ make
 Notes: use 64-bit versions for both Python and mingw. Tested with: `python-3.10.0-amd64.exe` and `mingw-w64-install.exe` (8.1.0; x86_64; posix; seh; 0). A simple method to get started is: Start &rarr; MinGW-W64 project &rarr; Run terminal &rarr; change to the desired install location and enter the commands below. [Compilation should also be possible within an IDE such as Visual Studio or Eclipse.]
 
 ```
-$ git clone --recurse-submodules https://github.com/rpreen/xcsf.git
+$ git clone --recurse-submodules https://github.com/xcsf-dev/xcsf.git
 $ cd xcsf\build
 $ cmake -DCMAKE_BUILD_TYPE=Release -DXCSF_PYLIB=ON -DENABLE_TESTS=ON -G "MinGW Makefiles" ..
 $ cmake --build . --config Release
@@ -89,7 +89,7 @@ After running CMake:
 $ make doc
 ```
 
-Alternatively see: [XCSF documentation](https://rpreen.github.io/xcsf/).
+Alternatively see: [XCSF documentation](https://xcsf-dev.github.io/xcsf/).
 
 *******************************************************************************
 
