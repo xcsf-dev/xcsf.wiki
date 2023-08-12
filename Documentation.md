@@ -17,12 +17,12 @@ To build locally see [Compiling and Running](Compiling-and-Running#documentation
 
 The github-pages contains prebuilt documentation, including:
 
-* [file descriptions](https://rpreen.github.io/xcsf/files.html)
-* [data structure descriptions](https://rpreen.github.io/xcsf/annotated.html)
+* [file descriptions](https://xcsf-dev.github.io/xcsf/files.html)
+* [data structure descriptions](https://xcsf-dev.github.io/xcsf/annotated.html)
 
 ## Parameters
 
-The main data structure [XCSF](https://rpreen.github.io/xcsf/structXCSF.html) located within `xcsf.h` is passed to almost all functions, enabling access to parameters. This structure directly contains general parameters, e.g., ```double BETA;``` which can be accessed with ```xcsf->BETA```. It also contains sub-structures containing groups of parameters, e.g., for the EA with ```struct ArgsEA *ea;```
+The main data structure [XCSF](https://xcsf-dev.github.io/xcsf/structXCSF.html) located within `xcsf.h` is passed to almost all functions, enabling access to parameters. This structure directly contains general parameters, e.g., ```double BETA;``` which can be accessed with ```xcsf->BETA```. It also contains sub-structures containing groups of parameters, e.g., for the EA with ```struct ArgsEA *ea;```
 
 The sub-structures containing groups of parameters are:
 * Condition parameters defined within ```struct ArgsCond``` located within `condition.h`.
