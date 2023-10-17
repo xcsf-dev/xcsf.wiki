@@ -1150,9 +1150,10 @@ Initialise XCSF with `n_actions=1`, set `x_dim` and `y_dim` as needed. Set
 [conditions](#initialising-conditions) and
 [predictions](#initialising-predictions) as desired.
 
+Example:
 ```python
 import xcsf
-xcs = xcsf.XCS(x_dim=X_DIM, y_dim=Y_DIM, n_actions=1)
+xcs = xcsf.XCS(x_dim=10, y_dim=2, n_actions=1)
 ```
 
 ### Fitting
