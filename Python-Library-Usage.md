@@ -190,7 +190,7 @@ For example with `bits = 2`, an input vector `[0.23,0.76,0.45,0.5]` will be conv
 `[0,0,1,1,0,1,0,1]` before being tested for matching with the ternary bitstring
 using the alphabet `{0,1,#}` where the don't care symbol `#` matches either bit.
 
-Uniform crossover is applied with probability `P_CROSSOVER` and a single
+Uniform crossover is applied with probability `p_crossover` and a single
 self-adaptive mutation rate ([log normal](#notes)) is used.
 
 ```python
@@ -222,7 +222,7 @@ With the hyperrectangle unordered-bound representation, each classifier conditio
 of interval predicates, $cl.C = (p_i, q_i)^L$ where $L$ is equal to the `x_dim` and $p_i, q_i \in \mathbb{R}$. 
 A classifier matches an input $x$ with attributes $x_i$ if and only if $min(p_i, q_i) \le x_i \le max(p_i, q_i)$ for all $x_i$.
 
-Uniform crossover is applied with probability `P_CROSSOVER`. A single
+Uniform crossover is applied with probability `p_crossover`. A single
 self-adaptive mutation rate ([log normal](#notes)) specifies the standard
 deviation used to sample a random Gaussian (with zero mean) which is added to
 each center and spread value (or bound for unordered-bounds).
@@ -260,7 +260,7 @@ arithmetic operators from the set `{+,-,/,*}`. Return values from each node
 are clamped [-1000,1000]. The rule matches if the output node is greater than 
 0.5. Subsumption is not implemented.
 
-Sub-tree crossover is applied with probability `P_CROSSOVER`. A single
+Sub-tree crossover is applied with probability `p_crossover`. A single
 self-adaptive mutation rate ([rate selection](#notes)) is used to specify the
 per allele probability of performing mutation where terminals are randomly
 replaced with other terminals and functions randomly replaced with other
