@@ -42,3 +42,28 @@ Every parameter needs the following tasks implemented:
 These functions for general parameters are defined within `param.c`. For the above-mentioned sub-structures, the functions are located within the respective `*.c` files. These can then be accessed through the XCSF structure, e.g., ```xcsf->cond->bits```.
 
 Finally, to enable the parameters to be set by Python, they may also need to be added to `pybind_wrapper.cpp`.
+
+### Scikit-learn
+
+The Python [scikit-learn](https://scikit-learn.org) package requires the memory address of parameter values 
+to match between calls to `set_params()` and `get_params()` so to facilitate this the following approach has
+been taken within `pybind_wrapper.cpp`:
+
+`def __init__(**kwargs) -> None: ...`
+
+1. Constructor sets parameter values to defaults internally, including `x_dim=1, y_dim=1, n_actions=1`; 
+2. These internal parameters are exported via JSON and used to update an exposed `params` dict;
+3. If any `kwargs` are specified, `set_params()` is automatically called (see below);
+
+`def set_params(**kwargs) -> xcsf.XCS: ...`
+
+1. `kwargs` are imported internally via JSON;
+2. `params` dict is updated directly with the `kwargs` (no JSON export);
+
+`def get_params() -> dict: ...`
+
+1. Returns the exposed `params` dict;
+
+`def internal_params() -> dict: ...`
+
+1. Returns the exported internal parameters via JSON as a dict;
