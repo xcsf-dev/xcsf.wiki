@@ -47,7 +47,10 @@ Finally, to enable the parameters to be set by Python, they may also need to be 
 
 The Python [scikit-learn](https://scikit-learn.org) package requires the memory address of parameter values 
 to match between calls to `set_params()` and `get_params()` so to facilitate this the following approach has
-been taken within `pybind_wrapper.cpp`:
+been taken within `pybind_wrapper.cpp`. This approach has the benefit that both the stand-alone executable and
+the Python library use the same JSON parsing functions to set parameters and parameters do not have to be
+individually declared in the Python library constructor. Any future language interfaces (such as for [Julia](https://julialang.org))
+would also benefit from this.
 
 `def __init__(**kwargs) -> None: ...`
 
