@@ -503,6 +503,10 @@ prediction = {
 
 ## Neural Network Initialisation
 
+Neural networks use self-adaptive mutation and crossover is not implemented. Details may be found in:
+* R. J. Preen, S. W. Wilson, and L. Bull (2021) [Autoencoding with a classifier system](https://doi.org/10.1109/TEVC.2021.3079320)
+* R. J. Preen and L. Bull (2021) [Deep learning with a classifier system: Initial results](https://arxiv.org/abs/2103.01118)
+
 ### General Network Specification
 
 ```python
@@ -1142,14 +1146,13 @@ using experience replay.
 
 ### Initialisation
 
-Initialise XCSF with a single (dummy) integer action. Set
+Initialise XCSF with `n_actions=1`, set `x_dim` and `y_dim` as needed. Set
 [conditions](#initialising-conditions) and
 [predictions](#initialising-predictions) as desired.
 
 ```python
 import xcsf
 xcs = xcsf.XCS(x_dim=X_DIM, y_dim=Y_DIM, n_actions=1)
-xcs.action("integer")  # dummy integer actions
 ```
 
 ### Fitting
