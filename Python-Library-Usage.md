@@ -1040,6 +1040,8 @@ def __init__(self,
 ### Initialisation
 
 Initialise XCSF with `y_dim = 1` for predictions to estimate the scalar reward.
+The number of actions `n_actions` must be greater than 1 otherwise the system
+will be configured for [supervised learning](#supervised-learning).
 
 ```python
 import xcsf
@@ -1149,7 +1151,11 @@ using experience replay.
 
 Initialise XCSF with `n_actions=1`, set `x_dim` and `y_dim` as needed. Set
 [conditions](#initialising-conditions) and
-[predictions](#initialising-predictions) as desired.
+[predictions](#initialising-predictions) as desired. In this configuration
+[A] = [M]. That is, no action sets are actually constructed: the action component 
+of classifiers is not used. A match set [M] is constructed and the prediction
+array of length `y_dim` is calculated using the usual fitness weighted method.
+Updates are performed in [M].
 
 Example:
 ```python
