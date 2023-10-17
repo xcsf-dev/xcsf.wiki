@@ -1139,6 +1139,7 @@ using experience replay.
 *Related Literature:*
 
 * A. Stein, R. Maier, L. Rosenbauer, and J. Hähner (2020) [XCS classifier system with experience replay](https://doi.org/10.1145/3377930.3390249)
+* L. Rosenbauer, A. Stein, D. Pätzel, and J. Hähner (2020) [XCSF with experience replay for automatic test case prioritization](https://doi.org/10.1109/SSCI47803.2020.9308379)
 
 *******************************************************************************
 
