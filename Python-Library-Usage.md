@@ -503,7 +503,7 @@ prediction = {
 
 ## Neural Network Initialisation
 
-Neural networks use self-adaptive mutation and crossover is not implemented. Details may be found in:
+Neural networks support self-adaptive mutation with a number of different operators that may be enabled, however crossover is not implemented. Stochastic gradient descent may be enabled for predictions. Details may be found in:
 * R. J. Preen, S. W. Wilson, and L. Bull (2021) [Autoencoding with a classifier system](https://doi.org/10.1109/TEVC.2021.3079320)
 * R. J. Preen and L. Bull (2021) [Deep learning with a classifier system: Initial results](https://arxiv.org/abs/2103.01118)
 
