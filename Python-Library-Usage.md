@@ -42,7 +42,7 @@ def __init__(
     # General
     #############################################
     omp_num_threads: int = 8,  # number of CPU cores to use
-    random_state: int | None = None,  # sets random number seed; uses current time if None
+    random_state: int | None = None,  # sets random number seed; uses current time if None or negative
     population_file: str = "",  # JSON file with an initial population set
     pop_init: bool = True,  # whether to seed the population with random rules
     max_trials: int = 100000,  # number of trials to execute for each xcs.fit()
