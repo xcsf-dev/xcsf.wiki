@@ -1,7 +1,8 @@
-# Version 1.3.1
+# Version 1.4.1
 
 Older versions:
-* [v.1.2.9](https://github.com/xcsf-dev/xcsf/wiki/Python-Library-Usage/8c986d66f6dd628e4975399e2760473d56c1e38a)
+* [v1.3.1](https://github.com/xcsf-dev/xcsf/wiki/Python-Library-Usage/0dc5492a93fd0e83dfb91f7d2f769fe27b0ac7b5)
+* [v1.2.9](https://github.com/xcsf-dev/xcsf/wiki/Python-Library-Usage/8c986d66f6dd628e4975399e2760473d56c1e38a)
 
 ## Help
 
@@ -41,7 +42,7 @@ def __init__(
     # General
     #############################################
     omp_num_threads: int = 8,  # number of CPU cores to use
-    random_state: int = 0,  # sets the random number seed; uses the current time if = 0
+    random_state: int | None = None,  # sets random number seed; uses current time if None
     population_file: str = "",  # JSON file with an initial population set
     pop_init: bool = True,  # whether to seed the population with random rules
     max_trials: int = 100000,  # number of trials to execute for each xcs.fit()
