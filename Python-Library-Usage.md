@@ -1,4 +1,4 @@
-# Version 1.4.2
+# Version 1.4.3
 
 Older versions:
 * [v1.3.1](https://github.com/xcsf-dev/xcsf/wiki/Python-Library-Usage/0dc5492a93fd0e83dfb91f7d2f769fe27b0ac7b5)
