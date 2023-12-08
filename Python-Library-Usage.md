@@ -433,18 +433,18 @@ prediction = {
 ### Normalised Least Mean Squares
 
 Each classifier maintains a vector of weights that are used to compute the prediction from the input state $x$.
-For linear prediction, there are $n$ linear weights plus an offset/bias for each predicted variable, where
+For linear prediction, there are $n$ linear weights plus an offset/bias for each predicted variable $y$, where
 $n$ is equal to `x_dim`. Therefore, the length of the weight vector is equal to `(x_dim + 1) * y_dim`.
 
 For quadratic prediction, there are offset (1) + $n$ linear + $n$ quadratic + $n(n-1)/2$ mixed terms weights
-for each predicted variable $y$.
+for each predicted variable.
 
 Each weight is adjusted by:
 $\Delta w_i = \frac{\eta}{|x_i^2|} (y - cl.P(x)) \times x_i$
 
 Where $|x_i^2|$ is the norm of the input vector and $\eta$ is the learning rate `eta`.
 
-$\Delta w_i$ is used to update the weight vector: 
+The classifier weight vector is then updated: 
 $cl.w_i \leftarrow cl.w_i + \Delta w_i$
 
 If `eta` is evolved, the rate is initialised uniformly random `[eta_min, eta]`.
