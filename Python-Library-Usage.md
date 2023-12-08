@@ -432,20 +432,26 @@ prediction = {
 
 ### Normalised Least Mean Squares
 
-Each classifier maintains a vector of weights that are used to compute the prediction from the input state $x$.
+Each classifier maintains a vector of weights that are used to compute the prediction from the input state $\vec{x}$.
 For linear prediction, there are $n$ linear weights plus an offset/bias for each predicted variable $y$, where
 $n$ is equal to `x_dim`. Therefore, the length of the weight vector is equal to `(x_dim + 1) * y_dim`.
 
-For quadratic prediction, there are offset (1) + $n$ linear + $n$ quadratic + $n(n-1)/2$ mixed terms weights
+For quadratic prediction, there are 1 (offset) + $n$ linear + $n$ quadratic + $n(n-1)/2$ mixed terms weights
 for each predicted variable.
 
-Each weight is adjusted by:
-$\Delta w_i = \frac{\eta}{|x_i^2|} (y - cl.P(x)) \times x_i$
+For linear prediction, each classifier computes its prediction:
 
-Where $|x_i^2|$ is the norm of the input vector and $\eta$ is the learning rate `eta`.
+$$cl.P(\vec{x}) = cl.w_0 \times x_0 + \sum_{i>0}cl.w_i \times x_i$$
+
+Where $x_0$ is the constant `x0` and $cl.w$ is the classifier's weight vector.
+
+When updating the classifier, each weight is adjusted by:
+$$\Delta w_i = \frac{\eta}{|\vec{x}|^2} (y - cl.P(\vec{x}))x_i$$
+
+Where $|\vec{x}|^2$ is the norm of the input vector and $\eta$ is the learning rate `eta`.
 
 The classifier weight vector is then updated: 
-$cl.w_i \leftarrow cl.w_i + \Delta w_i$
+$$cl.w_i \leftarrow cl.w_i + \Delta w_i$$
 
 If `eta` is evolved, the rate is initialised uniformly random `[eta_min, eta]`.
 Offspring inherit the rate and a single ([log normal](#notes)) self-adaptive
