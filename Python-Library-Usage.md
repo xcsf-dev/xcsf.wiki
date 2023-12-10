@@ -410,13 +410,12 @@ action = {
 
 ### Constant
 
-Original XCS behaviour can be specified with piece-wise constant predictions. These are updated with (reward or payoff) target $y$ and
-learning rate $\beta$. For example:
+Original XCS behaviour can be specified with (piece-wise) constant predictions where each classifier maintains a scalar $cl.p$ for each predicted variable $y$. These are updated at learning rate $\beta$. For example, for each predicted variable:
 
-- if $exp_j < 1 / \beta$:
-    * $p_j \leftarrow (p_j \times (exp_j - 1) + y) / exp_j$
+- if $cl.exp < 1 / \beta$:
+    * $cl.p \leftarrow (cl.p \times (cl.exp - 1) + y) / cl.exp$
 - otherwise:
-    * $p_j \leftarrow p_j + \beta (y - p_j)$
+    * $cl.p \leftarrow cl.p + \beta (y - cl.p)$
 
 ```python
 beta = 0.1  # classifier update rate includes constant predictions
