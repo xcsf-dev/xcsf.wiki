@@ -90,7 +90,7 @@ def __init__(
         "select_size": 0.4,  # fraction of set size for tournament parental selection
         "theta_ea": 50,  # average set time between EA invocations
         "lambda": 2,  # number of offspring to create each EA invocation (use multiples of 2)
-        "p_crossover": 0.8,  # probability of applying crossover
+        "p_crossover": 0.8,  # probability of applying crossover (usage depends on representation)
         "err_reduc": 1.0,  # amount to reduce an offspring error (1=disabled)
         "fit_reduc": 0.1,  # amount to reduce an offspring fitness (1=disabled)
         "subsumption": False,  # whether to try and subsume offspring classifiers
