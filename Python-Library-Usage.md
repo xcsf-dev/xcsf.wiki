@@ -65,9 +65,9 @@ def __init__(
     #############################################
     # Multi-step Problems
     #############################################
-    teletransportation: int = 50  # num steps to reset a multistep problem if goal not found
-    gamma: float = 0.95  # discount factor in calculating the reward for multistep problems
-    p_explore: float = 0.9  # probability of exploring vs. exploiting in a multistep trial
+    teletransportation: int = 50,  # num steps to reset a multistep problem if goal not found
+    gamma: float = 0.95,  # discount factor in calculating the reward for multistep problems
+    p_explore: float = 0.9,  # probability of exploring vs. exploiting in a multistep trial
     #############################################
     # Classifier
     #############################################
