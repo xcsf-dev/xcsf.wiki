@@ -480,6 +480,10 @@ prediction = {
 
 ### Recursive Least Mean Squares
 
+RLS predictions use the same number of weights as for [NLMS](#Normalised-Least-Mean-Squares) and are computed in the same way.
+However, the weight vectors (coefficients) are updated using the [recursive least squares algorithm](https://en.wikipedia.org/wiki/Recursive_least_squares_filter) via the use of a gain matrix, which converges extremely quickly, although
+with a high computational cost.
+
 ```python
 prediction = {
     "type": "rls_linear", # options: {"rls_linear", "rls_quadratic"}
