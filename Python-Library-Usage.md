@@ -21,6 +21,9 @@ Other parameters may be specified when changing from the default value.
 Please note that the default parameters are not intended as general values suitable for
 all problems and must be set appropriately for the specific learning task.
 
+Random seeds are not guaranteed to produce the same behaviour across different platforms 
+(e.g., Linux vs. Windows) due to compiler optimisations etc.
+
 Example:
 ```python
 import xcsf
