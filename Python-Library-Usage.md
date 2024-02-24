@@ -1232,11 +1232,21 @@ def fit(
 
 ### Callbacks
 
-The following callbacks can be provided to `fit()`
+Several callbacks can be provided to [`fit()`](Fitting) to perform tasks based on the learning performance at runtime. 
+Callbacks are executed after each "epoch", where an epoch is equal to `perf_trials` number of learning trials. 
+The total number of possible epochs will therefore be equal to `ceil(max_trials/perf_trials)` as defined in the constructor.
 
 #### EarlyStoppingCallback
 
-Stop training when a monitored metric has stopped improving.
+Stop training when a monitored metric has stopped improving. Either training or validation error can be chosen.
+
+If the training error is selected, the match set fitness weighted prediction for each of the most recent `perf_trials`
+samples is compared with the true value and the mean error as defined by `loss_func` is used.
+If the validation error is selected, the mean system error is computed over the entire validation data provided
+(the same as if [`score()`](Scoring) had been called with the validation set).
+
+The `patience` and `start_from` parameters are defined in number of trials but since the callback is only checked
+after `perf_trials`, their values should be a multiple of `perf_trials`.
 
 Example:
 ```python
@@ -1306,9 +1316,9 @@ def score(
 ### Predicting
 
 The `predict()` function may be used as below to calculate the XCSF predictions
-for a supplied data set. No updates or EA invocations are performed. The input
-vector must be a 2-D numpy array of the shape (n_samples, x_dim). Returns a 2-D 
-numpy array of shape (n_samples, y_dim).
+for a supplied data set. That is, the fitness weighted match set prediction for each sample. 
+No updates or EA invocations are performed. The input vector must be a 2-D numpy array 
+of the shape (n_samples, x_dim). Returns a 2-D numpy array of shape (n_samples, y_dim).
 
 Note that similar to `score()`, if the match set is empty for a given sample,
 the prediction will be set to zeros. An optional argument `cover` can be used
