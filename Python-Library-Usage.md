@@ -133,6 +133,11 @@ def __init__(
 
 ### Notes
 
+If `n_actions > 1` the system will be configured for [Reinforcement Learning](#Reinforcement-Learning) and
+action sets will be constructed from the match sets using the chosen representation as in traditional XCS. 
+If `n_actions = 1` the system will be configured for [Supervised Learning](#Supervised-Learning) and the 
+action component will be removed. That is, only match sets will be created as in traditional XCSF. 
+
 Random seeds are not guaranteed to produce the same behaviour across different platforms 
 (e.g., Linux vs. Windows) due to compiler optimisations etc.
 
