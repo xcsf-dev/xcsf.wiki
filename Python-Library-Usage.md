@@ -139,11 +139,11 @@ Random seeds are not guaranteed to produce the same behaviour across different p
 The `loss_func` is used when calculating each classifier's error for fitness determination, and therefore
 affects the reproductive success with the evolutionary algorithm. It is also used when measuring the system 
 performance; for example, when comparing the fitness weighted match set predictions with the true values
-in [`score()`](Scoring).
+in [`score()`](#Scoring).
 
 However, the `loss_func` is not used when updating classifier predictions since these updates depend on the representation chosen.
-For example, [Constant](Constant) predictions minimise the mean absolute error, whereas [NLMS](Normalised-Least-Mean-Squares)
-and [RLS](Recursive-Least-Mean-Squares) minimise the mean squared error. [Neural Networks](Neural-Network-Initialisation)
+For example, [Constant](Constant) predictions minimise the mean absolute error, whereas [NLMS](#Normalised-Least-Mean-Squares)
+and [RLS](#Recursive-Least-Mean-Squares) minimise the mean squared error. [Neural Networks](#Neural-Network-Initialisation)
 also minimise the mean squared error, however if using a one-hot encoding and a softmax layer, it will minimise
 the mean log loss (cross-entropy).
 
