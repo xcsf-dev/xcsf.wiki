@@ -138,9 +138,6 @@ action sets will be constructed from the match sets using the chosen representat
 If `n_actions = 1` the system will be configured for [Supervised Learning](#Supervised-Learning) and the 
 action component will be removed. That is, only match sets will be created as in traditional XCSF. 
 
-Random seeds are not guaranteed to produce the same behaviour across different platforms 
-(e.g., Linux vs. Windows) due to compiler optimisations etc.
-
 The `loss_func` is used when calculating each classifier's error for fitness determination, and therefore
 affects the reproductive success with the evolutionary algorithm. It is also used when measuring the system 
 performance; for example, when comparing the fitness weighted match set predictions with the true values
@@ -151,6 +148,9 @@ For example, [Constant](#Constant) predictions minimise the mean absolute error,
 and [RLS](#Recursive-Least-Mean-Squares) minimise the mean squared error. [Neural Networks](#Neural-Network-Initialisation)
 also minimise the mean squared error, however if using a one-hot encoding and a softmax layer, it will minimise
 the mean log loss (cross-entropy).
+
+A given `random_state` is not guaranteed to generate reproducible behaviour across different platforms 
+(e.g., Linux vs. Windows) due to compiler optimisations, etc.
 
 *******************************************************************************
 
