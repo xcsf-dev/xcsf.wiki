@@ -21,17 +21,16 @@ Other parameters may be specified when changing from the default value.
 Please note that the default parameters are not intended as general values suitable for
 all problems and must be set appropriately for the specific learning task.
 
-Random seeds are not guaranteed to produce the same behaviour across different platforms 
-(e.g., Linux vs. Windows) due to compiler optimisations etc.
+### Example
 
-Example:
 ```python
 import xcsf
 
 xcs = xcsf.XCS(x_dim=1, y_dim=1, n_actions=1)
 ```
 
-Library Stub:
+### Library Stub
+
 ```python
 def __init__(
     self,
@@ -131,6 +130,22 @@ def __init__(
     },
 ) -> None: ...
 ```
+
+### Notes
+
+Random seeds are not guaranteed to produce the same behaviour across different platforms 
+(e.g., Linux vs. Windows) due to compiler optimisations etc.
+
+The `loss_func` is used when calculating each classifier's error for fitness determination, and therefore
+affects the reproductive success with the evolutionary algorithm. It is also used when measuring the system 
+performance; for example, when comparing the fitness weighted match set predictions with the true values
+in [`score()`](Scoring).
+
+However, the `loss_func` is not used when updating classifier predictions since these updates depend on the representation chosen.
+For example, [Constant](Constant) predictions minimise the mean absolute error, whereas [NLMS](Normalised-Least-Mean-Squares)
+and [RLS](Recursive-Least-Mean-Squares) minimise the mean squared error. [Neural Networks](Neural-Network-Initialisation)
+also minimise the mean squared error, however if using a one-hot encoding and a softmax layer, it will minimise
+the mean log loss (cross-entropy).
 
 *******************************************************************************
 
