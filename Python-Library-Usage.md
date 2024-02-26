@@ -20,9 +20,6 @@ Specifying the input dimensionality `x_dim`, the output dimensionality
 `y_dim`, and the number of actions (or classes) `n_actions` is required.
 Other parameters may be specified when changing from the default value.
 
-Please note that the default parameters are not intended as general values suitable for
-all problems and must be set appropriately for the specific learning task.
-
 ### Example
 
 ```python
@@ -141,7 +138,7 @@ If `n_actions = 1` the system will be configured for [Supervised Learning](#Supe
 action component will be removed. That is, only match sets will be created as in traditional XCSF. 
 
 The `loss_func` is used when calculating each classifier's error for fitness determination, and therefore
-affects the reproductive success with the evolutionary algorithm. It is also used when measuring the system 
+affects the reproductive success with the evolutionary algorithm (EA). It is also used when measuring the system 
 performance; for example, when comparing the fitness weighted match set predictions with the true values
 in [`score()`](#Scoring).
 
@@ -153,6 +150,46 @@ the mean log loss (cross-entropy).
 
 A given `random_state` is not guaranteed to generate reproducible behaviour across different platforms 
 (e.g., Linux vs. Windows) due to compiler optimisations, etc.
+
+### Hyperparameters
+
+The default hyperparameters are not intended as general values suitable for all problems and must be set appropriately for the 
+specific learning task. This is best done in a systematic way, e.g., as either a grid search or using a hyperparameter tuning
+framework such as [Optuna](https://optuna.org). However, below are some general hints that may help finding optimal values.
+
+One of the most important hyperparameters `pop_size` will vary considerably depending on the representation chosen (e.g.,
+evolving hyperrectangle conditions will require larger rule sets than neural networks) and also based on problem complexity.
+Faster convergence will generally be seen with larger values, although with a higher resultant computational cost.
+
+Increasing `theta_ea` will slow down the rate of EA invocation. In simple problems this will lead to slower convergence,
+but in more complex ones it may be necessary to provide enough samples for the classifier predictions to converge correctly 
+and therefore provide a more accurate error/fitness calculation. In simple problems, values of 25 or 50 are typically used,
+whereas in more complex problems, values of 100, 500, or even larger may be required.
+
+The hyperparameter `theta_del` is closely related to `theta_ea` because it controls the minimum experience a classifier can
+have before fitness is used in the probability of deletion. As a general rule of thumb, these two parameters should usually 
+be similar values. Also closely related is `beta` which controls the update rate for classifier metrics such as error and 
+set size. Therefore, small values of `theta_ea` will require larger values of `beta` to more quickly update classifier 
+metrics, but with larger values of `theta_ea` it can be reduced to allow a smoother and more accurate fitness determination.
+A good starting point for `beta` is 0.1; in very simple problems a value of 0.2 may converge faster, but in more complex
+problems values of 0.05 and smaller may be beneficial with larger `theta_ea`.
+
+For regression tasks, it is typical to set `alpha` to 1, which disables the accuracy offset since there is almost always
+no cliff edge in the fitness landscape as compared with predicting a different label for classification. In reinforcement 
+learning however, the offset can be useful for stabilising performance and typically a value of 0.1 is used.
+
+The hyperparameter `nu` controls the exponent used in the accuracy calculation, which affects the slope of the accuracy curve.
+Larger values therefore increase the difference in fitness between rules of similar errors. This increases the pressure 
+toward evolving accurate rules and consequently increase the pressure to niche during the early stages of learning. In some
+early papers comparing roulette wheel and tournament selection for EA parental `select_type` there was a debate about whether
+tournament selection was faster and more robust, but it was later shown that when `nu` is correctly set the differences are
+minimal. `nu` can therefore be seen to have a similar affect on roulette wheel selection as `select_size` does for tournament.
+Generally `nu = 5` provides a good performance without compromising diversity by increasing the fitness pressure too high, 
+however there are occasionally some problems where higher values such as 10, 20, or even 50, can increase performance.  
+
+A value of 0.1 for `delta` is almost always used, which results in the 10% least fit classifiers in the population receiving 
+a bigger deletion vote and are therefore more likely to be removed from the population. Disabling this by using a value of 0
+will likely slow convergence.
 
 *******************************************************************************
 
@@ -187,14 +224,14 @@ def set_params(**kwargs) -> xcsf.XCS: ...
 ### Always match (dummy)
 
 The use of always matching conditions results in the match set being equal to
-the population set, i.e., [M] = [P]. The evolutionary algorithm and classifier
+the population set, i.e., [M] = [P]. The EA and classifier
 updates are thus performed within [P], and global models are designed (e.g.,
 neural networks) that cover the entire state-space. This configuration operates
-as a more traditional evolutionary algorithm, which can be useful for debugging
+as a more traditional EA, which can be useful for debugging
 and benchmarking.
 
 Additionally, a single global model (e.g., a linear regression) can be fit by
-also setting `pop_size = 1` and disabling the evolutionary algorithm by setting
+also setting `pop_size = 1` and disabling the EA by setting
 the invocation frequency to a larger number than will ever be executed, e.g.,
 `ea = {"theta_ea": 5000000}`. This can also be useful for debugging and benchmarking.
 
