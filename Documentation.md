@@ -22,11 +22,9 @@ The github-pages contains prebuilt documentation, including:
 
 ## Source Code Flow Chart
 
-Below shows a general (simplified) source code flow to help get started.
+Below shows a simplified flow chart of the source code to help get started.
 
-Note that `xcsf.h` contains the main data structure [XCSF](https://xcsf-dev.github.io/xcsf/structXCSF.html) and is included in (almost) all files.
-
-See the call graphs in the documentation for further details. For example, see `xcs_supervised_fit()` in the [xcs_supervised.c doc](https://xcsf-dev.github.io/xcsf/xcs__supervised_8c.html).
+Note that `xcsf.h` contains the main data structure [XCSF](https://xcsf-dev.github.io/xcsf/structXCSF.html) and is included in almost all files. See the call graphs in the documentation for further details.
 
 ```mermaid
 graph TD;
@@ -55,6 +53,7 @@ graph TD;
     act_neural.h-->neural.h;
     cond_gp.h-->gp.h;
     cond_dgp.h-->dgp.h;
+    pa.h-->cl.h;
 ```
 
 ## Parameters
