@@ -20,6 +20,43 @@ The github-pages contains prebuilt documentation, including:
 * [file descriptions](https://xcsf-dev.github.io/xcsf/files.html)
 * [data structure descriptions](https://xcsf-dev.github.io/xcsf/annotated.html)
 
+## Source Code Flow Chart
+
+Below shows a general (simplified) source code flow to help get started.
+
+Note that `xcsf.h` contains the main data structure [XCSF](https://xcsf-dev.github.io/xcsf/structXCSF.html) and is included in (almost) all files.
+
+See the call graphs in the documentation for further details. For example, see `xcs_supervised_fit()` in the [xcs_supervised.c doc](https://xcsf-dev.github.io/xcsf/xcs__supervised_8c.html).
+
+```mermaid
+graph TD;
+    main[pybind_wrapper.cpp / main.c]-->xcs[xcs_supervised.h / xcs_rl.h];
+    main-->param.h;
+    xcs-->ea.h;
+    xcs-->clset.h;
+    xcs-->pa.h;
+    clset.h-->cl.h;
+    ea.h-->cl.h;
+    cl.h-->condition.h;
+    cl.h-->action.h;
+    cl.h-->prediction.h;
+    cl.h-->loss.h;
+    xcs-->loss.h;
+    prediction.h-->pred[pred_rls.h / etc.];
+    prediction.h-->pred_neural.h;
+    condition.h-->cond[cond_rectangle.h / etc.];
+    condition.h-->cond_gp.h;
+    condition.h-->cond_dgp.h;
+    condition.h-->cond_neural.h;
+    action.h-->act_integer.h;
+    action.h-->act_neural.h;
+    cond_neural.h-->neural.h;
+    pred_neural.h-->neural.h;
+    act_neural.h-->neural.h;
+    cond_gp.h-->gp.h;
+    cond_dgp.h-->dgp.h;
+```
+
 ## Parameters
 
 The main data structure [XCSF](https://xcsf-dev.github.io/xcsf/structXCSF.html) located within `xcsf.h` is passed to almost all functions, enabling access to parameters. This structure directly contains general parameters, e.g., ```double BETA;``` which can be accessed with ```xcsf->BETA```. It also contains sub-structures containing groups of parameters, e.g., for the EA with ```struct ArgsEA *ea;```
