@@ -28,32 +28,20 @@ Note that `xcsf.h` contains the main data structure [XCSF](https://xcsf-dev.gith
 
 ```mermaid
 graph TD;
-    main[pybind_wrapper.cpp / main.c]-->xcs[xcs_supervised.h / xcs_rl.h];
-    main-->param.h;
-    xcs-->ea.h;
-    xcs-->clset.h;
-    xcs-->pa.h;
-    clset.h-->cl.h;
-    ea.h-->cl.h;
-    cl.h-->condition.h;
-    cl.h-->action.h;
-    cl.h-->prediction.h;
-    cl.h-->loss.h;
-    xcs-->loss.h;
-    prediction.h-->pred[pred_rls.h / etc.];
-    prediction.h-->pred_neural.h;
-    condition.h-->cond[cond_rectangle.h / etc.];
-    condition.h-->cond_gp.h;
-    condition.h-->cond_dgp.h;
-    condition.h-->cond_neural.h;
-    action.h-->act_integer.h;
-    action.h-->act_neural.h;
-    cond_neural.h-->neural.h;
-    pred_neural.h-->neural.h;
-    act_neural.h-->neural.h;
-    cond_gp.h-->gp.h;
-    cond_dgp.h-->dgp.h;
-    pa.h-->cl.h;
+    main[pybind_wrapper.cpp / main.c] --> xcs[xcs_supervised.h / xcs_rl.h] & param.h;
+    xcs --> ea.h & clset.h & pa.h & loss.h;
+    clset.h --> cl.h;
+    ea.h --> cl.h;
+    pa.h --> cl.h;
+    cl.h --> condition.h & action.h & prediction.h & loss.h;
+    prediction.h --> pred[pred_rls.h / etc.] & pred_neural.h
+    condition.h --> cond[cond_rectangle.h / etc.] & cond_gp.h & cond_dgp.h & cond_neural.h;
+    action.h --> act_integer.h & act_neural.h;
+    pred_neural.h --> neural.h;
+    act_neural.h --> neural.h;
+    cond_neural.h --> neural.h;
+    cond_gp.h --> gp.h;
+    cond_dgp.h --> dgp.h;
 ```
 
 ## Parameters
