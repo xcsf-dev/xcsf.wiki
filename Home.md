@@ -56,6 +56,8 @@ A schematic illustration of XCSF is shown above. For supervised learning, a sing
                                                                                                  
 A number of interacting pressures have been identified. A set pressure provides more frequent reproduction opportunities for more general rules. In opposition is a fitness pressure which represses the reproduction of inaccurate and over-general rules. Many forms of $cl.C$, $cl.A$, and $cl.P$ have been used for classifier knowledge representation since the original ternary conditions, integer actions, and scalar predictions. Some of these are implemented here.
 
+Note: since XCSF is a generalisation of XCS, original XCS behaviour can be specified by using Ternary conditions, Integer actions, and Constant predictions. It is a common misconception that "XCSF is for function approximation and XCS is for RL": XCS can perform regression with piecewise constant predictions (see Wilson, 2001) and XCSF can be used for RL where the payoff is computed.
+
 *Related Literature:*
 
 * S. W. Wilson (1995) [Classifier fitness based on accuracy](https://doi.org/10.1162/evco.1995.3.2.149)
