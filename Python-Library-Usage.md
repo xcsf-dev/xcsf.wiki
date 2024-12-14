@@ -159,7 +159,10 @@ framework such as [Optuna](https://optuna.org). However, below are some general 
 
 One of the most important hyperparameters `pop_size` will vary considerably depending on the representation chosen (e.g.,
 evolving hyperrectangle conditions will require larger rule sets than neural networks) and also based on problem complexity.
-Faster convergence will generally be seen with larger values, although with a higher resultant computational cost.
+Faster convergence will generally be seen with larger values, although with a higher resultant computational cost. Note that LCS
+are notorious for requiring much larger population sizes than typical EAs. For example, [Butz et al. (2008)](https://doi.org/10.1109/TEVC.2007.903551) use `pop_size = 6400` to solve a number of sine function regression tasks with 
+hyperellipsoidal conditions and RLS predictions. The first priority should be to achieve acceptable and stable performance, and
+then rule compaction algorithms can be applied subsequently if necessary.
 
 Increasing `theta_ea` will slow down the rate of EA invocation. In simple problems this will lead to slower convergence,
 but in more complex ones it may be necessary to provide enough samples for the classifier predictions to converge correctly 
