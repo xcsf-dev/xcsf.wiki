@@ -164,6 +164,8 @@ are notorious for requiring much larger population sizes than typical EAs. For e
 hyperellipsoidal conditions and RLS predictions. The first priority should be to achieve acceptable and stable performance, and
 then rule compaction algorithms can be applied subsequently if necessary.
 
+Another of the most important hyperparameters is `max_trials`, which specifies the total number of "trials" to execute. For supervised learning, a trial is a single iteration where a single sample is drawn and a match set created an updated; see [Fitting](#Fitting) for more information. For reinforcement learning, a trial (also known as an episode) consists of one or more steps, where each step involves creating a match set and action sets based on the current environment state. Similar to `pop_size`, the value of `max_trials` will vary significantly based on both the representation and problem complexity.
+
 Increasing `theta_ea` will slow down the rate of EA invocation. In simple problems this will lead to slower convergence,
 but in more complex ones it may be necessary to provide enough samples for the classifier predictions to converge correctly 
 and therefore provide a more accurate error/fitness calculation. In simple problems, values of 25 or 50 are typically used,
@@ -1263,14 +1265,13 @@ xcs = xcsf.XCS(x_dim=10, y_dim=2, n_actions=1)
 
 ### Fitting
 
-The `fit()` function may be used as below to execute `max_trials` number of
-learning iterations (i.e., single-step trials) using a supplied training set.
-The input arrays `X_train` and `y_train` must be 2-D numpy arrays of the shape 
-(n_samples, x_dim) and (n_samples, y_dim). 
+The `fit()` function may be used as below to execute `max_trials` number of learning iterations (i.e., match set creations) using a supplied training set. Note that while the training data is supplied as a batch, learning proceeds in the usual online way: one sample at a time. To execute a single trial simply pass a batch size of one by reshaping the data and set `max_trials=1` and `warm_start=True`.
 
-Note that while the training data is supplied as a batch, learning proceeds in the 
-usual online way: one sample at a time. To execute a single trial simply pass a
-batch size of one by reshaping the data and set `max_trials=1` and `warm_start=True`.
+If `shuffle=True`, for each iteration a single random training example is selected (with replacement) and a single match set is created and updated. This is known as [online learning](https://en.wikipedia.org/wiki/Online_machine_learning) or stochastic training. It's similar to doing [SGD](https://en.wikipedia.org/wiki/Stochastic_gradient_descent) with a batch size of 1, where training examples are sampled randomly with replacement. These samples are drawn `max_trials` number of times in total, but for displaying metrics, the system performance is averaged over the most recent `perf_trials` number of iterations. 
+
+Here we refer to an "epoch" as `perf_trials` number of iterations. The system performance will thus be displayed after each epoch and any callbacks used will run then. The total number of possible epochs will be equal to `ceil(max_trials/perf_trials)` as defined in the constructor.
+
+The input arrays `X_train` and `y_train` must be 2-D numpy arrays of the shape (n_samples, x_dim) and (n_samples, y_dim).
 
 Example:
 ```python
@@ -1304,7 +1305,6 @@ def fit(
 
 Several callbacks can be provided to [`fit()`](Fitting) to perform tasks based on the learning performance at runtime. 
 Callbacks are executed after each "epoch", where an epoch is equal to `perf_trials` number of learning trials. 
-The total number of possible epochs will therefore be equal to `ceil(max_trials/perf_trials)` as defined in the constructor.
 
 #### EarlyStoppingCallback
 
