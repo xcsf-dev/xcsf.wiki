@@ -164,7 +164,7 @@ are notorious for requiring much larger population sizes than typical EAs. For e
 hyperellipsoidal conditions and RLS predictions. The first priority should be to achieve acceptable and stable performance, and
 then rule compaction algorithms can be applied subsequently if necessary.
 
-Another of the most important hyperparameters is `max_trials`, which specifies the total number of "trials" to execute. For supervised learning, a trial is a single iteration where a single sample is drawn and a match set created an updated; see [Fitting](#Fitting) for more information. For reinforcement learning, a trial (also known as an episode) consists of one or more steps, where each step involves creating a match set and action sets based on the current environment state. Similar to `pop_size`, the value of `max_trials` will vary significantly based on both the representation and problem complexity.
+Another of the most important hyperparameters is `max_trials`, which specifies the total number of "trials" to execute. For supervised learning, a trial is a single iteration where a single sample is drawn and a match set created and updated; see [Fitting](#Fitting) for more information. For reinforcement learning, a trial (also known as an episode) consists of one or more steps, where each step involves creating a match set and action sets based on the current environment state. Similar to `pop_size`, the value of `max_trials` will vary significantly based on both the representation and problem complexity.
 
 Increasing `theta_ea` will slow down the rate of EA invocation. In simple problems this will lead to slower convergence,
 but in more complex ones it may be necessary to provide enough samples for the classifier predictions to converge correctly 
