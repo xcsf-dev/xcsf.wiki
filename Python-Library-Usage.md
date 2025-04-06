@@ -316,8 +316,8 @@ condition = {
 The input features will need to be numpy arrays of type `numpy.float64` and when using hyperrectangles or hyperellipsoids it is recommended to scale the input features in the range [0,1], for example as below. Monitor the average number of matching classifiers with the `mset` metric to make sure that a sufficient number of rules are covering the input domain.
 
 ```python
-from sklearn.preprocessing import MinMaxScaler                                                                                                                                         
-scaler = MinMaxScaler(feature_range=(0, 1)) 
+from sklearn.preprocessing import MinMaxScaler                                    
+scaler = MinMaxScaler(feature_range=(0, 1))
 x = scaler.fit_transform(x)
 ```
 
