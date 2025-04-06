@@ -307,7 +307,7 @@ condition = {
     "args": {
         "min": 0, # minimum value of a center/bound
         "max": 1, # maximum value of a center/bound
-        "min_spread": 0.1, # minimum initial spread
+        "spread_min": 0.1, # minimum initial spread
         "eta": 0, # gradient descent rate for moving centers to mean inputs matched
     }
 }
