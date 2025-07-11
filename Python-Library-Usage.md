@@ -214,8 +214,9 @@ modified need to be present, for example only changing `theta_ea`:
 xcs.set_params(ea={"theta_ea": 100})
 ```
 
-However, setting the `action`, `condition`, and `prediction` requires providing a complete `dict`
-including the type and args.
+> [!WARNING]
+> Setting the `action`, `condition`, and `prediction` requires providing a **complete** `dict`
+> including the `type` and `args`.
 
 Library Stub:
 ```python
@@ -625,8 +626,9 @@ layer_args = {
 
 ### Activation Functions
 
-Note: Neuron states are clamped [-100,100] before activations are applied.
-Weights are clamped [-10,10].
+> [!NOTE]
+> Neuron states are clamped [-100,100] before activations are applied.
+> Weights are clamped [-10,10].
 
 ```python
 "logistic", # logistic [0,1]
@@ -831,9 +833,9 @@ layer_args = {
 }
 ```
 
-### Note
-
-When using layers that include random numbers during forward propagation (e.g., dropout and noise), results are not guaranteed to be reproducible with a given `random_state` if parallel CPU processing is enabled.
+> [!NOTE]
+> When using layers that include random numbers during forward propagation (e.g., dropout and noise), 
+> results are not guaranteed to be reproducible with a given `random_state` if parallel CPU processing is enabled.
 
 *******************************************************************************
 
@@ -1028,8 +1030,9 @@ GP trees and neural networks are not yet implemented.
 
 See [notebook example](../blob/master/python/notebooks/example_seeding.ipynb).
 
-Note: when manually adding classifiers, be careful that the keys are correct
-because if an exact match is not found it will be ignored silently.
+> [!WARNING]
+> When manually adding classifiers, be careful that the keys are correct
+> because if an exact match is not found it will be ignored silently.
 
 Multiple classifiers can be added through the same mechanism as a single JSON
 string with `json_insert()`.
@@ -1047,7 +1050,7 @@ And read into the population with:
 xcs.json_read("pset.json")
 ```
 
-Notes:
+**Notes:**
 
 Make sure to set `warm_start=True` in `fit()` to continue using the population.
 
@@ -1361,10 +1364,11 @@ value is less than the number of instances supplied, samples will be drawn
 randomly. Returns a scalar representing the error. 2-D numpy arrays are expected
 as inputs. 
 
-Note that if the match set is empty for a given sample, the prediction will be
-set to zeros. An optional argument `cover` can be used to specify the values to
-use as system output instead of returning zeros. `cover` must be an array of
-length `y_dim`.
+> [!NOTE]
+> If the match set is empty for a given sample, the prediction will be
+> set to zeros. An optional argument `cover` can be used to specify the values to
+> use as system output instead of returning zeros. `cover` must be an array of
+> length `y_dim`.
 
 ```python
 val_error = xcs.score(X_val, y_val)
@@ -1390,10 +1394,11 @@ for a supplied data set. That is, the fitness weighted match set prediction for 
 No updates or EA invocations are performed. The input vector must be a 2-D numpy array 
 of the shape (n_samples, x_dim). Returns a 2-D numpy array of shape (n_samples, y_dim).
 
-Note that similar to `score()`, if the match set is empty for a given sample,
-the prediction will be set to zeros. An optional argument `cover` can be used
-to specify the values to use as system output instead of returning zeros.
-`cover` must be an array of length `y_dim`.
+> [!NOTE]
+> Similar to `score()`, if the match set is empty for a given sample,
+> the prediction will be set to zeros. An optional argument `cover` can be used
+> to specify the values to use as system output instead of returning zeros.
+> `cover` must be an array of length `y_dim`.
 
 ```python
 predictions = xcs.predict(X_test)
