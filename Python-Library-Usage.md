@@ -143,8 +143,8 @@ performance; for example, when comparing the fitness weighted match set predicti
 in [`score()`](#Scoring).
 
 However, the `loss_func` is not used when updating classifier predictions since these updates depend on the representation chosen.
-For example, [Constant](#Constant) predictions minimise the mean absolute error, whereas [NLMS](#Normalised-Least-Mean-Squares)
-and [RLS](#Recursive-Least-Mean-Squares) minimise the mean squared error. [Neural Networks](#Neural-Network-Initialisation)
+The, [Constant](#Constant), [NLMS](#Normalised-Least-Mean-Squares)
+and [RLS](#Recursive-Least-Mean-Squares) predictions minimise the mean squared error. [Neural Networks](#Neural-Network-Initialisation)
 also minimise the mean squared error, however if using a one-hot encoding and a softmax layer, it will minimise
 the mean log loss (cross-entropy).
 
