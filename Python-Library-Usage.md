@@ -216,7 +216,8 @@ xcs.set_params(ea={"theta_ea": 100})
 
 > [!WARNING]
 > Setting the `action`, `condition`, and `prediction` requires providing a **complete** `dict`
-> including the `type` and `args`.
+> including the `type` and `args`. It's always safest to print the parameters before starting
+> the learning process to make sure everything is set as expected.
 
 Library Stub:
 ```python
