@@ -1016,16 +1016,25 @@ def internal_params(self) -> dict: ...
 
 Classifiers can be inserted into the population in a number of ways.
 
+### Initialising the Population
+
 Firstly, the initial population can be set with a JSON file containing an
 existing population set. This can be specified in the constructor with the
-argument `population_file`.
+argument `population_file` set to the filename, e.g., "pset.json". 
+
+If `pop_init=True` is also set, then any additional rules needed to fill the population will be created randomly
+and inserted. If `pop_init=False`, only the rules specified in the file will be used. This
+initialising of the population with the population file will happen each time `fit()` 
+is called unless `warm_start=True` which signals to continue using the existing population.
+
+### Adding Rules after Initialisation
+
+Each of the other methods listed below for adding classifiers inserts them one-by-one and if the population set numerosity exceeds `pop_size` after inserting the rule, the standard roulette wheel deletion mechanism will be invoked to maintain the population limit.
 
 The `json_insert_cl()` function can be used to insert a single new classifier
 into the population.  The new classifier is initialised with a random
 condition, action, prediction, and then any supplied properties overwrite these
-values. This means that all properties are optional.  If the population set
-numerosity exceeds `pop_size` after inserting the rule, the standard roulette
-wheel deletion mechanism will be invoked to maintain the population limit.
+values. This means that all properties are optional.
 
 GP trees and neural networks are not yet implemented.
 
