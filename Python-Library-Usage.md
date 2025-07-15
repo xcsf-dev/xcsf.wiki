@@ -1036,14 +1036,6 @@ into the population.  The new classifier is initialised with a random
 condition, action, prediction, and then any supplied properties overwrite these
 values. This means that all properties are optional.
 
-GP trees and neural networks are not yet implemented.
-
-See [notebook example](../blob/master/python/notebooks/example_seeding.ipynb).
-
-> [!WARNING]
-> When manually adding classifiers, be careful that the keys are correct
-> because if an exact match is not found it will be ignored silently.
-
 Multiple classifiers can be added through the same mechanism as a single JSON
 string with `json_insert()`.
 
@@ -1059,6 +1051,14 @@ And read into the population with:
 ```python
 xcs.json_read("pset.json")
 ```
+
+GP trees and neural networks are not yet implemented.
+
+See [notebook example](../blob/master/python/notebooks/example_seeding.ipynb).
+
+> [!WARNING]
+> When manually adding classifiers, be careful that the keys are correct
+> because if an exact match is not found it will be ignored silently.
 
 > [!NOTE]
 > The function `json_read()` does **not** wipe any existing population, so classifiers in the file
