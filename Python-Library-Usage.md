@@ -1061,7 +1061,13 @@ xcs.json_read("pset.json")
 ```
 
 > [!NOTE]
-> Make sure to set `warm_start=True` in `fit()` to continue using the population.
+> The function `json_read()` does **not** wipe any existing population, so classifiers in the file
+> will be inserted one-by-one and the population limit enforced as mentioned above. [This will 
+> change in a future version.]
+
+> [!WARNING]
+> After inserting new rules, make sure to set `warm_start=True` in `fit()` to continue using the population
+> otherwise the population will be reinitialised.
 
 Library Stub:
 ```python
