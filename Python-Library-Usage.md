@@ -1051,14 +1051,8 @@ And read into the population with:
 xcs.json_read("pset.json")
 ```
 
-**Notes:**
-
-Make sure to set `warm_start=True` in `fit()` to continue using the population.
-
-This is not the recommended way to backup the system to persistent
-storage since temporary memory buffers (e.g., update matrices) and parameters
-are not saved and reloaded. For this purpose, see [Saving and Loading
-XCSF](#Saving-and-Loading-XCSF).
+> [!NOTE]
+> Make sure to set `warm_start=True` in `fit()` to continue using the population.
 
 Library Stub:
 ```python
