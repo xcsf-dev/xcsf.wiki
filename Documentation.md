@@ -103,3 +103,13 @@ Despite being in C, classifiers are structured in an [OO](https://en.wikipedia.o
 The classifier data structure [`Cl`](https://xcsf-dev.github.io/xcsf/structCl.html) is located in `xcsf.h` and contains pointers to both data structures and [virtual method tables](https://en.wikipedia.org/wiki/Virtual_method_table) (which hold pointers to the functions that operate on those data structures) for conditions, actions, and predictions. For conditions, the virtual table that defines the interface is located in `condition.h` as [`CondVtbl`](https://xcsf-dev.github.io/xcsf/structCondVtbl.html) and all implementations of conditions must implement these functions. Switching between different condition implementations via hyperparameters is performed in `condition.c`. Similar functionality for actions is performed in `action.h` and `action.c`, likewise for predictions in `prediction.h` and `prediction.c`.
 
 Functions operating on individual classifiers are implemented in `cl.c` and these functions can therefore call the abstract functions. For example, `cond_match()` will invoke an implementation such as `cond_rectangle_match()` or `cond_neural_match()` depending on which has been specified through the hyperparameters.
+
+## Version Numbering
+
+Version number format: `MAJOR.MINOR.PATCH` - specified in `xcsf.h`, `CMakeLists.txt` and `setup.py`.
+
+From v1.3.0 onwards, [semantic versioning](https://www.semver.org) will be used:
+
+* `MAJOR` version: Increment the MAJOR version when you make incompatible API changes or introduce significant changes that might break existing functionality. These changes typically involve removing or changing existing APIs or adding new features that are not backward compatible.
+* `MINOR` version: Increment the MINOR version when you add new features or functionalities in a backward-compatible manner. This means that existing APIs remain intact, and users can upgrade to the new version without making changes to their code.
+* `PATCH` version: Increment the PATCH version for backward-compatible bug fixes or minor improvements that do not affect the existing APIs significantly. These updates should not introduce any new features or break existing functionality.
