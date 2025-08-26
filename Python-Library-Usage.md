@@ -1,4 +1,4 @@
-# Version 1.4.7
+# Version 1.4.8
 
 The XCSF Python library has been designed to be as familiar as possible to users of [scikit-learn](https://scikit-learn.org) and [Keras](https://keras.io). This document contains a brief guide to the functions available and the ways in which it can be customised.
 
@@ -1061,9 +1061,8 @@ See [notebook example](../blob/master/python/notebooks/example_seeding.ipynb).
 > because if an exact match is not found it will be ignored silently.
 
 > [!NOTE]
-> The function `json_read()` does **not** wipe any existing population, so classifiers in the file
-> will be inserted one-by-one and the population limit enforced as mentioned above. [This will 
-> change in a future version.]
+> By default, the function `json_read()` will wipe any existing population;
+> this can be disabled by passing `clean=False`.
 
 > [!WARNING]
 > After inserting new rules, make sure to set `warm_start=True` in `fit()` to continue using the population
@@ -1073,7 +1072,7 @@ Library Stub:
 ```python
 def json_insert(self, clset_json: str) -> None: ...
 def json_insert_cl(self, cl_json: str) -> None: ...
-def json_read(self, filename: str) -> None: ...
+def json_read(self, filename: str, clean: bool = True) -> None: ...
 def json_write(self, filename: str) -> None: ...
 ```
 
