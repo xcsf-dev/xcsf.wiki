@@ -19,9 +19,7 @@ A [pre-commit](https://pre-commit.com) configuration [file](../tree/master/.pre-
 * Check Yaml files;
 * Format C/C++ with [clang-format](https://clang.llvm.org/docs/ClangFormat.html);
 * Format CMakeLists with [cmake-format](https://github.com/cheshirekow/cmake_format);
-* Check Python with [flake8](https://github.com/pycqa/flake8);
-* Format Python with [black](https://github.com/psf/black);
-* Upgrade Python syntax with [pyupgrade](https://github.com/asottile/pyupgrade).
+* Check and format Python with [Ruff](https://github.com/astral-sh/ruff);
 
 Pre-commit can be setup as follows:
 
@@ -40,15 +38,3 @@ To install as a hook that executes with every `git commit`:
 ```
 $ pre-commit install
 ```
-
-*******************************************************************************
-
-## Version Numbering
-
-Version number format: `MAJOR.MINOR.PATCH` - specified in `xcsf.h`, `CMakeLists.txt` and `setup.py`.
-
-From v1.3.0 onwards, [semantic versioning](https://www.semver.org) will be used:
-
-* `MAJOR` version: Increment the MAJOR version when you make incompatible API changes or introduce significant changes that might break existing functionality. These changes typically involve removing or changing existing APIs or adding new features that are not backward compatible.
-* `MINOR` version: Increment the MINOR version when you add new features or functionalities in a backward-compatible manner. This means that existing APIs remain intact, and users can upgrade to the new version without making changes to their code.
-* `PATCH` version: Increment the PATCH version for backward-compatible bug fixes or minor improvements that do not affect the existing APIs significantly. These updates should not introduce any new features or break existing functionality.
