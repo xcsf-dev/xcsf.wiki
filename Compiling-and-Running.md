@@ -55,8 +55,6 @@ $ make
 
 ### macOS
 
-Note: Try GCC if having problems with AppleClang and OpenMP.
-
 ```
 $ brew install libomp cmake python
 $ git clone --recurse-submodules https://github.com/xcsf-dev/xcsf.git
@@ -64,6 +62,14 @@ $ cd xcsf/build
 $ cmake -DCMAKE_BUILD_TYPE=Release -DXCSF_PYLIB=ON -DENABLE_TESTS=ON ..
 $ make
 ```
+
+For AppleClang, the path to OpenMP may need to be set. For example:
+```
+export OpenMP_ROOT=$(brew --prefix)/opt/libomp
+export LDFLAGS="$LDFLAGS -L${OpenMP_ROOT}/lib"
+```
+
+Note: Try GCC if having problems with AppleClang and OpenMP.
 
 ### Windows
 
