@@ -1,4 +1,4 @@
-# Version 1.4.9
+# Version 1.4.10
 
 The XCSF Python library has been designed to be as familiar as possible to users of [scikit-learn](https://scikit-learn.org) and [Keras](https://keras.io). This document contains a brief guide to the functions available and the ways in which it can be customised.
 
