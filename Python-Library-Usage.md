@@ -190,7 +190,8 @@ early papers comparing roulette wheel and tournament selection for EA parental `
 tournament selection was faster and more robust, but it was later shown that when `nu` is correctly set the differences are
 minimal. `nu` can therefore be seen to have a similar affect on roulette wheel selection as `select_size` does for tournament.
 Generally `nu = 5` provides a good performance without compromising diversity by increasing the fitness pressure too high, 
-however there are occasionally some problems where higher values such as 10, 20, or even 50, can increase performance.  
+however there are occasionally some problems where higher values such as 10, 20, or even 50, can increase performance. 
+See [Lanzi (2026)](https://doi.org/10.1145/3795101.3814718) for a more recent discussion of tournament selection in XCSF. 
 
 A value of 0.1 for `delta` is almost always used, which results in the 10% least fit classifiers in the population receiving 
 a bigger deletion vote and are therefore more likely to be removed from the population. Disabling this by using a value of 0
