@@ -968,6 +968,8 @@ def pset_mean_pred_neurons(self, layer: int) -> float: ...  # returns the mean n
 
 ## Getting the Population
 
+### As JSON string (old way)
+
 ```python
 import json
 json_string = xcs.json()  # returns the current population as JSON
@@ -979,6 +981,14 @@ Then to print the current population:
 ```python
 print(json.dumps(parsed, indent=4))
 ```
+
+### As dict (newer way)
+
+```python
+parsed: dict = xcs.get_pop()
+```
+
+### Printing
 
 Example printing ternary conditions, integer actions, and fitnesses:
 
@@ -996,6 +1006,8 @@ To enable, change the flags in the `neural_json_export()` functions in `cond_neu
 Library Stub:
 ```python
 def json(self, condition: bool = True, action: bool = True, prediction: bool = True) -> str: ...
+def get_pop(self, condition: bool = True, action: bool = True, prediction: bool = True) -> dict: ...
+
 ```
 
 *******************************************************************************
@@ -1040,7 +1052,7 @@ is called unless `warm_start=True` which signals to continue using the existing 
 
 Each of the other methods listed below for adding classifiers inserts them one-by-one and if the population set numerosity exceeds `pop_size` after inserting the rule, the standard roulette wheel deletion mechanism will be invoked to maintain the population limit.
 
-The `json_insert_cl()` function can be used to insert a single new classifier
+The `insert_cl()` function can be used to insert a single new classifier
 into the population.  The new classifier is initialised with a random
 condition, action, prediction, and then any supplied properties overwrite these
 values. This means that all properties are optional.
@@ -1080,7 +1092,7 @@ See [notebook example](../blob/master/python/notebooks/example_seeding.ipynb).
 Library Stub:
 ```python
 def json_insert(self, clset_json: str) -> None: ...
-def json_insert_cl(self, cl_json: str) -> None: ...
+def insert_cl(self, cl: dict) -> None: ...
 def json_read(self, filename: str, clean: bool = True) -> None: ...
 def json_write(self, filename: str) -> None: ...
 ```
