@@ -3,7 +3,7 @@
 The XCSF Python library has been designed to be as familiar as possible to users of [scikit-learn](https://scikit-learn.org) and [Keras](https://keras.io). This document contains a brief guide to the functions available and the ways in which it can be customised.
 
 Older versions:
-* [v1.4.10] https://github.com/xcsf-dev/xcsf/wiki/Python-Library-Usage/62fa4d3d2c359ad915f9cbcbe7740c9b9436f199)
+* [v1.4.10](https://github.com/xcsf-dev/xcsf/wiki/Python-Library-Usage/62fa4d3d2c359ad915f9cbcbe7740c9b9436f199)
 * [v1.3.1](https://github.com/xcsf-dev/xcsf/wiki/Python-Library-Usage/0dc5492a93fd0e83dfb91f7d2f769fe27b0ac7b5)
 * [v1.2.9](https://github.com/xcsf-dev/xcsf/wiki/Python-Library-Usage/8c986d66f6dd628e4975399e2760473d56c1e38a)
 
