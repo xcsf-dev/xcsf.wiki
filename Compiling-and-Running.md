@@ -31,7 +31,7 @@ Python library:
  
 * All of the above for building the stand-alone executable.
 * C++11 compliant compiler.
-* [Python](https://www.python.org "Python") (>= 3.8)
+* [Python](https://www.python.org "Python") (>= 3.10)
 
 ### Compiler Options
 
@@ -49,7 +49,7 @@ Python library:
 $ sudo apt install python3 python3-dev cmake
 $ git clone --recurse-submodules https://github.com/xcsf-dev/xcsf.git
 $ cd xcsf/build
-$ cmake -DCMAKE_BUILD_TYPE=Release -DXCSF_PYLIB=ON -DENABLE_TESTS=ON ..
+$ cmake -DCMAKE_BUILD_TYPE=Release -DXCSF_PYLIB=ON -DENABLE_TESTS=ON -DPYTEST=ON ..
 $ make
 ```
 
@@ -59,7 +59,7 @@ $ make
 $ brew install libomp cmake python
 $ git clone --recurse-submodules https://github.com/xcsf-dev/xcsf.git
 $ cd xcsf/build
-$ cmake -DCMAKE_BUILD_TYPE=Release -DXCSF_PYLIB=ON -DENABLE_TESTS=ON ..
+$ cmake -DCMAKE_BUILD_TYPE=Release -DXCSF_PYLIB=ON -DENABLE_TESTS=ON -DPYTEST=ON ..
 $ make
 ```
 
@@ -80,7 +80,7 @@ Notes: use 64-bit versions for both Python and mingw. Tested with: `python-3.10.
 ```
 $ git clone --recurse-submodules https://github.com/xcsf-dev/xcsf.git
 $ cd xcsf\build
-$ cmake -DCMAKE_BUILD_TYPE=Release -DXCSF_PYLIB=ON -DENABLE_TESTS=ON -G "MinGW Makefiles" ..
+$ cmake -DCMAKE_BUILD_TYPE=Release -DXCSF_PYLIB=ON -DENABLE_TESTS=ON -DPYTEST=ON -G "MinGW Makefiles" ..
 $ cmake --build . --config Release
 ```
 
@@ -126,20 +126,22 @@ $ ./xcsf/main csv ../env/csv/sine_3var
 
 ### Python
 
-After building with CMake option: `-DXCSF_PYLIB=ON`
+After building with CMake option: `-DXCSF_PYLIB=ON -DPYTEST=ON`
+
+CMake will create a virtual environment named `venv` for running the Python tests, which you can use to install the extra dependencies to run the examples and simply run the scripts from the build directory.
 
 See the Python [examples](../tree/master/python) and [notebooks](../tree/master/python/notebooks).
 
 For example, single-step reinforcement learning:
 
 ```
-$ python3 example_rmux.py
+$ python example_rmux.py
 ```
 
 Note that many of the examples require a few other Python packages, which can be installed:
 
 ```
-$ pip install numpy matplotlib tqdm scikit-learn gymnasium
+$ pip install numpy matplotlib pandas tqdm scikit-learn gymnasium[classic-control]
 ```
 
 See [Python Library Usage](Python-Library-Usage) for more information.
