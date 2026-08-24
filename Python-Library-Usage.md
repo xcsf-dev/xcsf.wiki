@@ -1,8 +1,9 @@
-# Version 1.4.10
+# Version 1.5.1
 
 The XCSF Python library has been designed to be as familiar as possible to users of [scikit-learn](https://scikit-learn.org) and [Keras](https://keras.io). This document contains a brief guide to the functions available and the ways in which it can be customised.
 
 Older versions:
+* [v1.4.10] https://github.com/xcsf-dev/xcsf/wiki/Python-Library-Usage/62fa4d3d2c359ad915f9cbcbe7740c9b9436f199)
 * [v1.3.1](https://github.com/xcsf-dev/xcsf/wiki/Python-Library-Usage/0dc5492a93fd0e83dfb91f7d2f769fe27b0ac7b5)
 * [v1.2.9](https://github.com/xcsf-dev/xcsf/wiki/Python-Library-Usage/8c986d66f6dd628e4975399e2760473d56c1e38a)
 
@@ -113,6 +114,9 @@ def __init__(
             "min": 0.0,
             "max": 1.0,
             "spread_min": 0.1,
+            "p_mu": 0.04,
+            "mu": 0.1,
+            "sam": False,
         },
     },
     #############################################
@@ -191,11 +195,13 @@ tournament selection was faster and more robust, but it was later shown that whe
 minimal. `nu` can therefore be seen to have a similar affect on roulette wheel selection as `select_size` does for tournament.
 Generally `nu = 5` provides a good performance without compromising diversity by increasing the fitness pressure too high, 
 however there are occasionally some problems where higher values such as 10, 20, or even 50, can increase performance. 
-See [Lanzi (2026)](https://doi.org/10.1145/3795101.3814718) for a more recent discussion of tournament selection in XCSF. 
 
 A value of 0.1 for `delta` is almost always used, which results in the 10% least fit classifiers in the population receiving 
 a bigger deletion vote and are therefore more likely to be removed from the population. Disabling this by using a value of 0
 will likely slow convergence.
+
+> [!NOTE]
+> From version 1.5.0 onwards, tournament selection is here implemented with Algorithm 4 from [Lanzi (2026)](https://doi.org/10.1145/3795101.3814718) and an additional hyperparameter `p_mu` has been added for hyperrectangle and hyperellipsoid conditions to improve macro-classifier subsumption/compaction (for details see conditions below). Self-adaptation can also be optionally disabled for these conditions.
 
 *******************************************************************************
 
@@ -293,25 +299,27 @@ With the hyperrectangle unordered-bound representation, each classifier conditio
 of interval predicates, $cl.C = (p_i, q_i)^L$ where $L$ is equal to the `x_dim` and $p_i, q_i \in \mathbb{R}$. 
 A classifier matches an input $x$ with attributes $x_i$ if and only if $min(p_i, q_i) \le x_i \le max(p_i, q_i)$ for all $x_i$.
 
-Uniform crossover is applied with probability `p_crossover`. A single
-self-adaptive mutation rate ([log normal](#notes)) specifies the standard
-deviation used to sample a random Gaussian (with zero mean) which is added to
-each center and spread value (or bound for unordered-bounds).
+Uniform crossover is applied with probability `p_crossover`. 
+For each set of predicates the probability of applying mutation is `p_mu` and, if triggered, a random Gaussian (with zero mean) is sampled with standard deviation `mu` and added to each center and spread value (or bound). If self-adaptive mutation is enabled with `sam` then 
+these two hyperparameters are adapted using ([log normal](#notes)) self-adaptation.
 
-For center-spread representations, if `eta > 0` each classifier's centers are 
+If `eta > 0` each classifier's centers are 
 adjusted at rate $\eta$ towards the mean of the observed inputs during each update
 (see Tamee et al., 2007). That is, $c_i \leftarrow c_i + \eta (x_i - c_i)$.
 
 ```python
 condition = {
-    "type": "hyperrectangle_csr", # center-spread
-    # "type": "hyperrectangle_ubr", # unordered-bound
-    # "type": "hyperellipsoid", # center-spread
+    "type": "hyperrectangle_csr",  # center-spread
+    # "type": "hyperrectangle_ubr",  # unordered-bound
+    # "type": "hyperellipsoid",  # center-spread
     "args": {
-        "min": 0, # minimum value of a center/bound
-        "max": 1, # maximum value of a center/bound
-        "spread_min": 0.1, # minimum initial spread
-        "eta": 0, # gradient descent rate for moving centers to mean inputs matched
+        "min": 0,  # minimum value of a center/bound
+        "max": 1,  # maximum value of a center/bound
+        "spread_min": 0.1,  # minimum initial spread
+        "eta": 0,  # gradient descent rate for moving centers to mean inputs matched
+        "p_mu": 0.04,  # probability of mutating a bound/tuple
+        "mu": 0.1,  # standard deviation of a random normal mutation added
+        "sam": False,  # whether to self-adapt the above mutation rates
     }
 }
 ```
