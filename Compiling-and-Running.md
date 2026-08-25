@@ -128,15 +128,15 @@ $ ./xcsf/main csv ../env/csv/sine_3var
 
 After building with CMake option: `-DXCSF_PYLIB=ON -DPYTEST=ON`
 
-CMake will create a virtual environment named `venv` for running the Python tests, which you can use to install the extra dependencies to run the examples and simply run the scripts from the build directory.
+CMake will create a virtual environment named `venv` for running the Python tests, which you can use to install the extra dependencies to run the examples and simply run the scripts from the build directory. For example, from `build/`:
+
+```shell
+source venv/bin/activate
+pip install matplotlib tqdm
+python example_rmux.py
+```
 
 See the Python [examples](../tree/master/python) and [notebooks](../tree/master/python/notebooks).
-
-For example, single-step reinforcement learning:
-
-```
-$ python example_rmux.py
-```
 
 Note that many of the examples require a few other Python packages, which can be installed:
 
