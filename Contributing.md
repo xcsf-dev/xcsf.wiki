@@ -1,4 +1,4 @@
-Contributions to this repository are very welcome. If you are interested in contributing, feel free to contact me or create an issue in the [issue tracking system](https://github.com/xcsf-dev/xcsf/issues). Alternatively, you may [fork](https://docs.github.com/en/github/getting-started-with-github/fork-a-repo) the project and submit a [pull request](https://docs.github.com/en/github/collaborating-with-issues-and-pull-requests/creating-a-pull-request-from-a-fork). All contributions must be made under the same license as the rest of the project: [GNU Public License v3](http://www.gnu.org/licenses/gpl-3.0). Ideally, new code would be accompanied with appropriate test cases and documented &mdash; but most importantly the code just needs to work and I'm happy to help assimilate/clean up any useful contribution.
+Contributions to this repository are very welcome. If you are interested in contributing, feel free to contact us or create an issue in the [issue tracking system](https://github.com/xcsf-dev/xcsf/issues). Alternatively, you may [fork](https://docs.github.com/en/github/getting-started-with-github/fork-a-repo) the project and submit a [pull request](https://docs.github.com/en/github/collaborating-with-issues-and-pull-requests/creating-a-pull-request-from-a-fork). All contributions must be made under the same license as the rest of the project: [GNU Public License v3](http://www.gnu.org/licenses/gpl-3.0). Ideally, new code would be accompanied with appropriate test cases and documented &mdash; but most importantly the code just needs to work and we are happy to help assimilate/clean up any useful contribution. Please also feel free to edit this wiki if you have any ideas for improvement.
 
 Remember to:
 1.    Add your `@author` at the top of each modified source file and update the date.
@@ -10,7 +10,7 @@ Remember to:
 
 ## Style Guides
 
-Each data structure and function should be documented with [Doxygen comments](https://www.doxygen.nl/manual/docblocks.html). Please try to follow the general style of existing code by using [const-correctness](https://en.wikipedia.org/wiki/Const_(computer_programming)) and avoid typedefs to aid comprehension. Python code should be linted with [pylint](https://www.pylint.org); a perfect score is not necessary, but try to clean up as much as is reasonable. Yaml files should be linted with [yamllint](https://github.com/adrienverge/yamllint).
+Each data structure and function should be documented with [Doxygen comments](https://www.doxygen.nl/manual/docblocks.html). Please try to follow the general style of existing code.
 
 A [pre-commit](https://pre-commit.com) configuration [file](../tree/master/.pre-commit-config.yaml) is provided to automatically:
 * Trim trailing whitespace and fix line endings;
@@ -21,20 +21,30 @@ A [pre-commit](https://pre-commit.com) configuration [file](../tree/master/.pre-
 * Format CMakeLists with [cmake-format](https://github.com/cheshirekow/cmake_format);
 * Check and format Python with [Ruff](https://github.com/astral-sh/ruff);
 
-Pre-commit can be setup as follows:
+Pre-commit/[prek](https://github.com/j178/prek) can be setup as follows:
 
-```
-$ pip install pre-commit
-```
+Using [uv](https://docs.astral.sh/uv/):
 
-Then to run on all files in the repository:
-
-```
-$ pre-commit run -a
+```shell
+$ uv tool install prek
 ```
 
-To install as a hook that executes with every `git commit`:
+However, you may prefer to use pip:
 
+```shell
+$ pip install prek
 ```
-$ pre-commit install
+
+To run on all files locally:
+
+```shell
+$ prek run -a
 ```
+
+Optionally, install as a git hook so it runs automatically on every commit:
+
+```shell
+$ prek install
+```
+
+Make any corrections and re-run before committing.
