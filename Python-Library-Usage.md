@@ -81,7 +81,7 @@ def __init__(
     theta_del: int = 20,  # min experience before fitness used in probability of deletion
     init_fitness: float = 0.01,  # initial classifier fitness
     init_error: float = 0,  # initial classifier error
-    m_probation: int = 10000,  # trials since creation a rule must match at least 1 input or be deleted
+    m_probation: int = 10000,  # trials after creation a rule must match at least 1 input or be deleted
     stateful: bool = True,  # whether classifiers should retain state across trials
     compaction: bool = False,  # if enabled and sys err < E0, the largest of 2 roulette spins is deleted
     #############################################
@@ -147,7 +147,7 @@ performance; for example, when comparing the fitness weighted match set predicti
 in [`score()`](#Scoring).
 
 However, the `loss_func` is not used when updating classifier predictions since these updates depend on the representation chosen.
-The, [Constant](#Constant), [NLMS](#Normalised-Least-Mean-Squares)
+The [Constant](#Constant), [NLMS](#Normalised-Least-Mean-Squares)
 and [RLS](#Recursive-Least-Mean-Squares) predictions minimise the mean squared error. [Neural Networks](#Neural-Network-Initialisation)
 also minimise the mean squared error, however if using a one-hot encoding and a softmax layer, it will minimise
 the mean log loss (cross-entropy).
@@ -192,7 +192,7 @@ Larger values therefore increase the difference in fitness between rules of simi
 toward evolving accurate rules and consequently increase the pressure to niche during the early stages of learning. In some
 early papers comparing roulette wheel and tournament selection for EA parental `select_type` there was a debate about whether
 tournament selection was faster and more robust, but it was later shown that when `nu` is correctly set the differences are
-minimal. `nu` can therefore be seen to have a similar affect on roulette wheel selection as `select_size` does for tournament.
+minimal. `nu` can therefore be seen to have a similar effect on roulette wheel selection as `select_size` does for tournament.
 Generally `nu = 5` provides a good performance without compromising diversity by increasing the fitness pressure too high, 
 however there are occasionally some problems where higher values such as 10, 20, or even 50, can increase performance. 
 
@@ -361,7 +361,7 @@ condition = {
         "max_constant": 1, # maximum value of a constant
         "n_constants": 100, # number of (global) constants available
         "init_depth": 5, # initial depth of a tree
-        "max_len": 10000, # maximum initial length of a tree 
+        "max_len": 10000, # maximum length of a tree 
     }
 }
 ```
@@ -441,7 +441,7 @@ condition = {
 }
 
 condition = {
-    "type": "rule_neural" # conditions + actions in single neural nets
+    "type": "rule_neural",  # conditions + actions in single neural nets
     "args": layer_args,
 }
 ```
@@ -564,7 +564,7 @@ prediction = {
 * P.-L. Lanzi, D. Loiacono, S. W. Wilson, and D. E. Goldberg (2005) [XCS with computed prediction in multistep environments](https://doi.org/10.1145/1068009.1068323)
 * P.-L. Lanzi, D. Loiacono, S. W. Wilson, and D. E. Goldberg (2005) [Extending XCSF beyond linear approximation](https://doi.org/10.1145/1068009.1068319)
 
-### Recursive Least Mean Squares
+### Recursive Least Squares
 
 RLS predictions use the same number of weights as for [NLMS](#Normalised-Least-Mean-Squares) and are computed in the same way.
 However, the weight vectors (coefficients) are updated using the [recursive least squares algorithm](https://en.wikipedia.org/wiki/Recursive_least_squares_filter) via the use of a gain matrix, which converges extremely quickly, although
@@ -948,8 +948,8 @@ def mfrac(self) -> float: ...  # returns the mean fraction of inputs matched by 
 def mset_size(self) -> float: ...  # returns the mean match set size
 def pset_mean_cond_size(self) -> float: ...  # returns the mean condition size
 def pset_mean_pred_size(self) -> float: ...  # returns the mean prediction size
-def pset_num(self) -> int: ...  # returns the mean population numerosity
-def pset_size(self) -> int: ...  # returns the mean population size
+def pset_num(self) -> int: ...  # returns the number of micro-classifiers in the population
+def pset_size(self) -> int: ...  # returns the number of macro-classifiers in the population
 def time(self) -> int: ...  # returns the current EA time
 
 # Neural network specific - population set averages
@@ -1192,7 +1192,7 @@ the environment is currently in a terminal state.
 ```python
 state = env.reset()
 xcs.init_trial()
-for cnt in range(xcs.TELETRANSPORTATION):
+for cnt in range(TELETRANSPORTATION):
     xcs.init_step()
     action = xcs.decision(state, explore) # explore specifies whether to explore/exploit
     next_state, reward, done = env.step(action)
@@ -1218,7 +1218,7 @@ def error(self) -> float: ...
 def update(self, reward: float, done: bool) -> None: ...
 def decision(
     self,
-    state: np.ndarray[Any, np.dtype[np.float64]],  # shape = (x_dim, )
+    state: np.ndarray,  # shape = (x_dim, )
     explore: bool,
 ) -> int: ...
 ```
@@ -1252,15 +1252,15 @@ Library Stub:
 @typing.overload
 def fit(
     self,
-    state: np.ndarray[Any, np.dtype[np.float64]],  # shape = (x_dim, )
+    state: np.ndarray,  # shape = (x_dim, )
     action: int,
     reward: float,
 ) -> float: ...
 
 def predict(
     self,
-    X_predict: np.ndarray[Any, np.dtype[np.float64]],  # shape = (n_samples, x_dim)
-) -> np.ndarray[Any, np.dtype[np.float64]]: ...   # shape = (n_samples, y_dim)
+    X_predict: np.ndarray,  # shape = (n_samples, x_dim)
+) -> np.ndarray: ...   # shape = (n_samples, y_dim)
 ```
 
 ### Method 3
@@ -1324,8 +1324,8 @@ Library Stub:
 @typing.overload
 def fit(
     self,
-    X_train: np.ndarray[Any, np.dtype[np.float64]],  # shape = (n_samples, x_dim)
-    y_train: np.ndarray[Any, np.dtype[np.float64]],  # shape = (n_samples, y_dim)
+    X_train: np.ndarray,  # shape = (n_samples, x_dim)
+    y_train: np.ndarray,  # shape = (n_samples, y_dim)
     shuffle: bool = True,
     warm_start: bool = False,
     verbose: bool = True,
@@ -1410,10 +1410,10 @@ Library Stub:
 ```python
 def score(
     self,
-    X_val: np.ndarray[Any, np.dtype[np.float64]],  # shape = (n_samples, x_dim)
-    y_val: np.ndarray[Any, np.dtype[np.float64]],  # shape = (n_samples, y_dim)
+    X_val: np.ndarray,  # shape = (n_samples, x_dim)
+    y_val: np.ndarray,  # shape = (n_samples, y_dim)
     N: int = 0,  # max number of samples to use
-    cover: Optional[np.ndarray[Any, np.dtype[np.float64]]],  # shape = (1, y_dim)
+    cover: np.ndarray | None = None,  # shape = (1, y_dim)
 ) -> float: ...
 ```
 
@@ -1440,9 +1440,9 @@ Library Stub:
 ```python
 def predict(
     self, 
-    X_test: np.ndarray[Any, np.dtype[np.float64]],  # shape = (n_samples, x_dim)
-    cover: Optional[np.ndarray[Any, np.dtype[np.float64]]],  # shape = (1, y_dim)
-) -> np.ndarray[Any, np.dtype[np.float64]]: ...   # shape = (n_samples, y_dim)
+    X_test: np.ndarray,  # shape = (n_samples, x_dim)
+    cover: np.ndarray | None = None,  # shape = (1, y_dim)
+) -> np.ndarray: ...   # shape = (n_samples, y_dim)
 ```
 
 ### Notebook Examples
