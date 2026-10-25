@@ -1346,7 +1346,7 @@ Stop training when a monitored metric has stopped improving. Either training or 
 If the training error is selected, the match set fitness weighted prediction for each of the most recent `perf_trials`
 samples is compared with the true value and the mean error as defined by `loss_func` is used.
 If the validation error is selected, the mean system error is computed over the entire validation data provided
-(the same as if [`score()`](Scoring) had been called with the validation set).
+(the same as if [`score()`](#Scoring) had been called with the validation set).
 
 The `patience` and `start_from` parameters are defined in number of trials but since the callback is only checked
 after `perf_trials`, their values should be a multiple of `perf_trials`.
