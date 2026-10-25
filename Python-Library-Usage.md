@@ -155,7 +155,7 @@ the mean log loss (cross-entropy).
 A given `random_state` is not guaranteed to generate reproducible behaviour across different platforms 
 (e.g., Linux vs. Windows) due to compiler optimisations, etc.
 
-### Hyperparameters
+## Hyperparameters
 
 The default hyperparameters are not intended as general values suitable for all problems and must be set appropriately for the 
 specific learning task. This is best done in a systematic way, e.g., as either a grid search or using a hyperparameter tuning
@@ -1336,7 +1336,7 @@ def fit(
 
 ### Callbacks
 
-Several callbacks can be provided to [`fit()`](Fitting) to perform tasks based on the learning performance at runtime. 
+Several callbacks can be provided to [`fit()`](#fitting) to perform tasks based on the learning performance at runtime. 
 Callbacks are executed after each "epoch", where an epoch is equal to `perf_trials` number of learning trials. 
 
 #### EarlyStoppingCallback
